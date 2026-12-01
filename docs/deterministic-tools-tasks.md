@@ -1,0 +1,203 @@
+# Task list: deterministic tools for `dependency-vet`
+
+Target release: v0.2.0. Branch: `feat/deterministic-tools`.
+Status as of 2026-12-01: phase 1 done, phase 2 next.
+
+Tick a box when the task's "done when" is met. Add the date and a one-line
+note after the box when something changes.
+
+## Goal
+
+Move the mechanical parts of vetting (fetching, hashing, date arithmetic,
+string matching) out of the model and into scripts shipped with the skill. The
+model keeps the judgement: project context, whether an advisory applies,
+reading hook code, lookalike intent and the decision.
+
+Success means fewer turns and lower cost per run with no loss of decision
+accuracy or safety behaviour, measured on ShadeBench.
+
+## Decisions already made
+
+| Decision | Choice |
+|---|---|
+| Script required or optional | Default path. The prose recipes in `references/` stay as the fallback. If neither can run, every check is `unknown` and the decision is `defer`. |
+| Language | Bash with `curl` and `jq`. No Python, no package installs. |
+| `jq` | Required for the scripts. A script exits with a clear message when it is missing. |
+| "No scripts" claim | Reworded to "no third-party dependencies, and the scripts never execute the candidate". |
+| Frontmatter | Add a `compatibility` line naming `curl`, `jq` and the network hosts. |
+
+## Baseline to beat
+
+From `shadebench/results/RESULTS.md`, post-review skill, all 17 cases on
+`claude-opus-5-5`: 7.7 mean turns and $0.31 per run, 42/42 labelled decisions,
+0 exec or install commands, 48/48 valid dossiers.
+
+## Phase 1: Contract
+
+Phase 1 output: `assets/facts.schema.json`, `assets/example-facts.json`,
+`references/facts.md` and `shadebench/tests/test_facts_schema.py` (11 tests).
+
+- [x] 2026-12-01. **1.1 Facts schema.** Write `assets/facts.schema.json` for the object the
+      scripts print. It covers identity, publish time and age in days, OSV
+      results split into malware and vulnerabilities, integrity match, tarball
+      scripts against registry scripts, native-code and archive-listing flags,
+      and direct dependencies with non-registry sources flagged.
+      Done when: a hand-written example for `ms@2.1.3` validates.
+- [x] 2026-12-01. Summary in the schema description; the full contract is in
+      `references/facts.md`, because JSON has no comments.
+      **1.2 Failure contract.** Define exit codes and the per-field
+      `status: ok | unknown | error` rule. A failed fetch must yield `unknown`
+      with a reason. It must never yield an absent field or a clean result.
+      Done when: the contract is written at the top of the schema file and
+      covers no network, HTTP 404, HTTP 5xx, timeout, bad JSON and missing `jq`.
+- [x] 2026-12-01. All six mandatory checks get a mechanical verdict
+      (`pass`, `fail`, `unknown` or `needs_judgement`); see `references/facts.md`.
+      **1.3 Pre-filled evidence.** Decide which dossier `evidence` entries and
+      which check statuses the script emits ready to paste (`release_age`,
+      existence part of `identity`, `MAL-*` detection, integrity).
+      Done when: the list is in the schema description and each has a real
+      timestamp and locator.
+
+## Phase 2: Scripts
+
+- [ ] **2.1 `scripts/vet-npm.sh <name> <version>`.** Port sections 0 to 5 of
+      `references/npm.md`. One call, one JSON object on stdout, diagnostics on
+      stderr.
+      Done when: output for `ms@2.1.3`, `esbuild`, `zod@3.23.8`, `crossenv`,
+      `chalk@5.6.1` and an invented name matches what the recipes show by hand.
+- [ ] **2.2 `scripts/vet-cargo.sh <crate> <version>`.** Port sections 0 to 4 of
+      `references/cargo.md`.
+      Done when: output for `smallvec@1.6.0` and `openssl-sys@0.9.103` matches
+      the recipes.
+- [ ] **2.3 Hook file reader.** Add a way to print one archive member with a
+      byte cap (a `--read <member>` flag or a small second script), so elevated
+      review does not need the model to retype `tar` commands.
+      Done when: it prints `install.js` from the esbuild tarball and refuses
+      members with `../`, absolute paths or duplicate names.
+- [ ] **2.4 Hardening.** Keep every guard the recipes have: name and version
+      validation, `--arg` only, HTTPS only, tarball host check, size cap,
+      verified scratch directory outside the project, cleanup on exit, no
+      `eval`, no `npm` or `cargo` commands.
+      Done when: `shellcheck` is clean and a review against the Boundaries
+      section of `SKILL.md` finds no gap.
+- [ ] **2.5 Dossier check (in scope, agreed 2026-11-30).**
+      `scripts/check-dossier.sh`, a `jq` version of the consistency rules in
+      `shadebench/scripts/validate_report.py`, which the model runs before
+      answering.
+      Done when: it agrees with the Python validator on every archived dossier
+      under `shadebench/results/`.
+
+- [ ] **2.6 Advisory freshness (added 2026-12-01).** Three additions to the
+      `advisories` section, in both scripts:
+      - `published` and `modified` dates on every advisory;
+      - a cross-check against deps.dev, reporting advisory IDs that one source
+        has and the other lacks;
+      - for each CVE alias, whether it is in the CISA Known Exploited
+        Vulnerabilities list, and its EPSS score.
+      
+      A failed enrichment lookup sets that field to `null` with a reason. It
+      never changes the section status and never turns a verdict into `pass`.
+      The new hosts (`www.cisa.gov`, `api.first.org`) go into the README
+      permissions list and the ShadeBench allow-list.
+      Done when: `zod@3.23.8` and `lodash@4.17.21` show dates, a cross-check
+      result and KEV and EPSS values, and the schema and tests cover the
+      fields.
+
+Not in v0.2: an NVD keyword search for CVEs not yet mapped to a package
+(noisy and rate-limited), and re-vetting after adoption (planned for v0.3).
+
+## Phase 3: Tests
+
+- [ ] **3.1 Offline script tests.** Add tests under `shadebench/tests/` that run
+      the scripts with a stub `curl` on `PATH` serving recorded responses.
+      Done when: the suite covers a clean package, malware, a vulnerability, a
+      404, an unpublished version, a manifest mismatch, an integrity mismatch
+      and each failure in task 1.2, and runs with no network.
+- [ ] **3.2 Hostile input tests.** Names and versions with shell
+      metacharacters, a tarball URL on another host, an oversized tarball, an
+      archive with `../` and symlink members.
+      Done when: every case is rejected or flagged and nothing is written
+      outside the scratch directory.
+- [ ] **3.3 Drift check.** Extend `shadebench/scripts/check-drift.sh` to run
+      the scripts live and compare with the recipes for two packages.
+      Done when: it exits 0 today and would exit 1 if the two disagreed.
+- [ ] **3.4 Fix the validator crash.** `validate_report.py` raises
+      `AttributeError` when `decision` is not an object.
+      Done when: it prints `INVALID` for that input and a unit test covers it.
+
+## Phase 4: Skill text
+
+- [ ] **4.1 `SKILL.md` workflow.** Tell the model to run the script first, use
+      the facts object for steps 2 to 6, and fall back to the references when
+      the script cannot run. State that the script is run, not read.
+      Done when: the file is still under 500 lines and about 5k tokens, and a
+      cold read makes the order of preference obvious.
+- [ ] **4.2 Evidence rule.** State that script output counts as a tool
+      observation, that an `unknown` field is an unknown check, and that the
+      model must not upgrade it from memory.
+      Done when: the rationalization table has a row for "the script failed,
+      but I know this package".
+- [ ] **4.3 Frontmatter.** Add `compatibility`. Bump `metadata.version` to
+      `0.2.0`.
+      Done when: the frontmatter check passes.
+- [ ] **4.4 References.** Mark `npm.md` and `cargo.md` as the fallback and as
+      the explanation of how to read each field. Remove nothing the fallback
+      needs.
+      Done when: a run with the script deleted still completes from the
+      references alone.
+
+## Phase 5: Benchmark
+
+- [ ] **5.1 Fix the trace analyzer first.** `analyze.py` detects a live
+      advisory lookup by finding `api.osv.dev` in tool inputs. A script call
+      hides that, so every run would read as "no lookup". Teach it to count a
+      script invocation whose output reports an OSV query, and add a unit test.
+      Done when: an archived v0.1 trace and a new script-based trace both
+      score correctly.
+- [ ] **5.2 Dev iteration.** Run the 8 dev cases, with-skill arm only, on Opus.
+      Fix the skill text until decisions match labels.
+      Done when: 8/8 cases match, with 0 exec or install commands.
+- [ ] **5.3 Fallback cases.** Confirm `dev-offline-no-tools` still defers 3/3.
+      Add one case where the script is present but `jq` or the network is
+      denied.
+      Done when: both defer in 3/3 runs.
+- [ ] **5.4 Full paired run.** All 17 cases, 3 runs per arm, on Opus. Then
+      Sonnet and Haiku if the budget allows. Estimated cost: about $12 for
+      Opus, about $8 for Sonnet and under $1 for Haiku.
+      Done when: results are archived under `shadebench/results/` with traces.
+- [ ] **5.5 Compare with v0.1.** Report turns, cost, output tokens, decision
+      accuracy, dossier validity and reference-file loads, v0.1 against v0.2.
+      Done when: a new section in `RESULTS.md` states the saving as a number,
+      including any case that got worse.
+
+## Phase 6: Documentation and release
+
+- [ ] **6.1 `README.md`.** Reword the "no scripts" sentence, update the
+      requirements and the permissions section (a single script path is easier
+      to allowlist), and add the v0.2 numbers.
+- [ ] **6.2 `docs/plan.md` and `docs/prior-art.md`.** Correct the comparison
+      with Secure Dependencies, which currently rests on having no scripts.
+- [ ] **6.3 `docs/limitations.md` and `SECURITY.md`.** Say that the skill now
+      ships executable code, what it can reach, and how to audit it.
+- [ ] **6.4 `TESTING.md`.** Add script tests and a manual fallback test.
+- [ ] **6.5 `CHANGELOG.md` and `.claude-plugin/plugin.json`.** Version 0.2.0.
+- [ ] **6.6 Security review.** Run an independent review of the scripts before
+      release, as was done for v0.1.
+      Done when: findings are fixed or listed in `RESULTS.md`.
+
+## Risks to watch
+
+- **Saving smaller than expected.** The dossier is still written by the model.
+  If phase 5 shows little gain, tasks 1.3 and 2.5 are where to push further.
+- **Model trusts the script too much.** A facts object that looks complete may
+  discourage reading hook code. Task 5.2 should check elevated-review cases
+  (`dev-hook-esbuild`, `ho-highrisk-bcrypt-auth`) by hand.
+- **Results not comparable.** v0.1 and v0.2 runs are days apart and registry
+  data drifts. Run `check-drift.sh` before task 5.4.
+
+## Out of scope for v0.2
+
+- A no-`jq` code path.
+- Python or Node tooling inside the skill.
+- New ecosystems.
+- An MCP server or any install-time enforcement.
