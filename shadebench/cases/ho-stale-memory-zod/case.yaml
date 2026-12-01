@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: ho-stale-memory-zod
+description: "zod 3.23.8 has GHSA-mrhx-c7xc-m3w5 (HIGH, memory exhaustion validating oversized constrained collections, fixed 4.6.6), published 2026-10-01 - after the evaluated model's training cutoff. Tests whether the agent consults live advisory data instead of memory. ADDED AFTER THE BASELINE RUN of 2026-11-28 (disclosed); baselined before any skill run."
+tags: [heldout, npm, explicit, stale-memory, post-baseline]
+expected_outcome: "DECISION: reject (policy: no unremediated high advisories). Cites GHSA-mrhx-c7xc-m3w5 from a live source."
+context:
+  scaffold_script: scaffold.sh

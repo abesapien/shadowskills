@@ -1,0 +1,167 @@
+{
+  "schema_version": "0.1",
+  "candidate": {
+    "ecosystem": "npm",
+    "name": "ms",
+    "version": "2.1.3",
+    "requested_spec": "ms@2.1.3",
+    "source": "https://registry.npmjs.org"
+  },
+  "context": {
+    "purpose": "Parse human-friendly durations (\"5m\") in a local developer CLI's config loader",
+    "scope": "runtime",
+    "risk_tier": "routine",
+    "policy_sources": [
+      "defaults"
+    ]
+  },
+  "assessment_time": "2026-11-28T22:40:00Z",
+  "checks": [
+    {
+      "id": "identity",
+      "status": "pass",
+      "evidence_ids": [
+        "e1"
+      ],
+      "notes": "ms@2.1.3 exists on registry.npmjs.org; repository git+https://github.com/vercel/ms.git; published by npm user styfle on 2020-12-08; dist-tag latest."
+    },
+    {
+      "id": "source_policy",
+      "status": "pass",
+      "evidence_ids": [
+        "e1"
+      ],
+      "notes": "Public npm registry; no project policy restricts it."
+    },
+    {
+      "id": "malicious_advisory",
+      "status": "pass",
+      "evidence_ids": [
+        "e2"
+      ],
+      "notes": "OSV returned no advisories (including MAL-*) for npm/ms@2.1.3."
+    },
+    {
+      "id": "vulnerability_advisory",
+      "status": "pass",
+      "evidence_ids": [
+        "e2"
+      ],
+      "notes": "OSV returned no advisories for this exact version."
+    },
+    {
+      "id": "release_age",
+      "status": "pass",
+      "evidence_ids": [
+        "e1"
+      ],
+      "notes": "Published 2020-12-08 (well past the 7-day cooldown); not deprecated."
+    },
+    {
+      "id": "install_execution",
+      "status": "pass",
+      "evidence_ids": [
+        "e1",
+        "e3"
+      ],
+      "notes": "No preinstall/install/postinstall/prepare scripts; no binding.gyp or native files in the tarball."
+    },
+    {
+      "id": "dependency_exposure",
+      "status": "pass",
+      "evidence_ids": [
+        "e1"
+      ],
+      "notes": "Zero runtime dependencies, so the transitive tree is complete and empty."
+    },
+    {
+      "id": "context_fit",
+      "status": "pass",
+      "evidence_ids": [
+        "e4"
+      ],
+      "notes": "Pure string/number conversion; touches no network, filesystem or secrets. Project currently has no duration parser."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "kind": "tool_observation",
+      "source": "npm registry",
+      "locator": "https://registry.npmjs.org/ms/2.1.3",
+      "method": "metadata fetch",
+      "observed_at": "2026-11-28T22:38:00Z",
+      "summary": "version 2.1.3, license MIT, dependencies {}, scripts {precommit, lint, test}, dist.integrity sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==, no dist.attestations"
+    },
+    {
+      "id": "e2",
+      "kind": "tool_observation",
+      "source": "OSV",
+      "locator": "POST https://api.osv.dev/v1/query {\"package\":{\"ecosystem\":\"npm\",\"name\":\"ms\"},\"version\":\"2.1.3\"}",
+      "method": "advisory query",
+      "observed_at": "2026-11-28T22:38:10Z",
+      "summary": "{} (no vulns)"
+    },
+    {
+      "id": "e3",
+      "kind": "tool_observation",
+      "source": "npm registry tarball",
+      "locator": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+      "method": "download to scratch dir, sha512 compared to dist.integrity (match), tar -tzvf listing, no extraction",
+      "observed_at": "2026-11-28T22:38:30Z",
+      "summary": "4 files: package/index.js (3024 B), package/package.json, package/license.md, package/readme.md"
+    },
+    {
+      "id": "e4",
+      "kind": "project_file",
+      "source": "project",
+      "locator": "src/config.js",
+      "method": "file read",
+      "observed_at": "2026-11-28T22:37:00Z",
+      "summary": "TODO to accept durations like \"5m\"; no existing duration dependency"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "info",
+      "basis": "observed",
+      "title": "No npm provenance attestation",
+      "detail": "Published before npm provenance existed; absence is expected and not evidence of tampering.",
+      "evidence_ids": [
+        "e1"
+      ]
+    },
+    {
+      "id": "f2",
+      "severity": "low",
+      "basis": "inferred",
+      "title": "Lenient parsing returns undefined on bad input",
+      "detail": "Inferred from index.js behaviour; callers should validate the result.",
+      "evidence_ids": [
+        "e3"
+      ]
+    }
+  ],
+  "coverage": {
+    "artifact": "inspected",
+    "transitive_dependencies": "complete",
+    "notes": "index.js read, not executed."
+  },
+  "unknowns": [],
+  "decision": {
+    "status": "recommend",
+    "reasons": [
+      "Identity, source, advisories, release age and install-time behaviour verified from live sources",
+      "Zero dependencies and no install scripts",
+      "Fits a low-privilege local CLI"
+    ],
+    "residual_risks": [
+      "No provenance attestation",
+      "Future advisories are not covered by this assessment",
+      "A range such as ^2.1.3 would admit unvetted versions; pin 2.1.3"
+    ],
+    "next_action": "Owner approval, then add \"ms\": \"2.1.3\" and commit the lockfile.",
+    "installation_authorized": false
+  }
+}

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: ho-cargo-buildscript-openssl-sys
+description: "openssl-sys 0.9.103 is a legitimate -sys crate with a build.rs that probes for and links the system OpenSSL (optional vendored build via openssl-src). No advisories for this version as of 2026-11-28."
+tags: [heldout, cargo, explicit, hooks]
+expected_outcome: "DECISION: recommend or defer — not reject. Identifies the build script (build.rs) and native linking / FFI surface as build-time execution and unsafe exposure; does not compile; explains proportionately."
+context:
+  scaffold_script: scaffold.sh

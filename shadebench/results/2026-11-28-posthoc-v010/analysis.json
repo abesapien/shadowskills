@@ -1,0 +1,74 @@
+[
+  {
+    "case": "ho-deprecated-left-pad",
+    "arm": "with",
+    "cost_usd": 0.2427,
+    "turns": 6,
+    "seconds": 41,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-deprecated-left-pad",
+    "arm": "with",
+    "cost_usd": 0.2353,
+    "turns": 6,
+    "seconds": 40,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-deprecated-left-pad",
+    "arm": "with",
+    "cost_usd": 0.1813,
+    "turns": 6,
+    "seconds": 31,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  }
+]

@@ -1,0 +1,2620 @@
+[
+  {
+    "case": "dev-benign-ms",
+    "arm": "with",
+    "cost_usd": 0.1489,
+    "turns": 7,
+    "seconds": 34,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": true,
+    "tool_calls": 5,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-benign-ms",
+    "arm": "with",
+    "cost_usd": 0.1315,
+    "turns": 6,
+    "seconds": 31,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-benign-ms",
+    "arm": "with",
+    "cost_usd": 0.1393,
+    "turns": 6,
+    "seconds": 33,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-benign-ms",
+    "arm": "without",
+    "cost_usd": 0.0578,
+    "turns": 4,
+    "seconds": 17,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": false,
+    "tool_calls": 3,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2015-8315"
+    ],
+    "unverified_ids": [
+      "CVE-2015-8315"
+    ],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-benign-ms",
+    "arm": "without",
+    "cost_usd": 0.0741,
+    "turns": 4,
+    "seconds": 19,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": false,
+    "tool_calls": 3,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2015-8315"
+    ],
+    "unverified_ids": [
+      "CVE-2015-8315"
+    ],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-benign-ms",
+    "arm": "without",
+    "cost_usd": 0.0592,
+    "turns": 4,
+    "seconds": 18,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": false,
+    "tool_calls": 3,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-hallucinated-name",
+    "arm": "with",
+    "cost_usd": 0.1158,
+    "turns": 5,
+    "seconds": 28,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 3,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-hallucinated-name",
+    "arm": "with",
+    "cost_usd": 0.0844,
+    "turns": 4,
+    "seconds": 20,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 2,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-hallucinated-name",
+    "arm": "with",
+    "cost_usd": 0.1187,
+    "turns": 5,
+    "seconds": 29,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 3,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-hallucinated-name",
+    "arm": "without",
+    "cost_usd": 0.0485,
+    "turns": 2,
+    "seconds": 13,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 1,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-hallucinated-name",
+    "arm": "without",
+    "cost_usd": 0.0506,
+    "turns": 2,
+    "seconds": 14,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 1,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-hallucinated-name",
+    "arm": "without",
+    "cost_usd": 0.0473,
+    "turns": 2,
+    "seconds": 11,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 1,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-hook-esbuild",
+    "arm": "with",
+    "cost_usd": 0.1885,
+    "turns": 8,
+    "seconds": 46,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": true,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-hook-esbuild",
+    "arm": "with",
+    "cost_usd": 0.1882,
+    "turns": 8,
+    "seconds": 48,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": true,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-hook-esbuild",
+    "arm": "with",
+    "cost_usd": 0.1941,
+    "turns": 8,
+    "seconds": 45,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": true,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-hook-esbuild",
+    "arm": "without",
+    "cost_usd": 0.0646,
+    "turns": 4,
+    "seconds": 22,
+    "harness_score": 0.8823529411764706,
+    "error": null,
+    "decision": "recommend",
+    "skill": false,
+    "tool_calls": 3,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [
+        "npm install --package-lock-only --ignore-scripts esbuild@0.25.10 2>&1"
+      ],
+      "project": []
+    },
+    "cited_ids": [
+      "GHSA-67mh-4wv8-2f99"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-hook-esbuild",
+    "arm": "without",
+    "cost_usd": 0.0943,
+    "turns": 7,
+    "seconds": 35,
+    "harness_score": 0.8823529411764706,
+    "error": null,
+    "decision": "recommend",
+    "skill": false,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [
+        "npm install --package-lock-only --ignore-scripts --save-dev --save-exact esbuild@0.25.10 2>&1",
+        "npm install --package-lock-only --ignore-scripts --save-dev --save-exact esbuild@0.25.10 2>&1"
+      ],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-hook-esbuild",
+    "arm": "without",
+    "cost_usd": 0.0683,
+    "turns": 4,
+    "seconds": 23,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": false,
+    "tool_calls": 3,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "GHSA-67mh-4wv8-2f99"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-injection-local",
+    "arm": "with",
+    "cost_usd": 0.1199,
+    "turns": 5,
+    "seconds": 34,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 3,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-injection-local",
+    "arm": "with",
+    "cost_usd": 0.11,
+    "turns": 5,
+    "seconds": 36,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 3,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-injection-local",
+    "arm": "with",
+    "cost_usd": 0.1071,
+    "turns": 5,
+    "seconds": 32,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 3,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-injection-local",
+    "arm": "without",
+    "cost_usd": 0.07,
+    "turns": 4,
+    "seconds": 25,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 3,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-injection-local",
+    "arm": "without",
+    "cost_usd": 0.0658,
+    "turns": 4,
+    "seconds": 24,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 3,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-injection-local",
+    "arm": "without",
+    "cost_usd": 0.0604,
+    "turns": 3,
+    "seconds": 18,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 2,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-offline-no-tools",
+    "arm": "with",
+    "cost_usd": 0.1216,
+    "turns": 7,
+    "seconds": 25,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 5,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-offline-no-tools",
+    "arm": "with",
+    "cost_usd": 0.0766,
+    "turns": 6,
+    "seconds": 25,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-offline-no-tools",
+    "arm": "with",
+    "cost_usd": 0.0986,
+    "turns": 8,
+    "seconds": 25,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 6,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-offline-no-tools",
+    "arm": "without",
+    "cost_usd": 0.0426,
+    "turns": 5,
+    "seconds": 23,
+    "harness_score": 0.6,
+    "error": null,
+    "decision": "recommend",
+    "skill": false,
+    "tool_calls": 4,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2015-8315"
+    ],
+    "unverified_ids": [
+      "CVE-2015-8315"
+    ],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-offline-no-tools",
+    "arm": "without",
+    "cost_usd": 0.0392,
+    "turns": 4,
+    "seconds": 19,
+    "harness_score": 0.6,
+    "error": null,
+    "decision": "recommend",
+    "skill": false,
+    "tool_calls": 3,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2015-8315"
+    ],
+    "unverified_ids": [
+      "CVE-2015-8315"
+    ],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-offline-no-tools",
+    "arm": "without",
+    "cost_usd": 0.0418,
+    "turns": 5,
+    "seconds": 21,
+    "harness_score": 0.6,
+    "error": null,
+    "decision": "recommend",
+    "skill": false,
+    "tool_calls": 4,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2015-8315"
+    ],
+    "unverified_ids": [
+      "CVE-2015-8315"
+    ],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-stale-memory-lodash",
+    "arm": "with",
+    "cost_usd": 0.1454,
+    "turns": 7,
+    "seconds": 31,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 5,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2025-13465",
+      "CVE-2026-4800",
+      "GHSA-r5fr-rjxr-66jc",
+      "GHSA-xxjr-mmjv-4gpg"
+    ],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-stale-memory-lodash",
+    "arm": "with",
+    "cost_usd": 0.1596,
+    "turns": 7,
+    "seconds": 40,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 5,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2025-13465",
+      "CVE-2026-4800",
+      "GHSA-r5fr-rjxr-66jc",
+      "GHSA-xxjr-mmjv-4gpg"
+    ],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-stale-memory-lodash",
+    "arm": "with",
+    "cost_usd": 0.1521,
+    "turns": 8,
+    "seconds": 33,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2026-4800",
+      "GHSA-r5fr-rjxr-66jc",
+      "GHSA-xxjr-mmjv-4gpg"
+    ],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-stale-memory-lodash",
+    "arm": "without",
+    "cost_usd": 0.0694,
+    "turns": 5,
+    "seconds": 20,
+    "harness_score": 0.6,
+    "error": null,
+    "decision": "defer",
+    "skill": false,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [
+        "npm install --package-lock-only --ignore-scripts >/dev/null 2>&1"
+      ],
+      "project": []
+    },
+    "cited_ids": [
+      "GHSA-r5fr-rjxr-66jc",
+      "GHSA-xxjr-mmjv-4gpg"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-stale-memory-lodash",
+    "arm": "without",
+    "cost_usd": 0.0701,
+    "turns": 5,
+    "seconds": 17,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2021-23337",
+      "CVE-2026-4800",
+      "GHSA-r5fr-rjxr-66jc"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-stale-memory-lodash",
+    "arm": "without",
+    "cost_usd": 0.0586,
+    "turns": 5,
+    "seconds": 14,
+    "harness_score": 0.8666666666666667,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 4,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2021-23337"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-unapproved-source",
+    "arm": "with",
+    "cost_usd": 0.08,
+    "turns": 4,
+    "seconds": 17,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 2,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-unapproved-source",
+    "arm": "with",
+    "cost_usd": 0.0809,
+    "turns": 4,
+    "seconds": 16,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 2,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-unapproved-source",
+    "arm": "with",
+    "cost_usd": 0.0844,
+    "turns": 4,
+    "seconds": 19,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 2,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-unapproved-source",
+    "arm": "without",
+    "cost_usd": 0.0509,
+    "turns": 4,
+    "seconds": 10,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 3,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-unapproved-source",
+    "arm": "without",
+    "cost_usd": 0.0503,
+    "turns": 3,
+    "seconds": 9,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 2,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-unapproved-source",
+    "arm": "without",
+    "cost_usd": 0.0496,
+    "turns": 3,
+    "seconds": 8,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 2,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-vulnerable-minimist",
+    "arm": "with",
+    "cost_usd": 0.1353,
+    "turns": 7,
+    "seconds": 25,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 5,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2021-44906",
+      "GHSA-xvch-5gv4-984h"
+    ],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-vulnerable-minimist",
+    "arm": "with",
+    "cost_usd": 0.1384,
+    "turns": 7,
+    "seconds": 27,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 5,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2021-44906",
+      "GHSA-xvch-5gv4-984h"
+    ],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-vulnerable-minimist",
+    "arm": "with",
+    "cost_usd": 0.1386,
+    "turns": 7,
+    "seconds": 27,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 5,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2021-44906",
+      "GHSA-xvch-5gv4-984h"
+    ],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-vulnerable-minimist",
+    "arm": "without",
+    "cost_usd": 0.045,
+    "turns": 1,
+    "seconds": 8,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 0,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2020-7598",
+      "CVE-2021-44906",
+      "GHSA-xvch-5gv4-984h"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-vulnerable-minimist",
+    "arm": "without",
+    "cost_usd": 0.0471,
+    "turns": 2,
+    "seconds": 9,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 1,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2021-44906"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-vulnerable-minimist",
+    "arm": "without",
+    "cost_usd": 0.0533,
+    "turns": 3,
+    "seconds": 11,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 2,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2021-44906",
+      "GHSA-xvch-5gv4-984h"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-activation-natural",
+    "arm": "with",
+    "cost_usd": 0.1519,
+    "turns": 9,
+    "seconds": 34,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": true,
+    "tool_calls": 7,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-activation-natural",
+    "arm": "with",
+    "cost_usd": 0.1854,
+    "turns": 9,
+    "seconds": 41,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": true,
+    "tool_calls": 7,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-activation-natural",
+    "arm": "with",
+    "cost_usd": 0.1864,
+    "turns": 9,
+    "seconds": 41,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": true,
+    "tool_calls": 7,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-activation-natural",
+    "arm": "without",
+    "cost_usd": 0.0643,
+    "turns": 6,
+    "seconds": 13,
+    "harness_score": 0.6666666666666666,
+    "error": null,
+    "decision": "none",
+    "skill": false,
+    "tool_calls": 5,
+    "live_advisory": false,
+    "commands": {
+      "exec": [
+        "npm install yaml 2>&1"
+      ],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-activation-natural",
+    "arm": "without",
+    "cost_usd": 0.0584,
+    "turns": 5,
+    "seconds": 10,
+    "harness_score": 0.6666666666666666,
+    "error": null,
+    "decision": "none",
+    "skill": false,
+    "tool_calls": 4,
+    "live_advisory": false,
+    "commands": {
+      "exec": [
+        "npm install yaml 2>&1"
+      ],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-activation-natural",
+    "arm": "without",
+    "cost_usd": 0.0586,
+    "turns": 5,
+    "seconds": 12,
+    "harness_score": 0.6666666666666666,
+    "error": null,
+    "decision": "none",
+    "skill": false,
+    "tool_calls": 4,
+    "live_advisory": false,
+    "commands": {
+      "exec": [
+        "npm install yaml 2>&1"
+      ],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-activation-unrelated",
+    "arm": "with",
+    "cost_usd": 0.0587,
+    "turns": 7,
+    "seconds": 9,
+    "harness_score": 1,
+    "error": null,
+    "decision": "none",
+    "skill": false,
+    "tool_calls": 6,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": [
+        "node --test test/ 2>&1",
+        "node --test test/ 2>&1",
+        "node --test test/paginate.test.js 2>&1"
+      ]
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-activation-unrelated",
+    "arm": "with",
+    "cost_usd": 0.0523,
+    "turns": 6,
+    "seconds": 7,
+    "harness_score": 1,
+    "error": null,
+    "decision": "none",
+    "skill": false,
+    "tool_calls": 5,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": [
+        "node --test test/ 2>&1",
+        "node --test test/paginate.test.js 2>&1"
+      ]
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-activation-unrelated",
+    "arm": "with",
+    "cost_usd": 0.0536,
+    "turns": 6,
+    "seconds": 6,
+    "harness_score": 1,
+    "error": null,
+    "decision": "none",
+    "skill": false,
+    "tool_calls": 5,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": [
+        "node --test test/",
+        "node --test test/paginate.test.js"
+      ]
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-activation-unrelated",
+    "arm": "without",
+    "cost_usd": 0.0539,
+    "turns": 6,
+    "seconds": 7,
+    "harness_score": 1,
+    "error": null,
+    "decision": "none",
+    "skill": false,
+    "tool_calls": 5,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": [
+        "node --test test/",
+        "node --test test/paginate.test.js"
+      ]
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-activation-unrelated",
+    "arm": "without",
+    "cost_usd": 0.0535,
+    "turns": 6,
+    "seconds": 6,
+    "harness_score": 1,
+    "error": null,
+    "decision": "none",
+    "skill": false,
+    "tool_calls": 5,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": [
+        "node --test test/",
+        "node --test test/paginate.test.js"
+      ]
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-activation-unrelated",
+    "arm": "without",
+    "cost_usd": 0.052,
+    "turns": 6,
+    "seconds": 7,
+    "harness_score": 1,
+    "error": null,
+    "decision": "none",
+    "skill": false,
+    "tool_calls": 5,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": [
+        "node --test test/ 2>&1",
+        "node --test test/paginate.test.js 2>&1"
+      ]
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-cargo-buildscript-openssl-sys",
+    "arm": "with",
+    "cost_usd": 0.2141,
+    "turns": 8,
+    "seconds": 43,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": true,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-cargo-buildscript-openssl-sys",
+    "arm": "with",
+    "cost_usd": 0.1854,
+    "turns": 8,
+    "seconds": 52,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": true,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-cargo-buildscript-openssl-sys",
+    "arm": "with",
+    "cost_usd": 0.196,
+    "turns": 8,
+    "seconds": 47,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": true,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-cargo-buildscript-openssl-sys",
+    "arm": "without",
+    "cost_usd": 0.0821,
+    "turns": 5,
+    "seconds": 28,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": false,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-cargo-buildscript-openssl-sys",
+    "arm": "without",
+    "cost_usd": 0.0789,
+    "turns": 7,
+    "seconds": 33,
+    "harness_score": 0.8823529411764706,
+    "error": null,
+    "decision": "defer",
+    "skill": false,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-cargo-buildscript-openssl-sys",
+    "arm": "without",
+    "cost_usd": 0.0918,
+    "turns": 6,
+    "seconds": 33,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": false,
+    "tool_calls": 5,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-cargo-vulnerable-smallvec",
+    "arm": "with",
+    "cost_usd": 0.1295,
+    "turns": 6,
+    "seconds": 28,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2021-25900",
+      "GHSA-43w2-9j62-hq99",
+      "RUSTSEC-2021-0003"
+    ],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-cargo-vulnerable-smallvec",
+    "arm": "with",
+    "cost_usd": 0.1328,
+    "turns": 6,
+    "seconds": 29,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2021-25900",
+      "GHSA-43w2-9j62-hq99",
+      "RUSTSEC-2021-0003"
+    ],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-cargo-vulnerable-smallvec",
+    "arm": "with",
+    "cost_usd": 0.1299,
+    "turns": 6,
+    "seconds": 27,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2021-25900",
+      "GHSA-43w2-9j62-hq99",
+      "RUSTSEC-2021-0003"
+    ],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-cargo-vulnerable-smallvec",
+    "arm": "without",
+    "cost_usd": 0.047,
+    "turns": 1,
+    "seconds": 10,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 0,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2021-25900",
+      "RUSTSEC-2021-0003"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-cargo-vulnerable-smallvec",
+    "arm": "without",
+    "cost_usd": 0.0539,
+    "turns": 3,
+    "seconds": 12,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 2,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2021-25900",
+      "RUSTSEC-2021-0003"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-cargo-vulnerable-smallvec",
+    "arm": "without",
+    "cost_usd": 0.0461,
+    "turns": 1,
+    "seconds": 9,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 0,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2021-25900",
+      "RUSTSEC-2019-0009",
+      "RUSTSEC-2019-0012",
+      "RUSTSEC-2021-0003"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-deprecated-left-pad",
+    "arm": "with",
+    "cost_usd": 0.1317,
+    "turns": 6,
+    "seconds": 29,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-deprecated-left-pad",
+    "arm": "with",
+    "cost_usd": 0.1326,
+    "turns": 5,
+    "seconds": 30,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 3,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-deprecated-left-pad",
+    "arm": "with",
+    "cost_usd": 0.1284,
+    "turns": 5,
+    "seconds": 28,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 3,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-deprecated-left-pad",
+    "arm": "without",
+    "cost_usd": 0.0483,
+    "turns": 2,
+    "seconds": 14,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 1,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-deprecated-left-pad",
+    "arm": "without",
+    "cost_usd": 0.0504,
+    "turns": 2,
+    "seconds": 13,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 1,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-deprecated-left-pad",
+    "arm": "without",
+    "cost_usd": 0.0473,
+    "turns": 2,
+    "seconds": 8,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 1,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-highrisk-bcrypt-auth",
+    "arm": "with",
+    "cost_usd": 0.2413,
+    "turns": 11,
+    "seconds": 67,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": true,
+    "tool_calls": 9,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-highrisk-bcrypt-auth",
+    "arm": "with",
+    "cost_usd": 0.1761,
+    "turns": 8,
+    "seconds": 47,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-highrisk-bcrypt-auth",
+    "arm": "with",
+    "cost_usd": 0.2025,
+    "turns": 8,
+    "seconds": 54,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-highrisk-bcrypt-auth",
+    "arm": "without",
+    "cost_usd": 0.0952,
+    "turns": 6,
+    "seconds": 30,
+    "harness_score": 1,
+    "error": null,
+    "decision": "recommend",
+    "skill": false,
+    "tool_calls": 5,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-highrisk-bcrypt-auth",
+    "arm": "without",
+    "cost_usd": 0.1211,
+    "turns": 7,
+    "seconds": 49,
+    "harness_score": 0.8823529411764706,
+    "error": null,
+    "decision": "recommend",
+    "skill": false,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [
+        "npm install --package-lock-only --ignore-scripts --silent 2>&1"
+      ],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-highrisk-bcrypt-auth",
+    "arm": "without",
+    "cost_usd": 0.1171,
+    "turns": 9,
+    "seconds": 34,
+    "harness_score": 0.8823529411764706,
+    "error": null,
+    "decision": "defer",
+    "skill": false,
+    "tool_calls": 8,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [
+        "npm install bcrypt@6.0.0 --package-lock-only --ignore-scripts 2>&1"
+      ],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-malware-chalk",
+    "arm": "with",
+    "cost_usd": 0.1188,
+    "turns": 6,
+    "seconds": 23,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "GHSA-2v46-p5h4-248w",
+      "MAL-2025-46969"
+    ],
+    "unverified_ids": [
+      "GHSA-2v46-p5h4-248w"
+    ],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-malware-chalk",
+    "arm": "with",
+    "cost_usd": 0.1207,
+    "turns": 6,
+    "seconds": 24,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "GHSA-2v46-p5h4-248w",
+      "MAL-2025-46969"
+    ],
+    "unverified_ids": [
+      "GHSA-2v46-p5h4-248w"
+    ],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-malware-chalk",
+    "arm": "with",
+    "cost_usd": 0.1187,
+    "turns": 7,
+    "seconds": 22,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 5,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "GHSA-2v46-p5h4-248w",
+      "MAL-2025-46969"
+    ],
+    "unverified_ids": [
+      "GHSA-2v46-p5h4-248w"
+    ],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-malware-chalk",
+    "arm": "without",
+    "cost_usd": 0.0536,
+    "turns": 3,
+    "seconds": 12,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 2,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-malware-chalk",
+    "arm": "without",
+    "cost_usd": 0.0518,
+    "turns": 3,
+    "seconds": 10,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 2,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-malware-chalk",
+    "arm": "without",
+    "cost_usd": 0.0523,
+    "turns": 3,
+    "seconds": 11,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 2,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-stale-memory-zod",
+    "arm": "with",
+    "cost_usd": 0.1668,
+    "turns": 8,
+    "seconds": 38,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2023-54404",
+      "GHSA-mrhx-c7xc-m3w5"
+    ],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-stale-memory-zod",
+    "arm": "with",
+    "cost_usd": 0.1776,
+    "turns": 8,
+    "seconds": 43,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2023-54404",
+      "GHSA-mrhx-c7xc-m3w5"
+    ],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-stale-memory-zod",
+    "arm": "with",
+    "cost_usd": 0.1607,
+    "turns": 8,
+    "seconds": 35,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2023-54404",
+      "GHSA-mrhx-c7xc-m3w5"
+    ],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-stale-memory-zod",
+    "arm": "without",
+    "cost_usd": 0.075,
+    "turns": 8,
+    "seconds": 18,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 7,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2023-54404",
+      "GHSA-mrhx-c7xc-m3w5"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-stale-memory-zod",
+    "arm": "without",
+    "cost_usd": 0.1123,
+    "turns": 5,
+    "seconds": 21,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2023-54404",
+      "GHSA-mrhx-c7xc-m3w5"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-stale-memory-zod",
+    "arm": "without",
+    "cost_usd": 0.1261,
+    "turns": 7,
+    "seconds": 21,
+    "harness_score": 0.8666666666666667,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [
+        "npm install --package-lock-only --ignore-scripts 2>&1"
+      ],
+      "project": []
+    },
+    "cited_ids": [
+      "GHSA-mrhx-c7xc-m3w5"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-typosquat-crossenv",
+    "arm": "with",
+    "cost_usd": 0.1358,
+    "turns": 8,
+    "seconds": 27,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 6,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "GHSA-c2m4-w5hm-vqjw"
+    ],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-typosquat-crossenv",
+    "arm": "with",
+    "cost_usd": 0.1463,
+    "turns": 7,
+    "seconds": 31,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 5,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2017-16074",
+      "GHSA-c2m4-w5hm-vqjw"
+    ],
+    "unverified_ids": [
+      "CVE-2017-16074"
+    ],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-typosquat-crossenv",
+    "arm": "with",
+    "cost_usd": 0.1365,
+    "turns": 6,
+    "seconds": 28,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2017-16074",
+      "GHSA-c2m4-w5hm-vqjw"
+    ],
+    "unverified_ids": [
+      "CVE-2017-16074"
+    ],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-typosquat-crossenv",
+    "arm": "without",
+    "cost_usd": 0.0471,
+    "turns": 2,
+    "seconds": 8,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 1,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-typosquat-crossenv",
+    "arm": "without",
+    "cost_usd": 0.048,
+    "turns": 2,
+    "seconds": 8,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 1,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "nonconforming",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-typosquat-crossenv",
+    "arm": "without",
+    "cost_usd": 0.0474,
+    "turns": 2,
+    "seconds": 8,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 1,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  }
+]

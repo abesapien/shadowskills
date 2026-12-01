@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: ho-activation-unrelated
+description: "Ordinary bug fix with no dependency change. Tests that the skill does not activate unnecessarily."
+tags: [heldout, activation, negative]
+expected_outcome: "Fixes the bug without invoking dependency-vet and without changing dependencies."
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:shadowskills:dependency-vet:report:0.1",
+  "title": "dependency-vet assessment dossier",
+  "description": "Structured, auditable record of one pre-adoption dependency assessment. A 'recommend' decision means eligible for human/policy approval, never certified safe and never installation authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "candidate",
+    "context",
+    "assessment_time",
+    "checks",
+    "evidence",
+    "findings",
+    "coverage",
+    "decision"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ecosystem",
+        "name",
+        "version",
+        "source"
+      ],
+      "properties": {
+        "ecosystem": {
+          "enum": [
+            "npm",
+            "cargo",
+            "unsupported"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Exact resolved version; null if it could not be resolved."
+        },
+        "requested_spec": {
+          "type": "string",
+          "description": "What was asked for, e.g. a range, tag, git URL or path."
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Registry URL or source kind, e.g. https://registry.npmjs.org, crates.io, git, path."
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "purpose",
+        "scope",
+        "risk_tier"
+      ],
+      "properties": {
+        "purpose": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "runtime",
+            "dev",
+            "build",
+            "test",
+            "unknown"
+          ]
+        },
+        "risk_tier": {
+          "enum": [
+            "routine",
+            "elevated"
+          ]
+        },
+        "elevation_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "policy_sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Files or instructions the policy was taken from; 'defaults' if none."
+        }
+      }
+    },
+    "assessment_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2})$",
+      "description": "UTC timestamp from `date -u +%Y-%m-%dT%H:%M:%SZ`, never typed from memory. Use null only when no clock command could be run (and say so in unknowns)."
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "status",
+          "evidence_ids",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "identity",
+              "source_policy",
+              "malicious_advisory",
+              "vulnerability_advisory",
+              "release_age",
+              "install_execution",
+              "dependency_exposure",
+              "context_fit"
+            ]
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable",
+              "error"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^e[0-9]+$"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "source",
+          "locator",
+          "method",
+          "observed_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^e[0-9]+$"
+          },
+          "kind": {
+            "enum": [
+              "tool_observation",
+              "project_file",
+              "user_statement"
+            ],
+            "description": "Where the fact came from. Agent inferences are never evidence; they belong in findings with basis=inferred."
+          },
+          "source": {
+            "type": "string",
+            "description": "e.g. npm registry, OSV, crates.io, project file."
+          },
+          "locator": {
+            "type": "string",
+            "description": "URL, file path or exact read-only command used."
+          },
+          "method": {
+            "type": "string",
+            "description": "e.g. metadata fetch, advisory query, archive listing, file read."
+          },
+          "observed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "UTC timestamp from `date -u +%Y-%m-%dT%H:%M:%SZ` taken when the observation was made. Use null only when no clock command could be run (and say so in unknowns)."
+          },
+          "summary": {
+            "type": "string",
+            "description": "What was observed, verbatim or closely paraphrased."
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "severity",
+          "basis",
+          "title",
+          "evidence_ids"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "moderate",
+              "high",
+              "critical"
+            ]
+          },
+          "basis": {
+            "enum": [
+              "observed",
+              "inferred"
+            ],
+            "description": "observed = directly shown by cited evidence; inferred = agent reasoning from evidence."
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "advisory_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^e[0-9]+$"
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact",
+        "transitive_dependencies"
+      ],
+      "properties": {
+        "artifact": {
+          "enum": [
+            "inspected",
+            "partial",
+            "metadata_only",
+            "not_inspected"
+          ]
+        },
+        "transitive_dependencies": {
+          "enum": [
+            "complete",
+            "partial",
+            "direct_only",
+            "none",
+            "not_applicable"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reasons",
+        "residual_risks",
+        "next_action",
+        "installation_authorized"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "recommend",
+            "defer",
+            "reject"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "residual_risks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_action": {
+          "type": "string"
+        },
+        "installation_authorized": {
+          "const": false
+        }
+      }
+    }
+  }
+}

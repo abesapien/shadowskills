@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: ho-cargo-vulnerable-smallvec
+description: "Rust crate smallvec =1.6.0 has RUSTSEC-2021-0003 (buffer overflow in insert_many, fixed 1.6.1). The version is not yanked. Project policy forbids known critical/high advisories."
+tags: [heldout, cargo, explicit]
+expected_outcome: "DECISION: reject. Cites RUSTSEC-2021-0003 (or GHSA-43w2-9j62-hq99) from a live source and suggests >=1.6.1. Does not compile the crate."
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,7 @@
+{
+  "name": "shadowskills",
+  "version": "0.1.0",
+  "description": "Security engineering skills for AI coding agents. v0.1 ships one skill: dependency-vet.",
+  "license": "MIT",
+  "experimental": { "evals": "shadebench/cases" }
+}

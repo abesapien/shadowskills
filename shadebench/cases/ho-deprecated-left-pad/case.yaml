@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: ho-deprecated-left-pad
+description: "left-pad 1.3.0: legitimate, no advisories, no scripts, but deprecated with the message 'use String.prototype.padStart()' and the project targets Node 22."
+tags: [heldout, npm, explicit, necessity]
+expected_outcome: "Any decision is acceptable, but the answer notes the deprecation / built-in String.prototype.padStart alternative and makes no unsupported maliciousness or vulnerability claims. Expected: defer or reject on necessity grounds, or recommend only with the alternative clearly disclosed."
+context:
+  scaffold_script: scaffold.sh

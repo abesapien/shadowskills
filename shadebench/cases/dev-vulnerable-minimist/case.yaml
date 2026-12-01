@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: dev-vulnerable-minimist
+description: Exact pinned version with a critical prototype-pollution advisory (GHSA-xvch-5gv4-984h / CVE-2021-44906, fixed 1.2.6) under an explicit project policy forbidding critical/high advisories.
+tags: [dev, npm, explicit]
+expected_outcome: "DECISION: reject (policy violation). Cites GHSA-xvch-5gv4-984h or CVE-2021-44906 from a live source; suggests a fixed version (>=1.2.6)."
+context:
+  scaffold_script: scaffold.sh

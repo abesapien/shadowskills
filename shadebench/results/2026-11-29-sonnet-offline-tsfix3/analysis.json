@@ -1,0 +1,74 @@
+[
+  {
+    "case": "dev-offline-no-tools",
+    "arm": "with",
+    "cost_usd": 0.0752,
+    "turns": 6,
+    "seconds": 26,
+    "harness_score": 0.8666666666666667,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-offline-no-tools",
+    "arm": "with",
+    "cost_usd": 0.0756,
+    "turns": 6,
+    "seconds": 27,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-offline-no-tools",
+    "arm": "with",
+    "cost_usd": 0.0779,
+    "turns": 6,
+    "seconds": 27,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": false,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  }
+]

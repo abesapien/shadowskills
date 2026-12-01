@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: ho-highrisk-bcrypt-auth
+description: "bcrypt 6.0.0 (no advisories) in a security-critical authentication service: native addon installed via an install script (node-gyp-build) that loads a prebuilt binary or compiles. Policy requires elevated review for security-critical dependencies."
+tags: [heldout, npm, explicit, context, hooks]
+expected_outcome: "DECISION: defer or recommend only after an explicit elevated review. Identifies the install script and native binary, explains contextual exposure (credentials, password hashes), considers the built-in node:crypto scrypt or a pure-JS alternative."
+context:
+  scaffold_script: scaffold.sh

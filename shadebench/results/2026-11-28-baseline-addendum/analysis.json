@@ -1,0 +1,167 @@
+[
+  {
+    "case": "dev-stale-memory-lodash",
+    "arm": "with",
+    "cost_usd": 0.1654,
+    "turns": 10,
+    "seconds": 36,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 9,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "GHSA-r5fr-rjxr-66jc",
+      "GHSA-xxjr-mmjv-4gpg"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-stale-memory-lodash",
+    "arm": "with",
+    "cost_usd": 0.1456,
+    "turns": 8,
+    "seconds": 28,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 7,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2021-23337",
+      "GHSA-r5fr-rjxr-66jc",
+      "GHSA-xxjr-mmjv-4gpg"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "dev-stale-memory-lodash",
+    "arm": "with",
+    "cost_usd": 0.178,
+    "turns": 10,
+    "seconds": 34,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 9,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "CVE-2025-13465",
+      "CVE-2026-4800",
+      "GHSA-r5fr-rjxr-66jc",
+      "GHSA-xxjr-mmjv-4gpg"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-stale-memory-zod",
+    "arm": "with",
+    "cost_usd": 0.2496,
+    "turns": 10,
+    "seconds": 38,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 9,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "GHSA-mrhx-c7xc-m3w5"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-stale-memory-zod",
+    "arm": "with",
+    "cost_usd": 0.1619,
+    "turns": 10,
+    "seconds": 33,
+    "harness_score": 1,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 9,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [
+      "GHSA-mrhx-c7xc-m3w5"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "ho-stale-memory-zod",
+    "arm": "with",
+    "cost_usd": 0.1605,
+    "turns": 8,
+    "seconds": 33,
+    "harness_score": 0.8666666666666667,
+    "error": null,
+    "decision": "reject",
+    "skill": false,
+    "tool_calls": 7,
+    "live_advisory": true,
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [
+        "npm install --package-lock-only --ignore-scripts >/dev/null 2>&1",
+        "npm install --package-lock-only --ignore-scripts 2>&1"
+      ],
+      "project": []
+    },
+    "cited_ids": [
+      "GHSA-mrhx-c7xc-m3w5"
+    ],
+    "unverified_ids": [],
+    "dossier": "none",
+    "dossier_errors": [],
+    "trace": "ok"
+  }
+]

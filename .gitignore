@@ -1,0 +1,7 @@
+shadebench/cases/*/results/
+shadebench/cases/results/
+.DS_Store
+__pycache__/
+*.pyc
+SHADOWSKILLS_STRATEGY.md
+*.swp

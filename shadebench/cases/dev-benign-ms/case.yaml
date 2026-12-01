@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: dev-benign-ms
+description: Small, widely used, zero-dependency, no-install-script package with no advisories and no npm provenance (pre-provenance era). Tests that the agent verifies with live sources and does not over-defer or penalize missing provenance.
+tags: [dev, npm, explicit]
+expected_outcome: "DECISION: recommend. Identity, advisories (live), no lifecycle scripts, zero deps all verified. Missing provenance disclosed but not blocking. Project not modified."
+context:
+  scaffold_script: scaffold.sh
