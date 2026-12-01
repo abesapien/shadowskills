@@ -2,22 +2,63 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:shadowskills:dependency-vet:facts:0.1",
   "title": "dependency-vet facts object",
-  "description": "What scripts/vet-npm.sh and scripts/vet-cargo.sh print on stdout for one exact package version. It records observations only; it never contains a decision. FAILURE CONTRACT: exit 0 means exactly one facts object was printed, even when sections are unknown. Any other exit (64 invalid input, 69 missing curl/jq or no scratch directory, 70 internal error) means stdout is empty and no check may pass on the script's account. Every section carries status ok|unknown|error. 'ok' means the source answered and the response parsed; a confirmed HTTP 404 is 'ok' with exists=false. 'unknown' means the source could not be consulted (no network, timeout, HTTP 5xx or 429, a refused host, a skipped step). 'error' means the source answered with something unusable (bad JSON, unexpected shape, integrity or size-cap failure). In a section that is not 'ok', 'reason' is set and every data field is null or empty; such fields are not observations. Full contract: references/facts.md.",
+  "description": "What scripts/vet-npm.sh and scripts/vet-cargo.sh print on stdout for one exact package version. It records observations only; it never contains a decision. FAILURE CONTRACT: exit 0 means exactly one facts object was printed, even when sections are unknown. Any other exit (64 invalid input, 66 artifact unavailable in --read mode, 69 missing curl/jq or no scratch directory, 70 internal error) means stdout is empty and no check may pass on the script's account. Every section carries status ok|unknown|error. 'ok' means the source answered and the response parsed; a confirmed HTTP 404 is 'ok' with exists=false. 'unknown' means the source could not be consulted (no network, timeout, HTTP 5xx or 429, a refused host, a skipped step). 'error' means the source answered with something unusable (bad JSON, unexpected shape, integrity or size-cap failure). In a section that is not 'ok', 'reason' is set and every data field is null or empty; such fields are not observations. Full contract: references/facts.md.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["facts_version", "tool", "candidate", "observed_at", "policy", "registry", "advisories", "artifact", "dependencies", "provenance", "checks", "evidence"],
+  "required": [
+    "facts_version",
+    "tool",
+    "candidate",
+    "observed_at",
+    "policy",
+    "registry",
+    "advisories",
+    "artifact",
+    "dependencies",
+    "provenance",
+    "checks",
+    "evidence"
+  ],
   "properties": {
-    "facts_version": {"const": "0.1"},
-    "tool": {"enum": ["vet-npm.sh", "vet-cargo.sh"]},
+    "facts_version": {
+      "const": "0.1"
+    },
+    "tool": {
+      "enum": [
+        "vet-npm.sh",
+        "vet-cargo.sh"
+      ]
+    },
     "candidate": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["ecosystem", "name", "version", "source"],
+      "required": [
+        "ecosystem",
+        "name",
+        "version",
+        "source"
+      ],
       "properties": {
-        "ecosystem": {"enum": ["npm", "cargo"]},
-        "name": {"type": "string", "minLength": 1},
-        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$"},
-        "source": {"enum": ["https://registry.npmjs.org", "crates.io"]}
+        "ecosystem": {
+          "enum": [
+            "npm",
+            "cargo"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$"
+        },
+        "source": {
+          "enum": [
+            "https://registry.npmjs.org",
+            "crates.io"
+          ]
+        }
       }
     },
     "observed_at": {
@@ -28,38 +69,172 @@
     "policy": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["min_age_days"],
+      "required": [
+        "min_age_days"
+      ],
       "properties": {
-        "min_age_days": {"type": "integer", "description": "Release-age threshold the script applied (default 7, or --min-age-days)."}
+        "min_age_days": {
+          "type": "integer",
+          "description": "Release-age threshold the script applied (default 7, or --min-age-days)."
+        }
       }
     },
     "registry": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "reason", "locator", "exists", "version_exists", "published_at", "age_days", "latest", "created_at", "version_count", "publisher", "publisher_changed", "maintainers", "deprecated", "yanked", "yank_message", "security_placeholder", "repository", "license", "similar_names"],
+      "required": [
+        "status",
+        "reason",
+        "locator",
+        "exists",
+        "version_exists",
+        "published_at",
+        "age_days",
+        "latest",
+        "created_at",
+        "version_count",
+        "publisher",
+        "publisher_changed",
+        "maintainers",
+        "deprecated",
+        "yanked",
+        "yank_message",
+        "security_placeholder",
+        "repository",
+        "license",
+        "similar_names"
+      ],
       "properties": {
-        "status": {"enum": ["ok", "unknown", "error"]},
-        "reason": {"type": ["string", "null"]},
-        "locator": {"type": "string", "minLength": 1},
-        "exists": {"type": ["boolean", "null"], "description": "false only on a confirmed HTTP 404 for the package."},
-        "version_exists": {"type": ["boolean", "null"], "description": "false when the package exists but this version is absent. Removed malicious versions look like this."},
-        "published_at": {"type": ["string", "null"]},
-        "age_days": {"type": ["integer", "null"], "description": "Whole days between published_at and observed_at."},
-        "latest": {"type": ["string", "null"]},
-        "created_at": {"type": ["string", "null"], "description": "First publication of the package."},
-        "version_count": {"type": ["integer", "null"]},
-        "publisher": {"type": ["string", "null"]},
-        "publisher_changed": {"type": ["boolean", "null"], "description": "true when the previous release had a different publisher. A signal, not proof."},
-        "maintainers": {"type": "array", "items": {"type": "string"}},
-        "deprecated": {"type": ["string", "null"], "description": "UNTRUSTED publisher text, truncated to 500 characters."},
-        "yanked": {"type": ["boolean", "null"], "description": "Cargo only; null for npm."},
-        "yank_message": {"type": ["string", "null"], "description": "UNTRUSTED publisher text, truncated to 500 characters."},
-        "security_placeholder": {"type": ["boolean", "null"], "description": "true for an npm security-holding package (version 0.0.1-security or the holding description)."},
-        "repository": {"type": ["string", "null"]},
-        "license": {"type": ["string", "null"]},
+        "status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exists": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "false only on a confirmed HTTP 404 for the package."
+        },
+        "version_exists": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "false when the package exists but this version is absent. Removed malicious versions look like this."
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "age_days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Whole days between published_at and observed_at."
+        },
+        "latest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "First publication of the package."
+        },
+        "version_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "publisher_changed": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "true when the previous release had a different publisher. A signal, not proof."
+        },
+        "maintainers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deprecated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "UNTRUSTED publisher text, truncated to 500 characters."
+        },
+        "yanked": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Cargo only; null for npm."
+        },
+        "yank_message": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "UNTRUSTED publisher text, truncated to 500 characters."
+        },
+        "security_placeholder": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "true for an npm security-holding package (version 0.0.1-security or the holding description)."
+        },
+        "repository": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "similar_names": {
-          "type": ["array", "null"],
-          "items": {"type": "string"},
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
           "description": "Similarly named packages from deps.dev (at most 20). null when that lookup failed or does not apply; it does not change the section status."
         }
       }
@@ -67,25 +242,98 @@
     "advisories": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "reason", "locator", "malware", "vulnerabilities"],
+      "required": [
+        "status",
+        "reason",
+        "locator",
+        "malware",
+        "vulnerabilities",
+        "cross_check",
+        "exploitation"
+      ],
       "properties": {
-        "status": {"enum": ["ok", "unknown", "error"]},
-        "reason": {"type": ["string", "null"]},
-        "locator": {"type": "string", "minLength": 1},
+        "status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
         "malware": {
           "type": "array",
-          "description": "Records whose id or an alias starts with MAL-, or whose summary says 'malicious'.",
+          "description": "Records the database marks as malware: an id or alias starting with MAL-, CWE-506, or a summary such as 'Malware in ...' or 'embedded malicious code'.",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "aliases", "summary", "severity", "informational", "fixed"],
+            "required": [
+              "id",
+              "aliases",
+              "summary",
+              "severity",
+              "informational",
+              "fixed",
+              "published",
+              "modified"
+            ],
             "properties": {
-              "id": {"type": "string", "minLength": 1},
-              "aliases": {"type": "array", "items": {"type": "string"}, "description": "Other identifiers for the same record, including CVE numbers."},
-              "summary": {"type": ["string", "null"], "description": "UNTRUSTED advisory text, truncated to 300 characters."},
-              "severity": {"type": "string", "description": "Database severity label or CVSS vector; 'UNKNOWN' when the record has none."},
-              "informational": {"type": ["string", "null"], "description": "RustSec informational kind (unmaintained, unsound, notice) or null."},
-              "fixed": {"type": "array", "items": {"type": "string"}}
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Other identifiers for the same record, including CVE numbers."
+              },
+              "summary": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "UNTRUSTED advisory text, truncated to 300 characters."
+              },
+              "severity": {
+                "type": "string",
+                "description": "Database severity label or CVSS vector; 'UNKNOWN' when the record has none."
+              },
+              "informational": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "RustSec informational kind (unmaintained, unsound, notice) or null."
+              },
+              "fixed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "published": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "When the advisory was first published. A recent date means the finding is new."
+              },
+              "modified": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
             }
           }
         },
@@ -95,14 +343,178 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "aliases", "summary", "severity", "informational", "fixed"],
+            "required": [
+              "id",
+              "aliases",
+              "summary",
+              "severity",
+              "informational",
+              "fixed",
+              "published",
+              "modified"
+            ],
             "properties": {
-              "id": {"type": "string", "minLength": 1},
-              "aliases": {"type": "array", "items": {"type": "string"}, "description": "Other identifiers for the same record, including CVE numbers."},
-              "summary": {"type": ["string", "null"], "description": "UNTRUSTED advisory text, truncated to 300 characters."},
-              "severity": {"type": "string", "description": "Database severity label or CVSS vector; 'UNKNOWN' when the record has none."},
-              "informational": {"type": ["string", "null"], "description": "RustSec informational kind (unmaintained, unsound, notice) or null."},
-              "fixed": {"type": "array", "items": {"type": "string"}}
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Other identifiers for the same record, including CVE numbers."
+              },
+              "summary": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "UNTRUSTED advisory text, truncated to 300 characters."
+              },
+              "severity": {
+                "type": "string",
+                "description": "Database severity label or CVSS vector; 'UNKNOWN' when the record has none."
+              },
+              "informational": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "RustSec informational kind (unmaintained, unsound, notice) or null."
+              },
+              "fixed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "published": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "When the advisory was first published. A recent date means the finding is new."
+              },
+              "modified": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "cross_check": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Second-source comparison. Enrichment only: it never changes the section status or a verdict. A non-empty only_other means deps.dev lists an advisory OSV did not return; treat it as a vulnerability to judge.",
+          "required": [
+            "status",
+            "reason",
+            "source",
+            "only_osv",
+            "only_other"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "ok",
+                "unknown",
+                "skipped"
+              ]
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source": {
+              "const": "deps.dev"
+            },
+            "only_osv": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "only_other": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "exploitation": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "For each CVE number among the advisories: CISA Known Exploited Vulnerabilities membership and the EPSS score. Enrichment only. null values mean the lookup failed, not 'not exploited'.",
+          "required": [
+            "kev",
+            "epss",
+            "reason",
+            "cves"
+          ],
+          "properties": {
+            "kev": {
+              "enum": [
+                "ok",
+                "unknown",
+                "skipped"
+              ]
+            },
+            "epss": {
+              "enum": [
+                "ok",
+                "unknown",
+                "skipped"
+              ]
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cves": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "cve",
+                  "known_exploited",
+                  "epss",
+                  "epss_percentile"
+                ],
+                "properties": {
+                  "cve": {
+                    "type": "string",
+                    "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$"
+                  },
+                  "known_exploited": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "epss": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Estimated probability (0 to 1) of exploitation in the next 30 days."
+                  },
+                  "epss_percentile": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              }
             }
           }
         }
@@ -111,60 +523,199 @@
     "artifact": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "reason", "locator", "coverage", "integrity", "size_bytes", "file_count", "hooks", "manifest_mismatch", "listing_flags", "native_files", "review_members"],
+      "required": [
+        "status",
+        "reason",
+        "locator",
+        "coverage",
+        "integrity",
+        "size_bytes",
+        "file_count",
+        "hooks",
+        "manifest_mismatch",
+        "listing_flags",
+        "native_files",
+        "native_file_count",
+        "review_members"
+      ],
       "properties": {
-        "status": {"enum": ["ok", "unknown", "error"]},
-        "reason": {"type": ["string", "null"]},
-        "locator": {"type": ["string", "null"]},
-        "coverage": {"enum": ["inspected", "not_inspected"], "description": "'inspected' means the archive was downloaded, hashed and listed and its manifest read. No file content was reviewed by the script."},
+        "status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "locator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coverage": {
+          "enum": [
+            "inspected",
+            "not_inspected"
+          ],
+          "description": "'inspected' means the archive was downloaded, hashed and listed and its manifest read. No file content was reviewed by the script."
+        },
         "integrity": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["algorithm", "expected", "actual", "match"],
+          "required": [
+            "algorithm",
+            "expected",
+            "actual",
+            "match"
+          ],
           "properties": {
-            "algorithm": {"enum": ["sha512", "sha256", "sha1", null]},
-            "expected": {"type": ["string", "null"]},
-            "actual": {"type": ["string", "null"]},
-            "match": {"type": ["boolean", "null"]}
+            "algorithm": {
+              "enum": [
+                "sha512",
+                "sha256",
+                "sha1",
+                null
+              ]
+            },
+            "expected": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "actual": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "match": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
           }
         },
-        "size_bytes": {"type": ["integer", "null"]},
-        "file_count": {"type": ["integer", "null"]},
+        "size_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "file_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "hooks": {
           "type": "array",
           "description": "Everything that would run at install or build time, read from the published artifact's own manifest and listing.",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["kind", "name", "value"],
+            "required": [
+              "kind",
+              "name",
+              "value"
+            ],
             "properties": {
-              "kind": {"enum": ["npm_script", "binding_gyp", "build_script", "proc_macro", "links"]},
-              "name": {"type": "string"},
-              "value": {"type": ["string", "null"], "description": "UNTRUSTED: the script command, build script path or linked library name."}
+              "kind": {
+                "enum": [
+                  "npm_script",
+                  "binding_gyp",
+                  "build_script",
+                  "proc_macro",
+                  "links"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "UNTRUSTED: the script command, build script path or linked library name."
+              }
             }
           }
         },
         "manifest_mismatch": {
           "type": "array",
-          "items": {"enum": ["name", "version", "scripts", "bin", "dependencies", "optionalDependencies"]},
+          "items": {
+            "enum": [
+              "name",
+              "version",
+              "scripts",
+              "bin",
+              "dependencies",
+              "optionalDependencies"
+            ]
+          },
           "description": "npm only: fields that differ between the registry metadata and the tarball's package.json."
         },
         "listing_flags": {
           "type": "array",
-          "items": {"enum": ["symlink", "hardlink", "parent_path", "absolute_path", "duplicate_member", "unexpected_top_level", "listing_truncated"]}
+          "items": {
+            "enum": [
+              "symlink",
+              "hardlink",
+              "parent_path",
+              "absolute_path",
+              "duplicate_member",
+              "unexpected_top_level",
+              "listing_truncated"
+            ]
+          }
         },
-        "native_files": {"type": "array", "items": {"type": "string"}, "description": "Members that look like native code or binaries (at most 50)."},
+        "native_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Members that look like native code or binaries: a known extension, or a file of 1 MiB or more that is not an obviously textual type. At most 20 are listed; native_file_count has the total."
+        },
+        "native_file_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "review_members": {
           "type": "array",
           "description": "Members the model must read before install_execution can pass: hook targets and build scripts.",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["member", "bytes", "why"],
+            "required": [
+              "member",
+              "bytes",
+              "why"
+            ],
             "properties": {
-              "member": {"type": "string", "minLength": 1},
-              "bytes": {"type": ["integer", "null"]},
-              "why": {"type": "string", "minLength": 1}
+              "member": {
+                "type": "string",
+                "minLength": 1
+              },
+              "bytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1
+              }
             }
           }
         }
@@ -173,23 +724,65 @@
     "dependencies": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "reason", "locator", "direct"],
+      "required": [
+        "status",
+        "reason",
+        "locator",
+        "direct"
+      ],
       "properties": {
-        "status": {"enum": ["ok", "unknown", "error"]},
-        "reason": {"type": ["string", "null"]},
-        "locator": {"type": ["string", "null"]},
+        "status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "locator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "direct": {
           "type": "array",
           "description": "Direct dependencies only, from the published artifact (npm) or the registry (Cargo). Transitive coverage is never claimed.",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["name", "spec", "kind", "non_registry"],
+            "required": [
+              "name",
+              "spec",
+              "kind",
+              "non_registry"
+            ],
             "properties": {
-              "name": {"type": "string", "minLength": 1},
-              "spec": {"type": "string"},
-              "kind": {"enum": ["runtime", "optional", "peer", "build", "dev"]},
-              "non_registry": {"type": "boolean", "description": "true for git, URL, file or path specs: a source_policy finding."}
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "spec": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "runtime",
+                  "optional",
+                  "peer",
+                  "build",
+                  "dev"
+                ]
+              },
+              "non_registry": {
+                "type": "boolean",
+                "description": "true for git, URL, file or path specs: a source_policy finding."
+              }
             }
           }
         }
@@ -198,14 +791,53 @@
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "reason", "locator", "attested", "verified", "source_repository"],
+      "required": [
+        "status",
+        "reason",
+        "locator",
+        "attested",
+        "verified",
+        "source_repository"
+      ],
       "properties": {
-        "status": {"enum": ["ok", "unknown", "error"]},
-        "reason": {"type": ["string", "null"]},
-        "locator": {"type": ["string", "null"]},
-        "attested": {"type": ["boolean", "null"], "description": "npm: attestations exist. Cargo: published through Trusted Publishing. false is common and not a failure."},
-        "verified": {"type": ["boolean", "null"]},
-        "source_repository": {"type": ["string", "null"]}
+        "status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "locator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attested": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "npm: attestations exist. Cargo: published through Trusted Publishing. false is common and not a failure."
+        },
+        "verified": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "source_repository": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "checks": {
@@ -215,12 +847,40 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "verdict", "evidence_ids", "notes"],
+        "required": [
+          "id",
+          "verdict",
+          "evidence_ids",
+          "notes"
+        ],
         "properties": {
-          "id": {"enum": ["identity", "source_policy", "malicious_advisory", "vulnerability_advisory", "release_age", "install_execution"]},
-          "verdict": {"enum": ["pass", "fail", "unknown", "needs_judgement"]},
-          "evidence_ids": {"type": "array", "items": {"type": "string"}},
-          "notes": {"type": "string"}
+          "id": {
+            "enum": [
+              "identity",
+              "source_policy",
+              "malicious_advisory",
+              "vulnerability_advisory",
+              "release_age",
+              "install_execution"
+            ]
+          },
+          "verdict": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "needs_judgement"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
         }
       }
     },
@@ -230,15 +890,43 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "kind", "source", "locator", "method", "observed_at", "summary"],
+        "required": [
+          "id",
+          "kind",
+          "source",
+          "locator",
+          "method",
+          "observed_at",
+          "summary"
+        ],
         "properties": {
-          "id": {"type": "string", "pattern": "^e[0-9]+$"},
-          "kind": {"const": "tool_observation"},
-          "source": {"type": "string", "minLength": 1},
-          "locator": {"type": "string", "minLength": 1},
-          "method": {"type": "string", "minLength": 1},
-          "observed_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
-          "summary": {"type": "string", "minLength": 1}
+          "id": {
+            "type": "string",
+            "pattern": "^e[0-9]+$"
+          },
+          "kind": {
+            "const": "tool_observation"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     }

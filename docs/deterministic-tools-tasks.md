@@ -1,7 +1,7 @@
 # Task list: deterministic tools for `dependency-vet`
 
 Target release: v0.2.0. Branch: `feat/deterministic-tools`.
-Status as of 2026-12-01: phase 1 done, phase 2 next.
+Status as of 2026-12-01: phases 1 and 2 done except the `shellcheck` run in 2.4. Phase 3 next.
 
 Tick a box when the task's "done when" is met. Add the date and a one-line
 note after the box when something changes.
@@ -60,34 +60,48 @@ Phase 1 output: `assets/facts.schema.json`, `assets/example-facts.json`,
 
 ## Phase 2: Scripts
 
-- [ ] **2.1 `scripts/vet-npm.sh <name> <version>`.** Port sections 0 to 5 of
+Phase 2 output, all under `skills/dependency-vet/scripts/`: `vet-npm.sh`,
+`vet-cargo.sh`, `check-dossier.sh`, the shared `_lib.sh`, and the jq programs
+`dv.jq`, `npm.jq`, `cargo.jq` and `dossier.jq`. A run takes 1 to 3 seconds and
+prints 3 to 7 KB.
+
+- [x] 2026-12-01. Checked live against 12 npm packages, including all six named here.
+      **2.1 `scripts/vet-npm.sh <name> <version>`.** Port sections 0 to 5 of
       `references/npm.md`. One call, one JSON object on stdout, diagnostics on
       stderr.
       Done when: output for `ms@2.1.3`, `esbuild`, `zod@3.23.8`, `crossenv`,
       `chalk@5.6.1` and an invented name matches what the recipes show by hand.
-- [ ] **2.2 `scripts/vet-cargo.sh <crate> <version>`.** Port sections 0 to 4 of
+- [x] 2026-12-01. Checked live against 6 crates, including a proc-macro crate and two missing ones.
+      **2.2 `scripts/vet-cargo.sh <crate> <version>`.** Port sections 0 to 4 of
       `references/cargo.md`.
       Done when: output for `smallvec@1.6.0` and `openssl-sys@0.9.103` matches
       the recipes.
-- [ ] **2.3 Hook file reader.** Add a way to print one archive member with a
+- [x] 2026-12-01. Built as a `--read <member>` flag on both scripts. It re-verifies integrity first.
+      **2.3 Hook file reader.** Add a way to print one archive member with a
       byte cap (a `--read <member>` flag or a small second script), so elevated
       review does not need the model to retype `tar` commands.
       Done when: it prints `install.js` from the esbuild tarball and refuses
       members with `../`, absolute paths or duplicate names.
-- [ ] **2.4 Hardening.** Keep every guard the recipes have: name and version
+- [ ] 2026-12-01. Every guard is in place and was exercised by hand (bad
+      names, shell metacharacters, `../` and glob members, offline, missing
+      `jq`, no leftover scratch directories). Still open: `shellcheck` is not
+      installed on this machine, so that run has not happened.
+      **2.4 Hardening.** Keep every guard the recipes have: name and version
       validation, `--arg` only, HTTPS only, tarball host check, size cap,
       verified scratch directory outside the project, cleanup on exit, no
       `eval`, no `npm` or `cargo` commands.
       Done when: `shellcheck` is clean and a review against the Boundaries
       section of `SKILL.md` finds no gap.
-- [ ] **2.5 Dossier check (in scope, agreed 2026-11-30).**
+- [x] 2026-12-01. Same verdict as the Python validator on all 307 archived dossiers (277 valid, 30 invalid). Messages differ only in quote style.
+      **2.5 Dossier check (in scope, agreed 2026-11-30).**
       `scripts/check-dossier.sh`, a `jq` version of the consistency rules in
       `shadebench/scripts/validate_report.py`, which the model runs before
       answering.
       Done when: it agrees with the Python validator on every archived dossier
       under `shadebench/results/`.
 
-- [ ] **2.6 Advisory freshness (added 2026-12-01).** Three additions to the
+- [x] 2026-12-01. Live on `zod@3.23.8`, `lodash@4.17.21`, `minimist@0.0.8`, `smallvec@1.6.0`. README and allow-list changes are tasks 6.1 and 5.2.
+      **2.6 Advisory freshness (added 2026-12-01).** Three additions to the
       `advisories` section, in both scripts:
       - `published` and `modified` dates on every advisory;
       - a cross-check against deps.dev, reporting advisory IDs that one source
@@ -127,7 +141,9 @@ Not in v0.2: an NVD keyword search for CVEs not yet mapped to a package
 
 ## Phase 4: Skill text
 
-- [ ] **4.1 `SKILL.md` workflow.** Tell the model to run the script first, use
+- [ ] Note from phase 2: the scripts always query the public registry, so the
+      text must keep the private-scope rule ahead of running them.
+      **4.1 `SKILL.md` workflow.** Tell the model to run the script first, use
       the facts object for steps 2 to 6, and fall back to the references when
       the script cannot run. State that the script is run, not read.
       Done when: the file is still under 500 lines and about 5k tokens, and a

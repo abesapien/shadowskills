@@ -1,0 +1,113 @@
+#!/usr/bin/env bash
+# vet-npm.sh: collect the facts for one exact npm package version.
+#
+# Usage:
+#   vet-npm.sh [--min-age-days N] <name> <version>
+#       Print one facts object (assets/facts.schema.json) on stdout.
+#   vet-npm.sh --read <member> [--read <member> ...] <name> <version>
+#       Print those archive members, byte-capped, for reading. Nothing is run.
+#
+# Read-only. It never installs, imports, builds or executes the candidate, never
+# runs npm, and writes only to a scratch directory that it deletes on exit.
+#
+# Exit: 0 output printed | 64 invalid input | 66 artifact unavailable (--read)
+#       69 missing curl/jq or no scratch directory | 70 internal error.
+# On any non-zero exit stdout is empty. See references/facts.md.
+set -u
+DV_HERE="$(cd "$(dirname "$0")" && pwd)" || exit 70
+# shellcheck source=_lib.sh
+. "$DV_HERE/_lib.sh"
+
+MIN_AGE=7
+READ_MODE=0
+MEMBERS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --min-age-days) [ $# -ge 2 ] || dv_die 64 "--min-age-days needs a value"; MIN_AGE="$2"; shift 2 ;;
+    --read)         [ $# -ge 2 ] || dv_die 64 "--read needs a member path"; READ_MODE=1; MEMBERS+=("$2"); shift 2 ;;
+    --)             shift; break ;;
+    -*)             dv_die 64 "unknown option: $1" ;;
+    *)              break ;;
+  esac
+done
+[ $# -eq 2 ] || dv_die 64 "usage: vet-npm.sh [--min-age-days N] [--read <member>]... <name> <exact-version>"
+NAME="$1"; VER="$2"
+
+printf '%s' "$NAME" | grep -Eq '^(@[a-z0-9][a-z0-9._~-]*/)?[a-z0-9][a-z0-9._~-]*$' \
+  || dv_die 64 "not a plain npm package name: refusing to query"
+[ "${#NAME}" -le 214 ] || dv_die 64 "package name too long"
+printf '%s' "$VER" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$' \
+  || dv_die 64 "not an exact version (resolve ranges and tags to one version first)"
+printf '%s' "$MIN_AGE" | grep -Eq '^[0-9]{1,5}$' || dv_die 64 "--min-age-days must be a whole number"
+
+dv_prereqs
+dv_scratch
+NOW="$(dv_now)"
+REG=https://registry.npmjs.org
+PKG="$(printf '%s' "$NAME" | sed 's#/#%2F#')"   # @scope/name -> @scope%2Fname
+
+# 1. Registry metadata.
+dv_json_fetch registry "$D/packument.json" "$DV_MAX_JSON" "$REG/$PKG"
+REG_CLASS="$DV_CLASS"
+
+# 2. Published tarball: download, hash, list, read package.json. Never extracted to disk.
+dv_artifact_init
+if [ "$REG_CLASS" = ok ]; then
+  URL="$(jq -r --arg v "$VER" '(.versions // {})[$v].dist.tarball // "" | strings' "$D/packument.json" 2>/dev/null)"
+  if [ -z "$URL" ]; then
+    TB_WHY="no tarball for this version"
+  elif printf '%s' "$URL" | grep -Eq '^https://registry\.npmjs\.org/[A-Za-z0-9@._~/+-]+\.tgz$'; then
+    dv_artifact "$URL" "$D/pkg.tgz"
+  else
+    TB_URL="$(printf '%s' "$URL" | head -c 300)"
+    TB_CLASS=error; TB_WHY="the tarball URL is not a plain https://registry.npmjs.org/ path"
+  fi
+fi
+if [ "$TB_CLASS" = ok ]; then
+  TOP="$(dv_top)"
+  if [ -z "$TOP" ]; then
+    TB_CLASS=error; TB_WHY="the archive's top-level directory has an unexpected name"
+  else
+    tar -xOzf "$D/pkg.tgz" "$TOP/package.json" 2>/dev/null | head -c "$DV_MAX_MANIFEST" > "$D/manifest.json"
+    if ! jq -e 'type == "object"' "$D/manifest.json" >/dev/null 2>&1; then
+      printf 'null\n' > "$D/manifest.json"
+      TB_CLASS=error; TB_WHY="package.json in the tarball is missing, duplicated or not valid JSON"
+    fi
+  fi
+fi
+
+if [ "$READ_MODE" -eq 1 ]; then
+  [ "$TB_CLASS" = ok ] || dv_die 66 "cannot read members: $TB_WHY"
+  WANT="$(jq -r --arg v "$VER" '(.versions // {})[$v].dist | "\(.integrity // "") sha1hex-\(.shasum // "")"' "$D/packument.json" 2>/dev/null)"
+  case " $WANT " in
+    *" sha512-${TB_SHA512:-unverified} "*) : ;;
+    *" sha512-"*) dv_die 66 "cannot read members: the tarball does not match the registry digest" ;;
+    *" sha1hex-${TB_SHA1:-unverified} "*) : ;;
+    *) dv_die 66 "cannot read members: the tarball's integrity could not be verified" ;;
+  esac
+  dv_read_members "$D/pkg.tgz" "${MEMBERS[@]}" > "$D/read.out" || exit $?
+  cat "$D/read.out"
+  exit 0
+fi
+dv_artifact_meta
+
+# 3. Advisories: OSV, then a deps.dev cross-check and exploitation data.
+dv_osv npm "$NAME" "$VER"
+dv_json_fetch depsdev "$D/depsdev.json" 4194304 "https://api.deps.dev/v3/systems/npm/packages/$PKG/versions/$VER"
+dv_exploitation
+
+# 4. Lookalike names and provenance. Both are informative.
+dv_json_fetch similar "$D/similar.json" 4194304 \
+  "https://api.deps.dev/v3alpha/systems/npm/packages/$PKG:similarlyNamedPackages"
+dv_fetch /dev/null 1048576 "$REG/-/npm/v1/attestations/$PKG@$VER"
+dv_meta attest
+
+jq -s 'add' "$D"/meta.*.json > "$D/meta.json" || dv_die 70 "could not combine fetch records"
+
+dv_emit "$DV_HERE/npm.jq" \
+  --arg name "$NAME" --arg ver "$VER" --arg now "$NOW" --argjson minage "$MIN_AGE" \
+  --slurpfile meta "$D/meta.json" \
+  --slurpfile packument "$D/packument.json" --slurpfile manifest "$D/manifest.json" \
+  --slurpfile osv "$D/osv.json" --slurpfile depsdev "$D/depsdev.json" --slurpfile similar "$D/similar.json" \
+  --slurpfile kev "$D/kev.json" --slurpfile epss "$D/epss.json" \
+  --rawfile names "$D/names.txt" --rawfile verbose "$D/verbose.txt"

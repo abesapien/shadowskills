@@ -61,10 +61,14 @@ class FactsSchemaTests(unittest.TestCase):
     def test_unknown_section_with_null_data_is_valid(self):
         doc = copy.deepcopy(EXAMPLE)
         doc["advisories"] = {"status": "unknown", "reason": "curl exit 6: could not resolve api.osv.dev",
-                             "locator": "POST https://api.osv.dev/v1/query", "malware": [], "vulnerabilities": []}
+                             "locator": "POST https://api.osv.dev/v1/query", "malware": [], "vulnerabilities": [],
+                             "cross_check": {"status": "skipped", "reason": "primary advisory query failed",
+                                             "source": "deps.dev", "only_osv": [], "only_other": []},
+                             "exploitation": {"kev": "skipped", "epss": "skipped",
+                                              "reason": "primary advisory query failed", "cves": []}}
         doc["artifact"].update({"status": "unknown", "reason": "no network", "locator": None, "coverage": "not_inspected",
                                 "integrity": {"algorithm": None, "expected": None, "actual": None, "match": None},
-                                "size_bytes": None, "file_count": None})
+                                "size_bytes": None, "file_count": None, "native_file_count": None})
         self.assertEqual(errs(doc), [])
 
     def test_no_decision_vocabulary_in_verdicts(self):
@@ -86,10 +90,25 @@ class FactsSchemaTests(unittest.TestCase):
     def test_advisory_requires_aliases(self):
         doc = copy.deepcopy(EXAMPLE)
         doc["advisories"]["vulnerabilities"] = [{"id": "GHSA-xxxx-xxxx-xxxx", "summary": "s", "severity": "HIGH",
-                                                 "informational": None, "fixed": []}]
+                                                 "informational": None, "fixed": [],
+                                                 "published": "2026-10-01T18:32:46Z", "modified": None}]
         self.assertTrue(errs(doc))
         doc["advisories"]["vulnerabilities"][0]["aliases"] = ["CVE-2026-0001"]
         self.assertEqual(errs(doc), [])
+
+    def test_exploitation_null_is_allowed_but_not_a_string(self):
+        doc = copy.deepcopy(EXAMPLE)
+        cve = {"cve": "CVE-2026-0001", "known_exploited": None, "epss": None, "epss_percentile": None}
+        doc["advisories"]["exploitation"] = {"kev": "unknown", "epss": "unknown", "reason": "KEV: HTTP 503", "cves": [cve]}
+        self.assertEqual(errs(doc), [])
+        cve["known_exploited"] = "no"
+        self.assertTrue(errs(doc))
+
+    def test_enrichment_cannot_be_omitted(self):
+        for k in ("cross_check", "exploitation"):
+            doc = copy.deepcopy(EXAMPLE)
+            del doc["advisories"][k]
+            self.assertTrue(errs(doc), k)
 
 
 if __name__ == "__main__":

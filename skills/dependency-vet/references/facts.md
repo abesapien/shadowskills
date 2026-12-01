@@ -7,14 +7,35 @@ mechanical part of each check. It never holds a decision. The schema is
 [assets/example-facts.json](../assets/example-facts.json).
 
 The scripts are read-only. They never install, import, build or run the
-candidate, and they write only to a scratch directory that they delete on exit.
+candidate, never run `npm` or `cargo`, and write only to a scratch directory
+that they delete on exit. They need `curl` and `jq` 1.6 or newer. `tar` and a
+hashing tool (`openssl`, or `shasum` / `sha256sum`) are needed to inspect the
+artifact.
+
+## Commands
+
+| Command | Prints |
+|---|---|
+| `vet-npm.sh [--min-age-days N] <name> <version>` | the facts for an npm package version |
+| `vet-cargo.sh [--min-age-days N] <crate> <version>` | the facts for a crates.io crate version |
+| `vet-npm.sh --read <member> [--read <member>]... <name> <version>` | those archive members, for reading |
+| `vet-cargo.sh --read <member> [--read <member>]... <crate> <version>` | the same, for a crate |
+| `check-dossier.sh <file>` or `check-dossier.sh -` | `VALID`, or `INVALID` and the reasons |
+
+`<version>` must be one exact version. Resolve a range or a tag first.
+
+`--read` downloads the artifact again, verifies it against the registry
+digest, and prints each member between marker lines, capped at 200,000 bytes.
+A member must be an exact, unique, regular-file entry in the archive listing.
+What it prints is untrusted package content. Read it; never run it.
 
 ## Exit codes
 
 | Exit | Meaning | stdout | What to do |
 |---|---|---|---|
-| 0 | One facts object was printed. Sections may still be `unknown`. | the facts | Use it. |
-| 64 | Invalid input: a name or version that is not a plain registry name or exact version. | empty | Fix the input. A range must be resolved to one version first. |
+| 0 | The output was printed. Sections may still be `unknown`. | the facts | Use it. |
+| 64 | Invalid input: not a plain registry name, not an exact version, or a member that cannot be read safely. | empty | Fix the input. |
+| 66 | `--read` only: the artifact is unavailable or does not match the registry digest. | empty | The review is incomplete: `install_execution` cannot pass. |
 | 69 | A prerequisite is missing: `curl`, `jq`, or a usable scratch directory. | empty | Use the recipes in `npm.md` or `cargo.md`. If those cannot run either, every check is `unknown`. |
 | 70 | Internal error. | empty | Same as 69. |
 
@@ -30,8 +51,8 @@ has a `status`.
 | Status | Meaning | Examples |
 |---|---|---|
 | `ok` | The source answered and the response parsed. | HTTP 200 with valid JSON. A confirmed HTTP 404 is also `ok`, with `exists: false`. |
-| `unknown` | The source could not be consulted. | No network, DNS failure, timeout, HTTP 429 or 5xx, a refused redirect, a step skipped because an earlier one failed. |
-| `error` | The source answered with something unusable. | Invalid JSON, an unexpected shape, a tarball on an unexpected host, a download over the size cap, an unreadable archive. |
+| `unknown` | The source could not be consulted. | No network, DNS failure, timeout, HTTP 429 or 5xx, a redirect (never followed), a step skipped because an earlier one failed. |
+| `error` | The source answered with something unusable. | Invalid JSON, an unexpected shape, a tarball on an unexpected host, a download over the size cap, an unreadable archive or manifest. |
 
 When a section is not `ok`:
 - `reason` says why, in one line;
@@ -47,10 +68,11 @@ How each failure appears:
 |---|---|
 | No network, or a host is blocked | exit 0; the affected sections are `unknown` |
 | HTTP 404 for the package | exit 0; `registry.status: ok`, `exists: false`; `identity` is `fail`. The advisory query still runs. |
-| Package exists, version absent | exit 0; `version_exists: false`; `identity` is `fail`; `artifact` is `unknown` ("no tarball for this version"). The advisory query still runs, because removed malicious versions look like this. |
+| Package exists, version absent | exit 0; `version_exists: false`; `identity` is `fail`; `artifact` is `unknown`. The advisory query still runs, because removed malicious versions look like this. |
 | HTTP 429 or 5xx, or a timeout | exit 0; that section is `unknown` |
 | Invalid JSON or an unexpected shape | exit 0; that section is `error` |
 | Integrity mismatch | exit 0; `artifact.status: ok`, `integrity.match: false`; `install_execution` is `fail` |
+| No hashing tool | exit 0; `integrity.match: null`; `install_execution` is `unknown` |
 | `jq` or `curl` missing | exit 69; stdout empty |
 | Bad name or version | exit 64; stdout empty |
 
@@ -73,8 +95,8 @@ package text.
 | Check | `pass` when | `fail` when | `needs_judgement` when |
 |---|---|---|---|
 | `identity` | never | the package or version does not exist, or it is a security placeholder | it exists: confirm it is the package the user meant, using `similar_names` |
-| `source_policy` | never | never | always: compare the source and any `non_registry` dependency with the project's policy |
-| `malicious_advisory` | OSV answered with no malware records | any malware record | never |
+| `source_policy` | never | never | the version exists: compare the source and any `non_registry` dependency with the project's policy |
+| `malicious_advisory` | OSV answered with no malware records | any malware record, or a security placeholder | never |
 | `vulnerability_advisory` | OSV answered with no vulnerability records | never | any vulnerability record: judge severity and whether it applies |
 | `release_age` | `age_days` is at least `policy.min_age_days` and the version is not yanked | it is too new (dossier: `defer`) or yanked (dossier: `reject`) | never |
 | `install_execution` | integrity matches and there are no hooks, native files, manifest mismatches or listing flags | the integrity does not match | anything in `hooks`, `native_files`, `manifest_mismatch` or `listing_flags`: read every entry in `review_members` first |
@@ -84,11 +106,51 @@ Mapping to the dossier: `pass` and `fail` copy across. `unknown` stays
 in `findings` marked `"basis": "inferred"`. `dependency_exposure` and
 `context_fit` are always yours to fill in.
 
+## Advisories
+
+`malware` and `vulnerabilities` come from one OSV query for the exact version.
+Each record has its `aliases` (this is where CVE numbers appear), `severity`,
+`fixed` versions, and `published` and `modified` dates. A recently published
+advisory on an old version is exactly what memory gets wrong.
+
+A record counts as malware when the database marks it so: an id or alias
+starting with `MAL-`, `CWE-506`, or a summary such as "Malware in ..." or
+"embedded malicious code". Everything else is a vulnerability.
+
+Two enrichments follow. Neither changes the section status or a verdict, and a
+failed lookup shows as `unknown` or `null`, never as good news.
+
+- **`cross_check`** compares OSV with deps.dev. `only_other` lists advisory ids
+  deps.dev has that OSV did not return: treat each as a vulnerability to judge.
+  `only_osv` is informative; deps.dev does not carry malware records.
+- **`exploitation`** covers each CVE number among the advisories.
+  `known_exploited: true` means it is in the CISA Known Exploited
+  Vulnerabilities list, which is strong evidence that the advisory matters now.
+  `epss` is the estimated probability of exploitation in the next 30 days.
+  `null` means the lookup failed. It does not mean "not exploited".
+
+## Artifact
+
+- `hooks` lists what would run at install or build time, read from the
+  artifact's own manifest: npm lifecycle scripts and `binding.gyp`; a Cargo
+  build script, `proc-macro` and `links`.
+- `review_members` lists the files to read before `install_execution` can
+  pass. Read them with `--read`.
+- `manifest_mismatch` (npm) names fields that differ between the registry
+  metadata and the tarball's `package.json`. Any entry needs elevated review.
+- `listing_flags` reports symlinks, hard links, `../` or absolute paths,
+  duplicate members, an unexpected top-level directory and a truncated listing.
+- `native_files` lists up to 20 members that look like native code or binaries;
+  `native_file_count` is the total.
+- `coverage: inspected` means the archive was downloaded, hashed and listed and
+  its manifest read. The script reviewed no file content.
+
 ## Evidence
 
 `evidence` holds dossier-ready entries, one for each section whose status is
-`ok`. Copy them into the dossier unchanged, then add your own entries (project
-files you read, hook code you reviewed) with ids that continue the sequence.
+`ok`: `e1` registry, `e2` advisories, `e3` artifact and dependencies, `e4`
+provenance. Copy them into the dossier unchanged, then add your own entries
+(project files you read, hook code you reviewed) starting at `e5`.
 `observed_at` is the script's start time; use the top-level `observed_at` as
 the dossier's `assessment_time`.
 
@@ -107,5 +169,6 @@ exactly as it is in a README.
 - It does not judge whether an advisory applies to the intended use.
 - It does not check transitive dependencies. Coverage is `direct_only` unless
   you check further.
-- It does not read the project, its policy or its `.npmrc`.
+- It does not read the project, its policy or its `.npmrc`. It always queries
+  the public registry, so do not use it for a private-scope package.
 - It does not decide.
