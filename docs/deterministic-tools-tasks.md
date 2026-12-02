@@ -1,7 +1,7 @@
 # Task list: deterministic tools for `dependency-vet`
 
 Target release: v0.2.0. Branch: `feat/deterministic-tools`.
-Status as of 2026-12-01: phases 1 and 2 done except the `shellcheck` run in 2.4. Phase 3 next.
+Status as of 2026-12-01: phases 1 and 2 done. Phase 3 next.
 
 Tick a box when the task's "done when" is met. Add the date and a one-line
 note after the box when something changes.
@@ -82,10 +82,11 @@ prints 3 to 7 KB.
       review does not need the model to retype `tar` commands.
       Done when: it prints `install.js` from the esbuild tarball and refuses
       members with `../`, absolute paths or duplicate names.
-- [ ] 2026-12-01. Every guard is in place and was exercised by hand (bad
+- [x] 2026-12-01. Every guard is in place and was exercised by hand (bad
       names, shell metacharacters, `../` and glob members, offline, missing
-      `jq`, no leftover scratch directories). Still open: `shellcheck` is not
-      installed on this machine, so that run has not happened.
+      `jq`, no leftover scratch directories). ShellCheck 0.11.0 is clean on
+      all four scripts, with two `SC2034` directives in `_lib.sh` for
+      constants that only the calling scripts read.
       **2.4 Hardening.** Keep every guard the recipes have: name and version
       validation, `--arg` only, HTTPS only, tarball host check, size cap,
       verified scratch directory outside the project, cleanup on exit, no

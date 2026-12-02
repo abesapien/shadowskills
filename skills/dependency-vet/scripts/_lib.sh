@@ -10,9 +10,13 @@
 
 DV_UA="dependency-vet (agent skill; read-only)"
 DV_TIMEOUT=30
+# DV_MAX_JSON and DV_MAX_MANIFEST are read by vet-npm.sh and vet-cargo.sh,
+# which source this file, so ShellCheck cannot see their use from here.
+# shellcheck disable=SC2034
 DV_MAX_JSON=67108864       # 64 MiB: registry metadata for very large packages
 DV_MAX_ARTIFACT=52428800   # 50 MiB: published tarball or crate
 DV_MAX_LISTING=4000000     # bytes of archive listing kept
+# shellcheck disable=SC2034
 DV_MAX_MANIFEST=1000000    # bytes of package.json / Cargo.toml read
 DV_READ_CAP=200000         # bytes printed per member in --read mode
 
