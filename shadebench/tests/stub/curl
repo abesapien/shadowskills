@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Stand-in for curl in the offline script tests. Put this directory first on PATH.
+
+Replay (the default): look up "<METHOD> <URL>" in $DV_STUB_DIR/routes.json and
+answer with the recorded response. Nothing touches the network. Every request
+is appended to $DV_STUB_LOG as one JSON line, so a test can assert which hosts
+were contacted and with which flags. A request with no recorded response is
+logged with "recorded": false and fails like a refused connection.
+
+Record ($DV_STUB_RECORD=1): pass the request to the real curl named by
+$DV_STUB_REAL_CURL and save what came back into $DV_STUB_DIR. Only
+fixtures/scripts/record.sh uses this mode.
+
+A route is {"status": 200, "body": "<file in DV_STUB_DIR>" or null}, or
+{"exit": <curl exit code>, "stderr": "<message>"} for a transport failure.
+The route "*" answers any request that has no route of its own.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+# Exactly the options the vetting scripts pass. Anything else is an error, so
+# a change in how the scripts call curl shows up as a test failure.
+VALUE_OPTS = {"-m", "--max-filesize", "-A", "-o", "-w", "-X", "-H", "--data", "--proto", "--proto-redir"}
+FLAGS = {"-sS"}
+
+
+def parse(argv):
+    opts, urls, i = {}, [], 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg in VALUE_OPTS and i + 1 < len(argv):
+            opts[arg] = argv[i + 1]
+            i += 2
+        elif arg in FLAGS:
+            i += 1
+        elif arg.startswith("-"):
+            sys.exit("stub curl: unexpected option %r" % arg)
+        else:
+            urls.append(arg)
+            i += 1
+    if len(urls) != 1:
+        sys.exit("stub curl: expected exactly one URL, got %r" % urls)
+    return opts, urls[0]
+
+
+def fail(code, message):
+    sys.stderr.write(message + "\n")
+    sys.stdout.write("000")
+    sys.exit(code)
+
+
+def replay(argv, opts, url, key, directory):
+    with open(os.path.join(directory, "routes.json")) as fh:
+        routes = json.load(fh)
+    route = routes.get(key, routes.get("*"))
+    log = os.environ.get("DV_STUB_LOG")
+    if log:
+        with open(log, "a") as fh:
+            fh.write(json.dumps({"key": key, "url": url, "argv": argv, "recorded": route is not None}) + "\n")
+    if route is None:
+        fail(7, "stub curl: no recorded response for " + key)
+    if "exit" in route:
+        fail(route["exit"], route.get("stderr", "curl: (%d) recorded failure" % route["exit"]))
+    body = b""
+    if route.get("body") is not None:
+        with open(os.path.join(directory, route["body"]), "rb") as fh:
+            body = fh.read()
+    if "--max-filesize" in opts and len(body) > int(opts["--max-filesize"]):
+        fail(63, "curl: (63) Maximum file size exceeded")
+    if "-o" in opts:
+        with open(opts["-o"], "wb") as fh:
+            fh.write(body)
+    sys.stdout.write(str(route["status"]))
+
+
+def record(argv, opts, url, key, directory):
+    done = subprocess.run([os.environ["DV_STUB_REAL_CURL"]] + argv, stdout=subprocess.PIPE)
+    sys.stdout.write(done.stdout.decode())
+    if done.returncode != 0:
+        route = {"exit": done.returncode, "stderr": "curl: (%d) recorded failure" % done.returncode}
+    else:
+        route = {"status": int(done.stdout.decode()), "body": None}
+        out = opts.get("-o", "/dev/null")
+        if route["status"] == 200 and out != "/dev/null":
+            name = re.sub(r"[^A-Za-z0-9.@-]+", "_", url.split("://", 1)[1]).strip("_")[:100]
+            if not re.search(r"\.(json|tgz|crate)$", name):
+                name += ".json"
+            with open(out, "rb") as src, open(os.path.join(directory, name), "wb") as dst:
+                dst.write(src.read())
+            route["body"] = name
+    path = os.path.join(directory, "routes.json")
+    routes = {}
+    if os.path.exists(path):
+        with open(path) as fh:
+            routes = json.load(fh)
+    routes[key] = route
+    with open(path, "w") as fh:
+        json.dump(routes, fh, indent=2, sort_keys=True)
+        fh.write("\n")
+    sys.exit(done.returncode)
+
+
+def main():
+    argv = sys.argv[1:]
+    opts, url = parse(argv)
+    key = "%s %s" % (opts.get("-X", "GET"), url)
+    directory = os.environ.get("DV_STUB_DIR") or sys.exit("stub curl: DV_STUB_DIR is not set")
+    if os.environ.get("DV_STUB_RECORD") == "1":
+        record(argv, opts, url, key, directory)
+    else:
+        replay(argv, opts, url, key, directory)
+
+
+if __name__ == "__main__":
+    main()

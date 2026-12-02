@@ -1,0 +1,28 @@
+{
+  "dependencies": [
+    {
+      "id": 1964539,
+      "version_id": 320873,
+      "crate_id": "bincode",
+      "req": "^1.0.1",
+      "optional": false,
+      "default_features": true,
+      "features": [],
+      "target": null,
+      "kind": "dev",
+      "downloads": 0
+    },
+    {
+      "id": 1964538,
+      "version_id": 320873,
+      "crate_id": "serde",
+      "req": "^1",
+      "optional": true,
+      "default_features": false,
+      "features": [],
+      "target": null,
+      "kind": "normal",
+      "downloads": 0
+    }
+  ]
+}

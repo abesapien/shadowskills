@@ -1,0 +1,8 @@
+{
+  "script": "vet-cargo.sh",
+  "args": [
+    "smallvec",
+    "1.6.0"
+  ],
+  "now": "2026-12-02T02:55:42Z"
+}

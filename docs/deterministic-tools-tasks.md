@@ -123,7 +123,14 @@ Not in v0.2: an NVD keyword search for CVEs not yet mapped to a package
 
 ## Phase 3: Tests
 
-- [ ] **3.1 Offline script tests.** Add tests under `shadebench/tests/` that run
+- [x] 2026-12-01. `shadebench/tests/test_vet_scripts.py` (19 tests, about 11
+      seconds) runs both scripts against a stub `curl` and a fixed clock in
+      `shadebench/tests/stub/`. Seven recorded cases live under
+      `shadebench/tests/fixtures/scripts/`; `record.sh` there refreshes them.
+      The suite also passes with networking blocked by `sandbox-exec`. Not
+      covered yet: `--read` mode, and crates with a build script, a yanked
+      version or a mismatch.
+      **3.1 Offline script tests.** Add tests under `shadebench/tests/` that run
       the scripts with a stub `curl` on `PATH` serving recorded responses.
       Done when: the suite covers a clean package, malware, a vulnerability, a
       404, an unpublished version, a manifest mismatch, an integrity mismatch

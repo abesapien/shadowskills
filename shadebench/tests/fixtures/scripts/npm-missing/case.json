@@ -1,0 +1,8 @@
+{
+  "script": "vet-npm.sh",
+  "args": [
+    "dv-selftest-no-such-package-7f3a9",
+    "1.0.0"
+  ],
+  "now": "2026-12-02T02:55:42Z"
+}

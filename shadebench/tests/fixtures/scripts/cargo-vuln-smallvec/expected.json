@@ -1,0 +1,237 @@
+{
+  "advisories": {
+    "cross_check": {
+      "only_osv": [],
+      "only_other": [],
+      "reason": null,
+      "source": "deps.dev",
+      "status": "ok"
+    },
+    "exploitation": {
+      "cves": [
+        {
+          "cve": "CVE-2021-25900",
+          "epss": 0.017200000,
+          "epss_percentile": 0.781580000,
+          "known_exploited": false
+        }
+      ],
+      "epss": "ok",
+      "kev": "ok",
+      "reason": null
+    },
+    "locator": "POST https://api.osv.dev/v1/query (crates.io, smallvec, 1.6.0)",
+    "malware": [],
+    "reason": null,
+    "status": "ok",
+    "vulnerabilities": [
+      {
+        "aliases": [
+          "CVE-2021-25900",
+          "RUSTSEC-2021-0003"
+        ],
+        "fixed": [
+          "0.6.14",
+          "1.6.1"
+        ],
+        "id": "GHSA-43w2-9j62-hq99",
+        "informational": null,
+        "modified": "2023-11-08T04:05:16.493284Z",
+        "published": "2022-05-24T17:40:21Z",
+        "severity": "CRITICAL",
+        "summary": "Buffer overflow in SmallVec::insert_many"
+      },
+      {
+        "aliases": [
+          "CVE-2021-25900",
+          "GHSA-43w2-9j62-hq99"
+        ],
+        "fixed": [
+          "0.6.14",
+          "1.6.1"
+        ],
+        "id": "RUSTSEC-2021-0003",
+        "informational": null,
+        "modified": "2026-07-17T16:00:03.208176448Z",
+        "published": "2021-01-08T12:00:00Z",
+        "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "summary": "Buffer overflow in SmallVec::insert_many"
+      }
+    ]
+  },
+  "artifact": {
+    "coverage": "inspected",
+    "file_count": 14,
+    "hooks": [],
+    "integrity": {
+      "actual": "1a55ca5f3b68e41c979bf8c46a6f1da892ca4db8f94023ce0bd32407573b1ac0",
+      "algorithm": "sha256",
+      "expected": "1a55ca5f3b68e41c979bf8c46a6f1da892ca4db8f94023ce0bd32407573b1ac0",
+      "match": true
+    },
+    "listing_flags": [],
+    "locator": "https://static.crates.io/crates/smallvec/smallvec-1.6.0.crate",
+    "manifest_mismatch": [],
+    "native_file_count": 0,
+    "native_files": [],
+    "reason": null,
+    "review_members": [],
+    "size_bytes": 26273,
+    "status": "ok"
+  },
+  "candidate": {
+    "ecosystem": "cargo",
+    "name": "smallvec",
+    "source": "crates.io",
+    "version": "1.6.0"
+  },
+  "checks": [
+    {
+      "evidence_ids": [
+        "e1"
+      ],
+      "id": "identity",
+      "notes": "Package and version exist. Confirm it is the package the user meant. No similarly named packages were reported.",
+      "verdict": "needs_judgement"
+    },
+    {
+      "evidence_ids": [
+        "e1",
+        "e3"
+      ],
+      "id": "source_policy",
+      "notes": "Served by crates.io. Compare with the project's policy and the requested spec.",
+      "verdict": "needs_judgement"
+    },
+    {
+      "evidence_ids": [
+        "e2"
+      ],
+      "id": "malicious_advisory",
+      "notes": "OSV answered with no malware records.",
+      "verdict": "pass"
+    },
+    {
+      "evidence_ids": [
+        "e2"
+      ],
+      "id": "vulnerability_advisory",
+      "notes": "Vulnerability records: GHSA-43w2-9j62-hq99 (CRITICAL), RUSTSEC-2021-0003 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H). Judge severity and whether each applies to the intended use.",
+      "verdict": "needs_judgement"
+    },
+    {
+      "evidence_ids": [
+        "e1"
+      ],
+      "id": "release_age",
+      "notes": "Published 2161 days ago; the threshold is 7.",
+      "verdict": "pass"
+    },
+    {
+      "evidence_ids": [
+        "e3"
+      ],
+      "id": "install_execution",
+      "notes": "Integrity matches. Nothing runs at install or build time: no hooks, no native files, no manifest mismatches, no listing flags.",
+      "verdict": "pass"
+    }
+  ],
+  "dependencies": {
+    "direct": [
+      {
+        "kind": "dev",
+        "name": "bincode",
+        "non_registry": false,
+        "spec": "^1.0.1"
+      },
+      {
+        "kind": "optional",
+        "name": "serde",
+        "non_registry": false,
+        "spec": "^1"
+      }
+    ],
+    "locator": "https://crates.io/api/v1/crates/smallvec/1.6.0/dependencies",
+    "reason": null,
+    "status": "ok"
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "kind": "tool_observation",
+      "locator": "https://crates.io/api/v1/crates/smallvec",
+      "method": "vet-cargo.sh: registry metadata",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "crates.io API",
+      "summary": "smallvec@1.6.0 exists, published 2020-12-31T22:08:03.214062Z by mbrubeck; latest is 1.16.6; 91 versions."
+    },
+    {
+      "id": "e2",
+      "kind": "tool_observation",
+      "locator": "POST https://api.osv.dev/v1/query (crates.io, smallvec, 1.6.0)",
+      "method": "vet-cargo.sh: OSV query for the exact version",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "OSV",
+      "summary": "Query succeeded: 0 malware records, 2 vulnerability records. IDs: GHSA-43w2-9j62-hq99, RUSTSEC-2021-0003."
+    },
+    {
+      "id": "e3",
+      "kind": "tool_observation",
+      "locator": "https://static.crates.io/crates/smallvec/smallvec-1.6.0.crate",
+      "method": "vet-cargo.sh: download to scratch, hash, archive listing, manifest read (not extracted to disk, not executed)",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "crates.io crate file",
+      "summary": "26273 bytes, 14 files; sha256 equals the registry digest. Install or build-time hooks: none; native files: 0; manifest mismatches: none; listing flags: none; direct dependencies: 2."
+    },
+    {
+      "id": "e4",
+      "kind": "tool_observation",
+      "locator": "https://crates.io/api/v1/crates/smallvec/1.6.0",
+      "method": "vet-cargo.sh: provenance lookup",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "crates.io Trusted Publishing record",
+      "summary": "No provenance attestation for this version."
+    }
+  ],
+  "facts_version": "0.1",
+  "observed_at": "2026-12-02T02:55:42Z",
+  "policy": {
+    "min_age_days": 7
+  },
+  "provenance": {
+    "attested": false,
+    "locator": "https://crates.io/api/v1/crates/smallvec/1.6.0",
+    "reason": null,
+    "source_repository": null,
+    "status": "ok",
+    "verified": null
+  },
+  "registry": {
+    "age_days": 2161,
+    "created_at": "2015-04-06T06:21:18.472333Z",
+    "deprecated": null,
+    "exists": true,
+    "latest": "1.16.6",
+    "license": "MIT/Apache-2.0",
+    "locator": "https://crates.io/api/v1/crates/smallvec",
+    "maintainers": [
+      "SimonSapin",
+      "Ms2ger",
+      "alejandro-vaz",
+      "github:servo:cargo-publish"
+    ],
+    "published_at": "2020-12-31T22:08:03.214062Z",
+    "publisher": "mbrubeck",
+    "publisher_changed": false,
+    "reason": null,
+    "repository": "https://github.com/servo/rust-smallvec",
+    "security_placeholder": null,
+    "similar_names": [],
+    "status": "ok",
+    "version_count": 91,
+    "version_exists": true,
+    "yank_message": null,
+    "yanked": false
+  },
+  "tool": "vet-cargo.sh"
+}

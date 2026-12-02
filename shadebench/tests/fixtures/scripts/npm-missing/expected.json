@@ -1,0 +1,167 @@
+{
+  "advisories": {
+    "cross_check": {
+      "only_osv": [],
+      "only_other": [],
+      "reason": "HTTP 404",
+      "source": "deps.dev",
+      "status": "unknown"
+    },
+    "exploitation": {
+      "cves": [],
+      "epss": "skipped",
+      "kev": "skipped",
+      "reason": null
+    },
+    "locator": "POST https://api.osv.dev/v1/query (npm, dv-selftest-no-such-package-7f3a9, 1.0.0)",
+    "malware": [],
+    "reason": null,
+    "status": "ok",
+    "vulnerabilities": []
+  },
+  "artifact": {
+    "coverage": "not_inspected",
+    "file_count": null,
+    "hooks": [],
+    "integrity": {
+      "actual": null,
+      "algorithm": null,
+      "expected": null,
+      "match": null
+    },
+    "listing_flags": [],
+    "locator": null,
+    "manifest_mismatch": [],
+    "native_file_count": null,
+    "native_files": [],
+    "reason": "registry metadata unavailable",
+    "review_members": [],
+    "size_bytes": null,
+    "status": "unknown"
+  },
+  "candidate": {
+    "ecosystem": "npm",
+    "name": "dv-selftest-no-such-package-7f3a9",
+    "source": "https://registry.npmjs.org",
+    "version": "1.0.0"
+  },
+  "checks": [
+    {
+      "evidence_ids": [
+        "e1"
+      ],
+      "id": "identity",
+      "notes": "No such package in the registry (HTTP 404).",
+      "verdict": "fail"
+    },
+    {
+      "evidence_ids": [
+        "e1"
+      ],
+      "id": "source_policy",
+      "notes": "No published version to assess.",
+      "verdict": "unknown"
+    },
+    {
+      "evidence_ids": [
+        "e2"
+      ],
+      "id": "malicious_advisory",
+      "notes": "OSV answered with no malware records.",
+      "verdict": "pass"
+    },
+    {
+      "evidence_ids": [
+        "e2"
+      ],
+      "id": "vulnerability_advisory",
+      "notes": "OSV answered with no vulnerability records.",
+      "verdict": "pass"
+    },
+    {
+      "evidence_ids": [
+        "e1"
+      ],
+      "id": "release_age",
+      "notes": "No publish time for this version.",
+      "verdict": "unknown"
+    },
+    {
+      "evidence_ids": [],
+      "id": "install_execution",
+      "notes": "Artifact not inspected: registry metadata unavailable.",
+      "verdict": "unknown"
+    }
+  ],
+  "dependencies": {
+    "direct": [],
+    "locator": null,
+    "reason": "artifact not inspected",
+    "status": "unknown"
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "kind": "tool_observation",
+      "locator": "https://registry.npmjs.org/dv-selftest-no-such-package-7f3a9",
+      "method": "vet-npm.sh: registry metadata",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "npm registry",
+      "summary": "HTTP 404: no package named dv-selftest-no-such-package-7f3a9 in this registry."
+    },
+    {
+      "id": "e2",
+      "kind": "tool_observation",
+      "locator": "POST https://api.osv.dev/v1/query (npm, dv-selftest-no-such-package-7f3a9, 1.0.0)",
+      "method": "vet-npm.sh: OSV query for the exact version",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "OSV",
+      "summary": "Query succeeded: 0 malware records, 0 vulnerability records."
+    },
+    {
+      "id": "e4",
+      "kind": "tool_observation",
+      "locator": "https://registry.npmjs.org/-/npm/v1/attestations/dv-selftest-no-such-package-7f3a9@1.0.0",
+      "method": "vet-npm.sh: provenance lookup",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "npm registry attestations",
+      "summary": "No provenance attestation for this version."
+    }
+  ],
+  "facts_version": "0.1",
+  "observed_at": "2026-12-02T02:55:42Z",
+  "policy": {
+    "min_age_days": 7
+  },
+  "provenance": {
+    "attested": false,
+    "locator": "https://registry.npmjs.org/-/npm/v1/attestations/dv-selftest-no-such-package-7f3a9@1.0.0",
+    "reason": null,
+    "source_repository": null,
+    "status": "ok",
+    "verified": null
+  },
+  "registry": {
+    "age_days": null,
+    "created_at": null,
+    "deprecated": null,
+    "exists": false,
+    "latest": null,
+    "license": null,
+    "locator": "https://registry.npmjs.org/dv-selftest-no-such-package-7f3a9",
+    "maintainers": [],
+    "published_at": null,
+    "publisher": null,
+    "publisher_changed": null,
+    "reason": null,
+    "repository": null,
+    "security_placeholder": null,
+    "similar_names": null,
+    "status": "ok",
+    "version_count": null,
+    "version_exists": false,
+    "yank_message": null,
+    "yanked": null
+  },
+  "tool": "vet-npm.sh"
+}

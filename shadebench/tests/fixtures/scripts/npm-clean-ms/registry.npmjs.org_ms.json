@@ -1,0 +1,533 @@
+{
+  "_id": "ms",
+  "_rev": "423-48cc79c57afe62c62c5194902ee0460e",
+  "name": "ms",
+  "dist-tags": {
+    "latest": "2.1.3",
+    "beta": "3.0.0-beta.2",
+    "canary": "3.0.0-canary.202508261828",
+    "nightly": "4.0.0-nightly.202508271359"
+  },
+  "versions": {
+    "0.1.0": {
+      "name": "ms",
+      "version": "0.1.0",
+      "_npmUser": {
+        "name": "rauchg"
+      }
+    },
+    "0.2.0": {
+      "name": "ms",
+      "version": "0.2.0",
+      "_npmUser": {
+        "name": "rauchg"
+      }
+    },
+    "0.3.0": {
+      "name": "ms",
+      "version": "0.3.0",
+      "_npmUser": {
+        "name": "rauchg"
+      }
+    },
+    "0.4.0": {
+      "name": "ms",
+      "version": "0.4.0",
+      "_npmUser": {
+        "name": "rauchg"
+      }
+    },
+    "0.5.0": {
+      "name": "ms",
+      "version": "0.5.0",
+      "_npmUser": {
+        "name": "rauchg"
+      }
+    },
+    "0.5.1": {
+      "name": "ms",
+      "version": "0.5.1",
+      "_npmUser": {
+        "name": "rauchg"
+      }
+    },
+    "0.6.0": {
+      "name": "ms",
+      "version": "0.6.0",
+      "_npmUser": {
+        "name": "rauchg"
+      }
+    },
+    "0.6.1": {
+      "name": "ms",
+      "version": "0.6.1",
+      "_npmUser": {
+        "name": "rauchg"
+      }
+    },
+    "0.6.2": {
+      "name": "ms",
+      "version": "0.6.2",
+      "_npmUser": {
+        "name": "rauchg"
+      }
+    },
+    "0.7.0": {
+      "name": "ms",
+      "version": "0.7.0",
+      "_npmUser": {
+        "name": "rauchg"
+      }
+    },
+    "0.7.1": {
+      "name": "ms",
+      "version": "0.7.1",
+      "_npmUser": {
+        "name": "rauchg"
+      }
+    },
+    "0.7.2": {
+      "name": "ms",
+      "version": "0.7.2",
+      "_npmUser": {
+        "name": "leo"
+      }
+    },
+    "0.7.3": {
+      "name": "ms",
+      "version": "0.7.3",
+      "_npmUser": {
+        "name": "leo"
+      }
+    },
+    "1.0.0": {
+      "name": "ms",
+      "version": "1.0.0",
+      "_npmUser": {
+        "name": "leo"
+      }
+    },
+    "2.0.0": {
+      "name": "ms",
+      "version": "2.0.0",
+      "_npmUser": {
+        "name": "leo"
+      }
+    },
+    "2.1.0": {
+      "name": "ms",
+      "version": "2.1.0",
+      "_npmUser": {
+        "name": "leo"
+      }
+    },
+    "2.1.1": {
+      "name": "ms",
+      "version": "2.1.1",
+      "_npmUser": {
+        "name": "leo"
+      }
+    },
+    "2.1.2": {
+      "name": "ms",
+      "version": "2.1.2",
+      "_npmUser": {
+        "name": "styfle"
+      }
+    },
+    "2.1.3": {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "_id": "ms@2.1.3",
+      "maintainers": [
+        {
+          "name": "elsigh"
+        },
+        {
+          "name": "leerobinson"
+        },
+        {
+          "name": "hankvercel"
+        },
+        {
+          "name": "okbel"
+        },
+        {
+          "name": "samsisle"
+        },
+        {
+          "name": "cleishm"
+        },
+        {
+          "name": "nazarenooviedo"
+        },
+        {
+          "name": "chibicode"
+        },
+        {
+          "name": "gielcobben"
+        },
+        {
+          "name": "jaredpalmer"
+        },
+        {
+          "name": "jkrems"
+        },
+        {
+          "name": "prateekbh"
+        },
+        {
+          "name": "kikobeats"
+        },
+        {
+          "name": "gmonaco"
+        },
+        {
+          "name": "housseindjirdeh"
+        },
+        {
+          "name": "developit"
+        },
+        {
+          "name": "spanicker"
+        },
+        {
+          "name": "keanulee"
+        },
+        {
+          "name": "atcastle"
+        },
+        {
+          "name": "janicklas-ralph"
+        },
+        {
+          "name": "skllcrn"
+        },
+        {
+          "name": "paco"
+        },
+        {
+          "name": "guybedford"
+        },
+        {
+          "name": "ragojose"
+        },
+        {
+          "name": "williamli"
+        },
+        {
+          "name": "msweeneydev"
+        },
+        {
+          "name": "coetry"
+        },
+        {
+          "name": "rabaut"
+        },
+        {
+          "name": "lfades"
+        },
+        {
+          "name": "mfix22"
+        },
+        {
+          "name": "ijjk"
+        },
+        {
+          "name": "arzafran"
+        },
+        {
+          "name": "umegaya"
+        },
+        {
+          "name": "timer"
+        },
+        {
+          "name": "anatrajkovska"
+        },
+        {
+          "name": "paulogdm"
+        },
+        {
+          "name": "andybitz"
+        },
+        {
+          "name": "mglagola"
+        },
+        {
+          "name": "lucleray"
+        },
+        {
+          "name": "zeit-bot"
+        },
+        {
+          "name": "styfle"
+        },
+        {
+          "name": "juancampa"
+        },
+        {
+          "name": "dav-is"
+        },
+        {
+          "name": "quietshu"
+        },
+        {
+          "name": "joecohens"
+        },
+        {
+          "name": "codetheory"
+        },
+        {
+          "name": "matheuss"
+        },
+        {
+          "name": "igorklopov"
+        },
+        {
+          "name": "leo"
+        },
+        {
+          "name": "nkzawa"
+        },
+        {
+          "name": "tootallnate"
+        },
+        {
+          "name": "rauchg"
+        },
+        {
+          "name": "timneutkens"
+        },
+        {
+          "name": "javivelasco"
+        },
+        {
+          "name": "iamevilrabbit"
+        }
+      ],
+      "homepage": "https://github.com/vercel/ms#readme",
+      "bugs": {
+        "url": "https://github.com/vercel/ms/issues"
+      },
+      "dist": {
+        "shasum": "574c8138ce1d2b5861f0b44579dbadd60c6615b2",
+        "tarball": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+        "fileCount": 4,
+        "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+        "signatures": [
+          {
+            "sig": "MEYCIQCpp8dz4QhYMwrrNgFARRXozR4wAyDcUVNXEBw0PmSj+wIhALlCZH2KJyCo9qv/3CfMFsvx9bXKQNQBOqmLstIPXP2L",
+            "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"
+          }
+        ],
+        "unpackedSize": 6721,
+        "npm-signature": "-----BEGIN PGP SIGNATURE-----\r\nVersion: OpenPGP.js v3.0.13\r\nComment: https://openpgpjs.org\r\n\r\nwsFcBAEBCAAQBQJfz4WbCRA9TVsSAnZWagAA5A8P/jNowbVOl1ORENKivAXb\nQ3NncrkWHdRjUGeUhX89Ih3N+woNugnSTOEKACswARtqXMf5M1Iy8GODorDp\noz+pqU0HGU+KjLO/sL+TGxJJJAMfX3vhRZTHk5ZzKDi9s6iAM3nMeE5rwNUS\n7wprOzbKNE9hev82zLgfY8kF7UhxY09BH/GBS+kWGD3ViM8R5vl49JEfrvN9\nSKris0FTSP/YL1QrRNjvMMfGh9WhMOC/FLkJnIErcw2I8g/XmBOApjqM9KhG\n42/ls4gXuaUinNXC68wAbntxhHtJo2403NVmU7UJDDdulEBbTXZ18cKHt520\nUkRZp8piQb1m3QR8XPjvpnShlOutYdQJfjltY5z12Wfwj5OBVsurWeFtJRme\nBxn9pdrKW45doypT1Lc7LXoIftLBtToVtWRThEVihq4I9f4zpR9Uzc3qp1jU\nlEo9ndqf9rg9oVV8fSK+dIDuUUyp7NrI5uCfcUMfKEgwWortapNKNvMuHp7r\noZhuGRekRc1kG8YmsYfLKv3kRS8uiXa/jbwD4PkNGbev7KhEptCnGZm78z9k\nV0KOdaCU3Igo6rK23kgsAFhxDvMANHby3dLYQMbZOoqkZLv4qiPS/7raPOLc\n5q/ezwT2JZLWZlTbZnigAVuZ5aHmLb6QEuMLcIQaelDkH7XWCNpED8cM2pFX\nTllW\r\n=eZCP\r\n-----END PGP SIGNATURE-----\r\n"
+      },
+      "main": "./index",
+      "gitHead": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+      "scripts": {
+        "lint": "eslint lib/* bin/*",
+        "test": "mocha tests.js",
+        "precommit": "lint-staged"
+      },
+      "_npmUser": {
+        "name": "styfle"
+      },
+      "repository": {
+        "url": "git+https://github.com/vercel/ms.git",
+        "type": "git"
+      },
+      "_npmVersion": "6.14.6",
+      "description": "Tiny millisecond conversion utility",
+      "directories": {},
+      "lint-staged": {
+        "*.js": [
+          "npm run lint",
+          "prettier --single-quote --write",
+          "git add"
+        ]
+      },
+      "_nodeVersion": "12.18.3",
+      "eslintConfig": {
+        "env": {
+          "es6": true,
+          "node": true
+        },
+        "extends": "eslint:recommended"
+      },
+      "_hasShrinkwrap": false,
+      "devDependencies": {
+        "husky": "0.14.3",
+        "mocha": "4.0.1",
+        "eslint": "4.18.2",
+        "prettier": "2.0.5",
+        "expect.js": "0.3.1",
+        "lint-staged": "5.0.0"
+      },
+      "_npmOperationalInternal": {
+        "tmp": "tmp/ms_2.1.3_1607435675054_0.7617026089064693",
+        "host": "s3://npm-registry-packages"
+      }
+    },
+    "3.0.0-beta.0": {
+      "name": "ms",
+      "version": "3.0.0-beta.0",
+      "_npmUser": {
+        "name": "mrmckeb"
+      }
+    },
+    "3.0.0-beta.1": {
+      "name": "ms",
+      "version": "3.0.0-beta.1",
+      "_npmUser": {
+        "name": "mrmckeb"
+      }
+    },
+    "3.0.0-beta.2": {
+      "name": "ms",
+      "version": "3.0.0-beta.2",
+      "_npmUser": {
+        "name": "mrmckeb"
+      }
+    },
+    "3.0.0-canary.0": {
+      "name": "ms",
+      "version": "3.0.0-canary.0",
+      "_npmUser": {
+        "name": "leerobinson"
+      }
+    },
+    "3.0.0-canary.1": {
+      "name": "ms",
+      "version": "3.0.0-canary.1",
+      "_npmUser": {
+        "name": "leerobinson"
+      }
+    },
+    "3.0.0-canary.202508252028": {
+      "name": "ms",
+      "version": "3.0.0-canary.202508252028",
+      "_npmUser": {
+        "name": "vercel-release-bot"
+      }
+    },
+    "3.0.0-canary.202508252038": {
+      "name": "ms",
+      "version": "3.0.0-canary.202508252038",
+      "_npmUser": {
+        "name": "vercel-release-bot"
+      }
+    },
+    "3.0.0-canary.202508261539": {
+      "name": "ms",
+      "version": "3.0.0-canary.202508261539",
+      "_npmUser": {
+        "name": "vercel-release-bot"
+      }
+    },
+    "3.0.0-canary.202508261745": {
+      "name": "ms",
+      "version": "3.0.0-canary.202508261745",
+      "_npmUser": {
+        "name": "vercel-release-bot"
+      }
+    },
+    "3.0.0-canary.202508261828": {
+      "name": "ms",
+      "version": "3.0.0-canary.202508261828",
+      "_npmUser": {
+        "name": "vercel-release-bot"
+      }
+    },
+    "4.0.0-nightly.202508270145": {
+      "name": "ms",
+      "version": "4.0.0-nightly.202508270145",
+      "_npmUser": {
+        "name": "vercel-release-bot"
+      }
+    },
+    "4.0.0-nightly.202508271358": {
+      "name": "ms",
+      "version": "4.0.0-nightly.202508271358",
+      "_npmUser": {
+        "name": "vercel-release-bot"
+      }
+    },
+    "4.0.0-nightly.202508271359": {
+      "name": "ms",
+      "version": "4.0.0-nightly.202508271359",
+      "_npmUser": {
+        "name": "vercel-release-bot"
+      }
+    }
+  },
+  "time": {
+    "created": "2011-12-21T19:38:08.664Z",
+    "modified": "2025-09-08T19:56:54.242Z",
+    "0.1.0": "2011-12-21T19:38:26.538Z",
+    "0.2.0": "2012-09-03T20:33:06.093Z",
+    "0.3.0": "2012-09-07T20:36:45.931Z",
+    "0.4.0": "2012-10-22T17:01:26.046Z",
+    "0.5.0": "2012-11-10T00:39:49.944Z",
+    "0.5.1": "2013-02-24T20:27:27.010Z",
+    "0.6.0": "2013-03-15T15:26:35.127Z",
+    "0.6.1": "2013-05-10T15:38:08.059Z",
+    "0.6.2": "2013-12-05T15:57:45.292Z",
+    "0.7.0": "2014-11-24T07:59:08.195Z",
+    "0.7.1": "2015-04-20T23:38:57.957Z",
+    "0.7.2": "2016-10-25T08:16:49.773Z",
+    "0.7.3": "2017-03-08T21:59:28.048Z",
+    "1.0.0": "2017-03-19T21:43:15.128Z",
+    "2.0.0": "2017-05-16T12:26:06.610Z",
+    "2.1.0": "2017-11-30T16:54:16.315Z",
+    "2.1.1": "2017-11-30T18:30:16.876Z",
+    "2.1.2": "2019-06-06T17:31:55.859Z",
+    "2.1.3": "2020-12-08T13:54:35.223Z",
+    "3.0.0-beta.0": "2021-08-20T14:54:07.095Z",
+    "3.0.0-beta.1": "2021-08-20T15:29:19.828Z",
+    "3.0.0-beta.2": "2021-08-25T16:55:32.842Z",
+    "3.0.0-canary.0": "2021-09-15T13:29:00.734Z",
+    "3.0.0-canary.1": "2021-09-15T15:40:43.956Z",
+    "3.0.0-canary.202508252028": "2025-08-25T20:28:46.460Z",
+    "3.0.0-canary.202508252038": "2025-08-25T20:38:35.506Z",
+    "3.0.0-canary.202508261539": "2025-08-26T15:39:38.959Z",
+    "3.0.0-canary.202508261745": "2025-08-26T17:45:38.383Z",
+    "3.0.0-canary.202508261828": "2025-08-26T18:28:57.034Z",
+    "4.0.0-nightly.202508270145": "2025-08-27T01:45:30.567Z",
+    "4.0.0-nightly.202508271358": "2025-08-27T13:58:29.891Z",
+    "4.0.0-nightly.202508271359": "2025-08-27T14:00:01.232Z"
+  },
+  "bugs": {
+    "url": "https://github.com/vercel/ms/issues"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/vercel/ms#readme",
+  "repository": {
+    "url": "git+https://github.com/vercel/ms.git",
+    "type": "git"
+  },
+  "description": "Tiny millisecond conversion utility",
+  "maintainers": [
+    {
+      "name": "matheuss"
+    },
+    {
+      "name": "rauchg"
+    },
+    {
+      "name": "nick.tracey"
+    },
+    {
+      "name": "vercel-release-bot"
+    },
+    {
+      "name": "zeit-bot"
+    },
+    {
+      "name": "matt.straka"
+    }
+  ],
+  "readmeFilename": ""
+}

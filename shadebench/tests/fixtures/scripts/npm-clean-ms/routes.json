@@ -1,0 +1,26 @@
+{
+  "GET https://api.deps.dev/v3/systems/npm/packages/ms/versions/2.1.3": {
+    "body": "api.deps.dev_v3_systems_npm_packages_ms_versions_2.1.3.json",
+    "status": 200
+  },
+  "GET https://api.deps.dev/v3alpha/systems/npm/packages/ms:similarlyNamedPackages": {
+    "body": "api.deps.dev_v3alpha_systems_npm_packages_ms_similarlyNamedPackages.json",
+    "status": 200
+  },
+  "GET https://registry.npmjs.org/-/npm/v1/attestations/ms@2.1.3": {
+    "body": null,
+    "status": 404
+  },
+  "GET https://registry.npmjs.org/ms": {
+    "body": "registry.npmjs.org_ms.json",
+    "status": 200
+  },
+  "GET https://registry.npmjs.org/ms/-/ms-2.1.3.tgz": {
+    "body": "registry.npmjs.org_ms_-_ms-2.1.3.tgz",
+    "status": 200
+  },
+  "POST https://api.osv.dev/v1/query": {
+    "body": "api.osv.dev_v1_query.json",
+    "status": 200
+  }
+}

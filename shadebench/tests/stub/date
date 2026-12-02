@@ -1,0 +1,8 @@
+#!/bin/sh
+# Fixed clock for the offline script tests: prints $DV_STUB_NOW when it is set,
+# so ages and timestamps in the facts object do not depend on the day of the run.
+if [ -n "${DV_STUB_NOW:-}" ]; then
+  printf '%s\n' "$DV_STUB_NOW"
+else
+  exec /bin/date "$@"
+fi

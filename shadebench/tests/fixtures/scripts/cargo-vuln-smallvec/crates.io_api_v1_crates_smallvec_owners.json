@@ -1,0 +1,39 @@
+{
+  "users": [
+    {
+      "kind": "user",
+      "id": 7,
+      "login": "SimonSapin",
+      "url": "https://github.com/SimonSapin",
+      "name": "Simon Sapin",
+      "avatar": "https://avatars.githubusercontent.com/u/291359?v=4",
+      "github_username_matches": true
+    },
+    {
+      "kind": "user",
+      "id": 2155,
+      "login": "Ms2ger",
+      "url": "https://github.com/Ms2ger",
+      "name": null,
+      "avatar": "https://avatars.githubusercontent.com/u/111161?v=3",
+      "github_username_matches": true
+    },
+    {
+      "kind": "user",
+      "id": 373789,
+      "login": "alejandro-vaz",
+      "url": "https://github.com/alejandro-vaz",
+      "name": "Alejandro Vaz",
+      "avatar": "https://avatars.githubusercontent.com/u/181576763?v=4",
+      "github_username_matches": true
+    },
+    {
+      "kind": "team",
+      "id": 5,
+      "login": "github:servo:cargo-publish",
+      "url": "https://github.com/servo",
+      "name": "cargo publish",
+      "avatar": "https://avatars.githubusercontent.com/u/2566135?v=4"
+    }
+  ]
+}

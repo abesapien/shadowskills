@@ -1,0 +1,34 @@
+{
+  "GET https://api.deps.dev/v3/systems/npm/packages/crossenv/versions/0.0.1-security": {
+    "body": "api.deps.dev_v3_systems_npm_packages_crossenv_versions_0.0.1-security.json",
+    "status": 200
+  },
+  "GET https://api.deps.dev/v3alpha/systems/npm/packages/crossenv:similarlyNamedPackages": {
+    "body": "api.deps.dev_v3alpha_systems_npm_packages_crossenv_similarlyNamedPackages.json",
+    "status": 200
+  },
+  "GET https://api.first.org/data/v1/epss?cve=CVE-2017-16074": {
+    "body": "api.first.org_data_v1_epss_cve_CVE-2017-16074.json",
+    "status": 200
+  },
+  "GET https://registry.npmjs.org/-/npm/v1/attestations/crossenv@0.0.1-security": {
+    "body": null,
+    "status": 404
+  },
+  "GET https://registry.npmjs.org/crossenv": {
+    "body": "registry.npmjs.org_crossenv.json",
+    "status": 200
+  },
+  "GET https://registry.npmjs.org/crossenv/-/crossenv-0.0.1-security.tgz": {
+    "body": "registry.npmjs.org_crossenv_-_crossenv-0.0.1-security.tgz",
+    "status": 200
+  },
+  "GET https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json": {
+    "body": "www.cisa.gov_sites_default_files_feeds_known_exploited_vulnerabilities.json",
+    "status": 200
+  },
+  "POST https://api.osv.dev/v1/query": {
+    "body": "api.osv.dev_v1_query.json",
+    "status": 200
+  }
+}

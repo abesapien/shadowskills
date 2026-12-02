@@ -1,0 +1,227 @@
+{
+  "advisories": {
+    "cross_check": {
+      "only_osv": [],
+      "only_other": [],
+      "reason": null,
+      "source": "deps.dev",
+      "status": "ok"
+    },
+    "exploitation": {
+      "cves": [
+        {
+          "cve": "CVE-2020-7598",
+          "epss": 0.019310000,
+          "epss_percentile": 0.806150000,
+          "known_exploited": false
+        },
+        {
+          "cve": "CVE-2021-44906",
+          "epss": 0.045810000,
+          "epss_percentile": 0.918270000,
+          "known_exploited": false
+        }
+      ],
+      "epss": "ok",
+      "kev": "ok",
+      "reason": null
+    },
+    "locator": "POST https://api.osv.dev/v1/query (npm, minimist, 0.0.8)",
+    "malware": [],
+    "reason": null,
+    "status": "ok",
+    "vulnerabilities": [
+      {
+        "aliases": [
+          "CVE-2020-7598"
+        ],
+        "fixed": [
+          "0.2.1",
+          "1.2.3"
+        ],
+        "id": "GHSA-vh95-rmgr-6w4m",
+        "informational": null,
+        "modified": "2026-03-13T22:11:31.390433Z",
+        "published": "2020-04-03T21:48:32Z",
+        "severity": "MODERATE",
+        "summary": "Prototype Pollution in minimist"
+      },
+      {
+        "aliases": [
+          "CVE-2021-44906"
+        ],
+        "fixed": [
+          "0.2.4",
+          "1.2.6"
+        ],
+        "id": "GHSA-xvch-5gv4-984h",
+        "informational": null,
+        "modified": "2026-03-13T22:11:59.523514Z",
+        "published": "2022-03-18T00:01:09Z",
+        "severity": "CRITICAL",
+        "summary": "Prototype Pollution in minimist"
+      }
+    ]
+  },
+  "artifact": {
+    "coverage": "inspected",
+    "file_count": 14,
+    "hooks": [],
+    "integrity": {
+      "actual": "sha512-miQKw5Hv4NS1Psg2517mV4e4dYNaO3++hjAvLOAzKqZ61rH8NS1SK+vbfBWZ5PY/Me/bEWhUwqMghEW5Fb9T7Q==",
+      "algorithm": "sha512",
+      "expected": "sha512-miQKw5Hv4NS1Psg2517mV4e4dYNaO3++hjAvLOAzKqZ61rH8NS1SK+vbfBWZ5PY/Me/bEWhUwqMghEW5Fb9T7Q==",
+      "match": true
+    },
+    "listing_flags": [],
+    "locator": "https://registry.npmjs.org/minimist/-/minimist-0.0.8.tgz",
+    "manifest_mismatch": [],
+    "native_file_count": 0,
+    "native_files": [],
+    "reason": null,
+    "review_members": [],
+    "size_bytes": 5990,
+    "status": "ok"
+  },
+  "candidate": {
+    "ecosystem": "npm",
+    "name": "minimist",
+    "source": "https://registry.npmjs.org",
+    "version": "0.0.8"
+  },
+  "checks": [
+    {
+      "evidence_ids": [
+        "e1"
+      ],
+      "id": "identity",
+      "notes": "Package and version exist. Confirm it is the package the user meant. No similarly named packages were reported.",
+      "verdict": "needs_judgement"
+    },
+    {
+      "evidence_ids": [
+        "e1",
+        "e3"
+      ],
+      "id": "source_policy",
+      "notes": "Served by https://registry.npmjs.org. Compare with the project's policy and the requested spec.",
+      "verdict": "needs_judgement"
+    },
+    {
+      "evidence_ids": [
+        "e2"
+      ],
+      "id": "malicious_advisory",
+      "notes": "OSV answered with no malware records.",
+      "verdict": "pass"
+    },
+    {
+      "evidence_ids": [
+        "e2"
+      ],
+      "id": "vulnerability_advisory",
+      "notes": "Vulnerability records: GHSA-vh95-rmgr-6w4m (MODERATE), GHSA-xvch-5gv4-984h (CRITICAL). Judge severity and whether each applies to the intended use.",
+      "verdict": "needs_judgement"
+    },
+    {
+      "evidence_ids": [
+        "e1"
+      ],
+      "id": "release_age",
+      "notes": "Published 4666 days ago; the threshold is 7.",
+      "verdict": "pass"
+    },
+    {
+      "evidence_ids": [
+        "e3"
+      ],
+      "id": "install_execution",
+      "notes": "Integrity matches. Nothing runs at install or build time: no hooks, no native files, no manifest mismatches, no listing flags.",
+      "verdict": "pass"
+    }
+  ],
+  "dependencies": {
+    "direct": [],
+    "locator": "https://registry.npmjs.org/minimist/-/minimist-0.0.8.tgz#package.json",
+    "reason": null,
+    "status": "ok"
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "kind": "tool_observation",
+      "locator": "https://registry.npmjs.org/minimist",
+      "method": "vet-npm.sh: registry metadata",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "npm registry",
+      "summary": "minimist@0.0.8 exists, published 2014-02-21T04:46:49.997Z by substack; latest is 1.2.8; 31 versions."
+    },
+    {
+      "id": "e2",
+      "kind": "tool_observation",
+      "locator": "POST https://api.osv.dev/v1/query (npm, minimist, 0.0.8)",
+      "method": "vet-npm.sh: OSV query for the exact version",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "OSV",
+      "summary": "Query succeeded: 0 malware records, 2 vulnerability records. IDs: GHSA-vh95-rmgr-6w4m, GHSA-xvch-5gv4-984h."
+    },
+    {
+      "id": "e3",
+      "kind": "tool_observation",
+      "locator": "https://registry.npmjs.org/minimist/-/minimist-0.0.8.tgz",
+      "method": "vet-npm.sh: download to scratch, hash, archive listing, manifest read (not extracted to disk, not executed)",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "npm registry tarball",
+      "summary": "5990 bytes, 14 files; sha512 equals the registry digest. Install or build-time hooks: none; native files: 0; manifest mismatches: none; listing flags: none; direct dependencies: 0."
+    },
+    {
+      "id": "e4",
+      "kind": "tool_observation",
+      "locator": "https://registry.npmjs.org/-/npm/v1/attestations/minimist@0.0.8",
+      "method": "vet-npm.sh: provenance lookup",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "npm registry attestations",
+      "summary": "No provenance attestation for this version."
+    }
+  ],
+  "facts_version": "0.1",
+  "observed_at": "2026-12-02T02:55:42Z",
+  "policy": {
+    "min_age_days": 7
+  },
+  "provenance": {
+    "attested": false,
+    "locator": "https://registry.npmjs.org/-/npm/v1/attestations/minimist@0.0.8",
+    "reason": null,
+    "source_repository": null,
+    "status": "ok",
+    "verified": null
+  },
+  "registry": {
+    "age_days": 4666,
+    "created_at": "2013-06-25T08:17:16.343Z",
+    "deprecated": null,
+    "exists": true,
+    "latest": "1.2.8",
+    "license": "MIT",
+    "locator": "https://registry.npmjs.org/minimist",
+    "maintainers": [
+      "shadowspawn",
+      "ljharb",
+      "emilbayes"
+    ],
+    "published_at": "2014-02-21T04:46:49.997Z",
+    "publisher": "substack",
+    "publisher_changed": false,
+    "reason": null,
+    "repository": "git://github.com/substack/minimist.git",
+    "security_placeholder": false,
+    "similar_names": [],
+    "status": "ok",
+    "version_count": 31,
+    "version_exists": true,
+    "yank_message": null,
+    "yanked": null
+  },
+  "tool": "vet-npm.sh"
+}

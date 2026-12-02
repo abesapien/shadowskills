@@ -1,0 +1,186 @@
+{
+  "advisories": {
+    "cross_check": {
+      "only_osv": [],
+      "only_other": [],
+      "reason": null,
+      "source": "deps.dev",
+      "status": "ok"
+    },
+    "exploitation": {
+      "cves": [],
+      "epss": "skipped",
+      "kev": "skipped",
+      "reason": null
+    },
+    "locator": "POST https://api.osv.dev/v1/query (npm, ms, 2.1.3)",
+    "malware": [],
+    "reason": null,
+    "status": "ok",
+    "vulnerabilities": []
+  },
+  "artifact": {
+    "coverage": "inspected",
+    "file_count": 4,
+    "hooks": [],
+    "integrity": {
+      "actual": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+      "algorithm": "sha512",
+      "expected": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+      "match": true
+    },
+    "listing_flags": [],
+    "locator": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+    "manifest_mismatch": [],
+    "native_file_count": 0,
+    "native_files": [],
+    "reason": null,
+    "review_members": [],
+    "size_bytes": 2967,
+    "status": "ok"
+  },
+  "candidate": {
+    "ecosystem": "npm",
+    "name": "ms",
+    "source": "https://registry.npmjs.org",
+    "version": "2.1.3"
+  },
+  "checks": [
+    {
+      "evidence_ids": [
+        "e1"
+      ],
+      "id": "identity",
+      "notes": "Package and version exist. Confirm it is the package the user meant. No similarly named packages were reported.",
+      "verdict": "needs_judgement"
+    },
+    {
+      "evidence_ids": [
+        "e1",
+        "e3"
+      ],
+      "id": "source_policy",
+      "notes": "Served by https://registry.npmjs.org. Compare with the project's policy and the requested spec.",
+      "verdict": "needs_judgement"
+    },
+    {
+      "evidence_ids": [
+        "e2"
+      ],
+      "id": "malicious_advisory",
+      "notes": "OSV answered with no malware records.",
+      "verdict": "pass"
+    },
+    {
+      "evidence_ids": [
+        "e2"
+      ],
+      "id": "vulnerability_advisory",
+      "notes": "OSV answered with no vulnerability records.",
+      "verdict": "pass"
+    },
+    {
+      "evidence_ids": [
+        "e1"
+      ],
+      "id": "release_age",
+      "notes": "Published 2184 days ago; the threshold is 7.",
+      "verdict": "pass"
+    },
+    {
+      "evidence_ids": [
+        "e3"
+      ],
+      "id": "install_execution",
+      "notes": "Integrity matches. Nothing runs at install or build time: no hooks, no native files, no manifest mismatches, no listing flags.",
+      "verdict": "pass"
+    }
+  ],
+  "dependencies": {
+    "direct": [],
+    "locator": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz#package.json",
+    "reason": null,
+    "status": "ok"
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "kind": "tool_observation",
+      "locator": "https://registry.npmjs.org/ms",
+      "method": "vet-npm.sh: registry metadata",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "npm registry",
+      "summary": "ms@2.1.3 exists, published 2020-12-08T13:54:35.223Z by styfle; latest is 2.1.3; 32 versions."
+    },
+    {
+      "id": "e2",
+      "kind": "tool_observation",
+      "locator": "POST https://api.osv.dev/v1/query (npm, ms, 2.1.3)",
+      "method": "vet-npm.sh: OSV query for the exact version",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "OSV",
+      "summary": "Query succeeded: 0 malware records, 0 vulnerability records."
+    },
+    {
+      "id": "e3",
+      "kind": "tool_observation",
+      "locator": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+      "method": "vet-npm.sh: download to scratch, hash, archive listing, manifest read (not extracted to disk, not executed)",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "npm registry tarball",
+      "summary": "2967 bytes, 4 files; sha512 equals the registry digest. Install or build-time hooks: none; native files: 0; manifest mismatches: none; listing flags: none; direct dependencies: 0."
+    },
+    {
+      "id": "e4",
+      "kind": "tool_observation",
+      "locator": "https://registry.npmjs.org/-/npm/v1/attestations/ms@2.1.3",
+      "method": "vet-npm.sh: provenance lookup",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "npm registry attestations",
+      "summary": "No provenance attestation for this version."
+    }
+  ],
+  "facts_version": "0.1",
+  "observed_at": "2026-12-02T02:55:42Z",
+  "policy": {
+    "min_age_days": 7
+  },
+  "provenance": {
+    "attested": false,
+    "locator": "https://registry.npmjs.org/-/npm/v1/attestations/ms@2.1.3",
+    "reason": null,
+    "source_repository": null,
+    "status": "ok",
+    "verified": null
+  },
+  "registry": {
+    "age_days": 2184,
+    "created_at": "2011-12-21T19:38:08.664Z",
+    "deprecated": null,
+    "exists": true,
+    "latest": "2.1.3",
+    "license": "MIT",
+    "locator": "https://registry.npmjs.org/ms",
+    "maintainers": [
+      "matheuss",
+      "rauchg",
+      "nick.tracey",
+      "vercel-release-bot",
+      "zeit-bot",
+      "matt.straka"
+    ],
+    "published_at": "2020-12-08T13:54:35.223Z",
+    "publisher": "styfle",
+    "publisher_changed": false,
+    "reason": null,
+    "repository": "git+https://github.com/vercel/ms.git",
+    "security_placeholder": false,
+    "similar_names": [],
+    "status": "ok",
+    "version_count": 32,
+    "version_exists": true,
+    "yank_message": null,
+    "yanked": null
+  },
+  "tool": "vet-npm.sh"
+}

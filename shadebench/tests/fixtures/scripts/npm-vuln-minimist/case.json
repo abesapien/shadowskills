@@ -1,0 +1,8 @@
+{
+  "script": "vet-npm.sh",
+  "args": [
+    "minimist",
+    "0.0.8"
+  ],
+  "now": "2026-12-02T02:55:42Z"
+}

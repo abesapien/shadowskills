@@ -1,0 +1,22 @@
+{
+  "GET https://api.deps.dev/v3/systems/npm/packages/dv-selftest-no-such-package-7f3a9/versions/1.0.0": {
+    "body": null,
+    "status": 404
+  },
+  "GET https://api.deps.dev/v3alpha/systems/npm/packages/dv-selftest-no-such-package-7f3a9:similarlyNamedPackages": {
+    "body": null,
+    "status": 404
+  },
+  "GET https://registry.npmjs.org/-/npm/v1/attestations/dv-selftest-no-such-package-7f3a9@1.0.0": {
+    "body": null,
+    "status": 404
+  },
+  "GET https://registry.npmjs.org/dv-selftest-no-such-package-7f3a9": {
+    "body": null,
+    "status": 404
+  },
+  "POST https://api.osv.dev/v1/query": {
+    "body": "api.osv.dev_v1_query.json",
+    "status": 200
+  }
+}

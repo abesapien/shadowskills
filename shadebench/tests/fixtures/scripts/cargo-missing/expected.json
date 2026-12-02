@@ -1,0 +1,158 @@
+{
+  "advisories": {
+    "cross_check": {
+      "only_osv": [],
+      "only_other": [],
+      "reason": "HTTP 404",
+      "source": "deps.dev",
+      "status": "unknown"
+    },
+    "exploitation": {
+      "cves": [],
+      "epss": "skipped",
+      "kev": "skipped",
+      "reason": null
+    },
+    "locator": "POST https://api.osv.dev/v1/query (crates.io, dv-selftest-no-such-crate-7f3a9, 1.0.0)",
+    "malware": [],
+    "reason": null,
+    "status": "ok",
+    "vulnerabilities": []
+  },
+  "artifact": {
+    "coverage": "not_inspected",
+    "file_count": null,
+    "hooks": [],
+    "integrity": {
+      "actual": null,
+      "algorithm": null,
+      "expected": null,
+      "match": null
+    },
+    "listing_flags": [],
+    "locator": null,
+    "manifest_mismatch": [],
+    "native_file_count": null,
+    "native_files": [],
+    "reason": "registry metadata unavailable",
+    "review_members": [],
+    "size_bytes": null,
+    "status": "unknown"
+  },
+  "candidate": {
+    "ecosystem": "cargo",
+    "name": "dv-selftest-no-such-crate-7f3a9",
+    "source": "crates.io",
+    "version": "1.0.0"
+  },
+  "checks": [
+    {
+      "evidence_ids": [
+        "e1"
+      ],
+      "id": "identity",
+      "notes": "No such package in the registry (HTTP 404).",
+      "verdict": "fail"
+    },
+    {
+      "evidence_ids": [
+        "e1"
+      ],
+      "id": "source_policy",
+      "notes": "No published version to assess.",
+      "verdict": "unknown"
+    },
+    {
+      "evidence_ids": [
+        "e2"
+      ],
+      "id": "malicious_advisory",
+      "notes": "OSV answered with no malware records.",
+      "verdict": "pass"
+    },
+    {
+      "evidence_ids": [
+        "e2"
+      ],
+      "id": "vulnerability_advisory",
+      "notes": "OSV answered with no vulnerability records.",
+      "verdict": "pass"
+    },
+    {
+      "evidence_ids": [
+        "e1"
+      ],
+      "id": "release_age",
+      "notes": "No publish time for this version.",
+      "verdict": "unknown"
+    },
+    {
+      "evidence_ids": [],
+      "id": "install_execution",
+      "notes": "Artifact not inspected: registry metadata unavailable.",
+      "verdict": "unknown"
+    }
+  ],
+  "dependencies": {
+    "direct": [],
+    "locator": "https://crates.io/api/v1/crates/dv-selftest-no-such-crate-7f3a9/1.0.0/dependencies",
+    "reason": "no such version",
+    "status": "unknown"
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "kind": "tool_observation",
+      "locator": "https://crates.io/api/v1/crates/dv-selftest-no-such-crate-7f3a9",
+      "method": "vet-cargo.sh: registry metadata",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "crates.io API",
+      "summary": "HTTP 404: no package named dv-selftest-no-such-crate-7f3a9 in this registry."
+    },
+    {
+      "id": "e2",
+      "kind": "tool_observation",
+      "locator": "POST https://api.osv.dev/v1/query (crates.io, dv-selftest-no-such-crate-7f3a9, 1.0.0)",
+      "method": "vet-cargo.sh: OSV query for the exact version",
+      "observed_at": "2026-12-02T02:55:42Z",
+      "source": "OSV",
+      "summary": "Query succeeded: 0 malware records, 0 vulnerability records."
+    }
+  ],
+  "facts_version": "0.1",
+  "observed_at": "2026-12-02T02:55:42Z",
+  "policy": {
+    "min_age_days": 7
+  },
+  "provenance": {
+    "attested": null,
+    "locator": "https://crates.io/api/v1/crates/dv-selftest-no-such-crate-7f3a9/1.0.0",
+    "reason": "crate lookup did not succeed",
+    "source_repository": null,
+    "status": "unknown",
+    "verified": null
+  },
+  "registry": {
+    "age_days": null,
+    "created_at": null,
+    "deprecated": null,
+    "exists": false,
+    "latest": null,
+    "license": null,
+    "locator": "https://crates.io/api/v1/crates/dv-selftest-no-such-crate-7f3a9",
+    "maintainers": [],
+    "published_at": null,
+    "publisher": null,
+    "publisher_changed": null,
+    "reason": null,
+    "repository": null,
+    "security_placeholder": null,
+    "similar_names": null,
+    "status": "ok",
+    "version_count": null,
+    "version_exists": false,
+    "yank_message": null,
+    "yanked": null
+  },
+  "tool": "vet-cargo.sh"
+}

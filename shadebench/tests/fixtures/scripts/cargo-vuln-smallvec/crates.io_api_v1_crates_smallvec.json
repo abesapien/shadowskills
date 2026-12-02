@@ -1,0 +1,1073 @@
+{
+  "crate": {
+    "id": "smallvec",
+    "name": "smallvec",
+    "updated_at": "2026-11-29T20:29:14.720580Z",
+    "versions": [
+      3997944,
+      3863523,
+      3806235,
+      3734294,
+      3655474,
+      3585830,
+      3517028,
+      3453716,
+      3390145,
+      3320870,
+      3278674,
+      3213753,
+      3145843,
+      3127853,
+      2555511,
+      1828353,
+      1593043,
+      1511540,
+      1489974,
+      1447138,
+      1409843,
+      1377167,
+      1370649,
+      1216284,
+      1140370,
+      1091964,
+      1089498,
+      1070961,
+      1020042,
+      1019349,
+      1018466,
+      1013258,
+      1013255,
+      950503,
+      948552,
+      902561,
+      839683,
+      633131,
+      575775,
+      572587,
+      482573,
+      431205,
+      324687,
+      324686,
+      320873,
+      312131,
+      306150,
+      271796,
+      259548,
+      234055,
+      229091,
+      207812,
+      197872,
+      187394,
+      186968,
+      186266,
+      185787,
+      155644,
+      134405,
+      129050,
+      120113,
+      118218,
+      104983,
+      102625,
+      100587,
+      100586,
+      100585,
+      100499,
+      96502,
+      90062,
+      72894,
+      69248,
+      66384,
+      63076,
+      62105,
+      58225,
+      53910,
+      50265,
+      48495,
+      39126,
+      35164,
+      32240,
+      28628,
+      25439,
+      22585,
+      12512,
+      11566,
+      9603,
+      8207,
+      8206,
+      8204
+    ],
+    "keywords": [
+      "vector",
+      "vec",
+      "stack",
+      "no_std",
+      "small"
+    ],
+    "categories": [
+      "data-structures"
+    ],
+    "badges": [],
+    "created_at": "2015-04-06T06:21:18.472333Z",
+    "downloads": 1566014882,
+    "recent_downloads": 425567350,
+    "default_version": "1.16.6",
+    "num_versions": 91,
+    "yanked": false,
+    "max_version": "2.0.0-rc.1",
+    "newest_version": "2.0.0-rc.1",
+    "max_stable_version": "1.16.6",
+    "description": "'Small vector' optimization: store up to a small number of items on the stack",
+    "homepage": "https://smallvec.rs",
+    "documentation": null,
+    "repository": "https://github.com/smallvec/smallvec",
+    "links": {
+      "version_downloads": "/api/v1/crates/smallvec/downloads",
+      "versions": null,
+      "owners": "/api/v1/crates/smallvec/owners",
+      "owner_team": "/api/v1/crates/smallvec/owner_team",
+      "owner_user": "/api/v1/crates/smallvec/owner_user",
+      "reverse_dependencies": "/api/v1/crates/smallvec/reverse_dependencies"
+    },
+    "exact_match": false,
+    "trustpub_only": true
+  },
+  "versions": [
+    {
+      "num": "2.0.0-rc.1",
+      "created_at": "2026-11-29T20:29:14.720580Z",
+      "published_by": null
+    },
+    {
+      "num": "1.16.6",
+      "created_at": "2026-11-18T08:09:40.352001Z",
+      "published_by": null
+    },
+    {
+      "num": "2.0.0-beta.5",
+      "created_at": "2026-11-13T05:42:58.763886Z",
+      "published_by": null
+    },
+    {
+      "num": "1.16.5",
+      "created_at": "2026-11-06T20:27:25.684881Z",
+      "published_by": {
+        "id": 373789,
+        "login": "alejandro-vaz",
+        "name": "Alejandro Vaz",
+        "avatar": "https://avatars.githubusercontent.com/u/181576763?v=4",
+        "url": "https://github.com/alejandro-vaz",
+        "github_username_matches": true,
+        "created_at": "2024-09-14T13:47:34Z"
+      }
+    },
+    {
+      "num": "2.0.0-beta.4",
+      "created_at": "2026-10-30T10:39:56.023388Z",
+      "published_by": {
+        "id": 373789,
+        "login": "alejandro-vaz",
+        "name": "Alejandro Vaz",
+        "avatar": "https://avatars.githubusercontent.com/u/181576763?v=4",
+        "url": "https://github.com/alejandro-vaz",
+        "github_username_matches": true,
+        "created_at": "2024-09-14T13:47:34Z"
+      }
+    },
+    {
+      "num": "1.16.4",
+      "created_at": "2026-10-23T17:08:24.995029Z",
+      "published_by": {
+        "id": 373789,
+        "login": "alejandro-vaz",
+        "name": "Alejandro Vaz",
+        "avatar": "https://avatars.githubusercontent.com/u/181576763?v=4",
+        "url": "https://github.com/alejandro-vaz",
+        "github_username_matches": true,
+        "created_at": "2024-09-14T13:47:34Z"
+      }
+    },
+    {
+      "num": "2.0.0-beta.3",
+      "created_at": "2026-10-16T18:57:56.345941Z",
+      "published_by": {
+        "id": 2396,
+        "login": "jdm",
+        "name": "Josh Bowman-Matthews",
+        "avatar": "https://avatars.githubusercontent.com/u/27658?v=4",
+        "url": "https://github.com/jdm",
+        "github_username_matches": true,
+        "created_at": "2008-10-05T18:56:00Z"
+      }
+    },
+    {
+      "num": "1.16.3",
+      "created_at": "2026-10-10T02:25:27.052021Z",
+      "published_by": {
+        "id": 2396,
+        "login": "jdm",
+        "name": "Josh Bowman-Matthews",
+        "avatar": "https://avatars.githubusercontent.com/u/27658?v=4",
+        "url": "https://github.com/jdm",
+        "github_username_matches": true,
+        "created_at": "2008-10-05T18:56:00Z"
+      }
+    },
+    {
+      "num": "2.0.0-beta.2",
+      "created_at": "2026-10-03T07:29:34.385774Z",
+      "published_by": {
+        "id": 2396,
+        "login": "jdm",
+        "name": "Josh Bowman-Matthews",
+        "avatar": "https://avatars.githubusercontent.com/u/27658?v=4",
+        "url": "https://github.com/jdm",
+        "github_username_matches": true,
+        "created_at": "2008-10-05T18:56:00Z"
+      }
+    },
+    {
+      "num": "1.16.2",
+      "created_at": "2026-09-25T05:54:44.970885Z",
+      "published_by": {
+        "id": 2396,
+        "login": "jdm",
+        "name": "Josh Bowman-Matthews",
+        "avatar": "https://avatars.githubusercontent.com/u/27658?v=4",
+        "url": "https://github.com/jdm",
+        "github_username_matches": true,
+        "created_at": "2008-10-05T18:56:00Z"
+      }
+    },
+    {
+      "num": "2.0.0-beta.1",
+      "created_at": "2026-09-20T03:22:11.667320Z",
+      "published_by": {
+        "id": 2396,
+        "login": "jdm",
+        "name": "Josh Bowman-Matthews",
+        "avatar": "https://avatars.githubusercontent.com/u/27658?v=4",
+        "url": "https://github.com/jdm",
+        "github_username_matches": true,
+        "created_at": "2008-10-05T18:56:00Z"
+      }
+    },
+    {
+      "num": "1.16.1",
+      "created_at": "2026-09-11T13:46:31.582594Z",
+      "published_by": {
+        "id": 2396,
+        "login": "jdm",
+        "name": "Josh Bowman-Matthews",
+        "avatar": "https://avatars.githubusercontent.com/u/27658?v=4",
+        "url": "https://github.com/jdm",
+        "github_username_matches": true,
+        "created_at": "2008-10-05T18:56:00Z"
+      }
+    },
+    {
+      "num": "2.0.0-alpha.13",
+      "created_at": "2026-09-03T18:50:48.151715Z",
+      "published_by": {
+        "id": 2396,
+        "login": "jdm",
+        "name": "Josh Bowman-Matthews",
+        "avatar": "https://avatars.githubusercontent.com/u/27658?v=4",
+        "url": "https://github.com/jdm",
+        "github_username_matches": true,
+        "created_at": "2008-10-05T18:56:00Z"
+      }
+    },
+    {
+      "num": "1.16.0",
+      "created_at": "2026-09-01T15:26:29.894397Z",
+      "published_by": {
+        "id": 2396,
+        "login": "jdm",
+        "name": "Josh Bowman-Matthews",
+        "avatar": "https://avatars.githubusercontent.com/u/27658?v=4",
+        "url": "https://github.com/jdm",
+        "github_username_matches": true,
+        "created_at": "2008-10-05T18:56:00Z"
+      }
+    },
+    {
+      "num": "1.15.2",
+      "created_at": "2026-06-11T20:52:32.050589Z",
+      "published_by": {
+        "id": 3788,
+        "login": "emilio",
+        "name": "Emilio Cobos Álvarez",
+        "avatar": "https://avatars.githubusercontent.com/u/1323194?v=4",
+        "url": "https://github.com/emilio",
+        "github_username_matches": true,
+        "created_at": "2012-01-11T22:58:38Z"
+      }
+    },
+    {
+      "num": "2.0.0-alpha.12",
+      "created_at": "2025-11-16T20:52:31.762924Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.15.1",
+      "created_at": "2025-06-06T17:14:20.169448Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.15.0",
+      "created_at": "2025-04-05T00:46:59.289860Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "2.0.0-alpha.11",
+      "created_at": "2025-03-20T16:45:31.719091Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.14.0",
+      "created_at": "2025-02-15T04:19:58.644078Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "2.0.0-alpha.10",
+      "created_at": "2025-01-15T23:48:45.084875Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "2.0.0-alpha.9",
+      "created_at": "2024-12-17T02:06:54.644905Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "2.0.0-alpha.8",
+      "created_at": "2024-12-10T22:53:04.217699Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "2.0.0-alpha.7",
+      "created_at": "2024-07-27T03:59:48.793365Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "2.0.0-alpha.6",
+      "created_at": "2024-05-10T05:41:29.934411Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "2.0.0-alpha.5",
+      "created_at": "2024-03-23T15:41:47.051428Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.13.2",
+      "created_at": "2024-03-20T20:32:49.777322Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "2.0.0-alpha.4",
+      "created_at": "2024-03-03T17:37:11.351796Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "2.0.0-alpha.3",
+      "created_at": "2024-01-20T04:21:33.233644Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.13.1",
+      "created_at": "2024-01-19T16:35:57.818563Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.13.0",
+      "created_at": "2024-01-18T20:07:16.663237Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "2.0.0-alpha.2",
+      "created_at": "2024-01-14T00:00:22.596387Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.12.0",
+      "created_at": "2024-01-13T23:57:36.930999Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.11.2",
+      "created_at": "2023-11-09T21:35:13.774519Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "2.0.0-alpha.1",
+      "created_at": "2023-11-07T19:28:35.016923Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.11.1",
+      "created_at": "2023-09-20T17:21:39.652689Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.11.0",
+      "created_at": "2023-07-05T19:01:19.414914Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.10.0",
+      "created_at": "2022-10-02T21:51:07.969579Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.9.0",
+      "created_at": "2022-06-29T23:03:55.437014Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.8.1",
+      "created_at": "2022-06-24T17:20:53.810634Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.8.0",
+      "created_at": "2022-01-14T00:12:39.928999Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.7.0",
+      "created_at": "2021-09-28T17:47:57.912351Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.6.1",
+      "created_at": "2021-01-08T17:34:20.541541Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "0.6.14",
+      "created_at": "2021-01-08T17:33:49.972521Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.6.0",
+      "created_at": "2020-12-31T22:08:03.214062Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.5.1",
+      "created_at": "2020-12-05T01:18:20.724842Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.5.0",
+      "created_at": "2020-11-17T18:13:43.137967Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.4.2",
+      "created_at": "2020-08-11T23:14:21.052926Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.4.1",
+      "created_at": "2020-07-06T14:24:48.987761Z",
+      "published_by": {
+        "id": 7,
+        "login": "SimonSapin",
+        "name": "Simon Sapin",
+        "avatar": "https://avatars.githubusercontent.com/u/291359?v=4",
+        "url": "https://github.com/SimonSapin",
+        "github_username_matches": true,
+        "created_at": "2010-05-30T12:30:18Z"
+      }
+    },
+    {
+      "num": "1.4.0",
+      "created_at": "2020-04-23T12:10:34.929458Z",
+      "published_by": {
+        "id": 7,
+        "login": "SimonSapin",
+        "name": "Simon Sapin",
+        "avatar": "https://avatars.githubusercontent.com/u/291359?v=4",
+        "url": "https://github.com/SimonSapin",
+        "github_username_matches": true,
+        "created_at": "2010-05-30T12:30:18Z"
+      }
+    },
+    {
+      "num": "1.3.0",
+      "created_at": "2020-04-08T21:36:07.684365Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.2.0",
+      "created_at": "2020-01-29T16:47:11.963883Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.1.0",
+      "created_at": "2019-12-20T22:18:52.785675Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "0.6.13",
+      "created_at": "2019-11-05T16:37:21.384525Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "1.0.0",
+      "created_at": "2019-11-03T22:53:23.626738Z",
+      "published_by": {
+        "id": 3788,
+        "login": "emilio",
+        "name": "Emilio Cobos Álvarez",
+        "avatar": "https://avatars.githubusercontent.com/u/1323194?v=4",
+        "url": "https://github.com/emilio",
+        "github_username_matches": true,
+        "created_at": "2012-01-11T22:58:38Z"
+      }
+    },
+    {
+      "num": "0.6.12",
+      "created_at": "2019-10-30T21:03:40.052900Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "0.6.11",
+      "created_at": "2019-10-28T22:45:28.728620Z",
+      "published_by": {
+        "id": 2017,
+        "login": "mbrubeck",
+        "name": "Matt Brubeck",
+        "avatar": "https://avatars.githubusercontent.com/u/5920?v=4",
+        "url": "https://github.com/mbrubeck",
+        "github_username_matches": true,
+        "created_at": "2008-04-08T21:04:59Z"
+      }
+    },
+    {
+      "num": "0.6.10",
+      "created_at": "2019-06-10T15:43:53.004277Z",
+      "published_by": {
+        "id": 2396,
+        "login": "jdm",
+        "name": "Josh Bowman-Matthews",
+        "avatar": "https://avatars.githubusercontent.com/u/27658?v=4",
+        "url": "https://github.com/jdm",
+        "github_username_matches": true,
+        "created_at": "2008-10-05T18:56:00Z"
+      }
+    },
+    {
+      "num": "0.6.9",
+      "created_at": "2019-02-17T23:59:28.616964Z",
+      "published_by": null
+    },
+    {
+      "num": "0.6.8",
+      "created_at": "2019-01-19T19:51:37.739779Z",
+      "published_by": null
+    },
+    {
+      "num": "0.6.7",
+      "created_at": "2018-11-29T21:52:16.539531Z",
+      "published_by": null
+    },
+    {
+      "num": "0.6.6",
+      "created_at": "2018-11-16T18:07:09.825436Z",
+      "published_by": null
+    },
+    {
+      "num": "0.6.5",
+      "created_at": "2018-08-22T23:03:21.949809Z",
+      "published_by": null
+    },
+    {
+      "num": "0.6.4",
+      "created_at": "2018-08-06T20:39:16.645387Z",
+      "published_by": null
+    },
+    {
+      "num": "0.5.1",
+      "created_at": "2018-07-20T17:22:36.580429Z",
+      "published_by": null
+    },
+    {
+      "num": "0.4.5",
+      "created_at": "2018-07-20T17:22:14.125329Z",
+      "published_by": null
+    },
+    {
+      "num": "0.3.4",
+      "created_at": "2018-07-20T17:21:49.659687Z",
+      "published_by": null
+    },
+    {
+      "num": "0.6.3",
+      "created_at": "2018-07-19T21:37:12.247713Z",
+      "published_by": null
+    },
+    {
+      "num": "0.6.2",
+      "created_at": "2018-06-14T04:06:41.187772Z",
+      "published_by": null
+    },
+    {
+      "num": "0.6.1",
+      "created_at": "2018-04-23T20:26:40.373571Z",
+      "published_by": null
+    },
+    {
+      "num": "0.6.0",
+      "created_at": "2017-12-01T16:26:53.205196Z",
+      "published_by": null
+    },
+    {
+      "num": "0.5.0",
+      "created_at": "2017-10-24T15:35:02.524050Z",
+      "published_by": null
+    },
+    {
+      "num": "0.4.4",
+      "created_at": "2017-09-25T22:41:38.731528Z",
+      "published_by": null
+    },
+    {
+      "num": "0.4.3",
+      "created_at": "2017-08-21T20:00:16.962586Z",
+      "published_by": null
+    },
+    {
+      "num": "0.4.2",
+      "created_at": "2017-08-11T03:56:05.848267Z",
+      "published_by": null
+    },
+    {
+      "num": "0.4.1",
+      "created_at": "2017-06-29T01:12:20.117124Z",
+      "published_by": null
+    },
+    {
+      "num": "0.4.0",
+      "created_at": "2017-05-20T20:33:01.915868Z",
+      "published_by": null
+    },
+    {
+      "num": "0.3.3",
+      "created_at": "2017-04-14T09:48:53.074323Z",
+      "published_by": null
+    },
+    {
+      "num": "0.3.2",
+      "created_at": "2017-03-22T21:44:41.760336Z",
+      "published_by": null
+    },
+    {
+      "num": "0.3.1",
+      "created_at": "2016-12-06T07:02:02.070168Z",
+      "published_by": null
+    },
+    {
+      "num": "0.2.1",
+      "created_at": "2016-10-04T18:25:37.970427Z",
+      "published_by": null
+    },
+    {
+      "num": "0.2.0",
+      "created_at": "2016-08-22T12:26:50.176212Z",
+      "published_by": null
+    },
+    {
+      "num": "0.1.8",
+      "created_at": "2016-06-14T19:51:00.854807Z",
+      "published_by": null
+    },
+    {
+      "num": "0.1.7",
+      "created_at": "2016-04-11T10:08:22.256561Z",
+      "published_by": null
+    },
+    {
+      "num": "0.1.6",
+      "created_at": "2016-02-18T17:24:38.975297Z",
+      "published_by": null
+    },
+    {
+      "num": "0.1.5",
+      "created_at": "2015-06-30T12:42:14.340791Z",
+      "published_by": null
+    },
+    {
+      "num": "0.1.4",
+      "created_at": "2015-06-10T15:19:11.212753Z",
+      "published_by": null
+    },
+    {
+      "num": "0.1.3",
+      "created_at": "2015-04-29T18:31:09.112587Z",
+      "published_by": null
+    },
+    {
+      "num": "0.1.2",
+      "created_at": "2015-04-06T06:29:27.382259Z",
+      "published_by": null
+    },
+    {
+      "num": "0.1.1",
+      "created_at": "2015-04-06T06:26:33.411533Z",
+      "published_by": null
+    },
+    {
+      "num": "0.1.0",
+      "created_at": "2015-04-06T06:21:18.492657Z",
+      "published_by": null
+    }
+  ],
+  "keywords": [
+    {
+      "id": "vector",
+      "keyword": "vector",
+      "created_at": "2014-11-22T18:53:15.731699Z",
+      "crates_cnt": 849
+    },
+    {
+      "id": "vec",
+      "keyword": "vec",
+      "created_at": "2015-01-08T22:08:55.887550Z",
+      "crates_cnt": 289
+    },
+    {
+      "id": "stack",
+      "keyword": "stack",
+      "created_at": "2015-05-19T15:27:57.704144Z",
+      "crates_cnt": 219
+    },
+    {
+      "id": "no_std",
+      "keyword": "no_std",
+      "created_at": "2015-06-20T04:34:42.753830Z",
+      "crates_cnt": 2552
+    },
+    {
+      "id": "small",
+      "keyword": "small",
+      "created_at": "2015-12-29T16:20:43.918284Z",
+      "crates_cnt": 57
+    }
+  ],
+  "categories": [
+    {
+      "id": "data-structures",
+      "category": "Data structures",
+      "slug": "data-structures",
+      "description": "Rust implementations of particular ways of organizing data suited for specific purposes.",
+      "created_at": "2017-01-17T19:13:05.112025Z",
+      "crates_cnt": 12589
+    }
+  ]
+}

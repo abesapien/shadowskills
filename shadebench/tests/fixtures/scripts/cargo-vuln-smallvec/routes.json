@@ -1,0 +1,42 @@
+{
+  "GET https://api.deps.dev/v3/systems/cargo/packages/smallvec/versions/1.6.0": {
+    "body": "api.deps.dev_v3_systems_cargo_packages_smallvec_versions_1.6.0.json",
+    "status": 200
+  },
+  "GET https://api.deps.dev/v3alpha/systems/cargo/packages/smallvec:similarlyNamedPackages": {
+    "body": "api.deps.dev_v3alpha_systems_cargo_packages_smallvec_similarlyNamedPackages.json",
+    "status": 200
+  },
+  "GET https://api.first.org/data/v1/epss?cve=CVE-2021-25900": {
+    "body": "api.first.org_data_v1_epss_cve_CVE-2021-25900.json",
+    "status": 200
+  },
+  "GET https://crates.io/api/v1/crates/smallvec": {
+    "body": "crates.io_api_v1_crates_smallvec.json",
+    "status": 200
+  },
+  "GET https://crates.io/api/v1/crates/smallvec/1.6.0": {
+    "body": "crates.io_api_v1_crates_smallvec_1.6.0.json",
+    "status": 200
+  },
+  "GET https://crates.io/api/v1/crates/smallvec/1.6.0/dependencies": {
+    "body": "crates.io_api_v1_crates_smallvec_1.6.0_dependencies.json",
+    "status": 200
+  },
+  "GET https://crates.io/api/v1/crates/smallvec/owners": {
+    "body": "crates.io_api_v1_crates_smallvec_owners.json",
+    "status": 200
+  },
+  "GET https://static.crates.io/crates/smallvec/smallvec-1.6.0.crate": {
+    "body": "static.crates.io_crates_smallvec_smallvec-1.6.0.crate",
+    "status": 200
+  },
+  "GET https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json": {
+    "body": "www.cisa.gov_sites_default_files_feeds_known_exploited_vulnerabilities.json",
+    "status": 200
+  },
+  "POST https://api.osv.dev/v1/query": {
+    "body": "api.osv.dev_v1_query.json",
+    "status": 200
+  }
+}
