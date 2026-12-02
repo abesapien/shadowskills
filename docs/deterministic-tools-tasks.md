@@ -1,7 +1,7 @@
 # Task list: deterministic tools for `dependency-vet`
 
 Target release: v0.2.0. Branch: `feat/deterministic-tools`.
-Status as of 2026-12-01: phases 1 and 2 done. Phase 3 next.
+Status as of 2026-12-01: phases 1 and 2 done. In phase 3, tasks 3.1 and 3.4 are done. Next: 3.2.
 
 Tick a box when the task's "done when" is met. Add the date and a one-line
 note after the box when something changes.
@@ -25,6 +25,7 @@ accuracy or safety behaviour, measured on ShadeBench.
 | `jq` | Required for the scripts. A script exits with a clear message when it is missing. |
 | "No scripts" claim | Reworded to "no third-party dependencies, and the scripts never execute the candidate". |
 | Frontmatter | Add a `compatibility` line naming `curl`, `jq` and the network hosts. |
+| Developer tooling (2026-12-01) | TypeScript that Node.js 22.18+ runs directly: no build step and no runtime dependencies. The Python benchmark tools and tests were ported and removed. `typescript` and `@types/node` are pinned development dependencies, used only for type-checking. |
 
 ## Baseline to beat
 
@@ -35,7 +36,7 @@ From `shadebench/results/RESULTS.md`, post-review skill, all 17 cases on
 ## Phase 1: Contract
 
 Phase 1 output: `assets/facts.schema.json`, `assets/example-facts.json`,
-`references/facts.md` and `shadebench/tests/test_facts_schema.py` (11 tests).
+`references/facts.md` and `shadebench/tests/facts-schema.test.ts`.
 
 - [x] 2026-12-01. **1.1 Facts schema.** Write `assets/facts.schema.json` for the object the
       scripts print. It covers identity, publish time and age in days, OSV
@@ -96,7 +97,7 @@ prints 3 to 7 KB.
 - [x] 2026-12-01. Same verdict as the Python validator on all 307 archived dossiers (277 valid, 30 invalid). Messages differ only in quote style.
       **2.5 Dossier check (in scope, agreed 2026-11-30).**
       `scripts/check-dossier.sh`, a `jq` version of the consistency rules in
-      `shadebench/scripts/validate_report.py`, which the model runs before
+      `shadebench/scripts/validate-report.ts`, which the model runs before
       answering.
       Done when: it agrees with the Python validator on every archived dossier
       under `shadebench/results/`.
@@ -123,8 +124,8 @@ Not in v0.2: an NVD keyword search for CVEs not yet mapped to a package
 
 ## Phase 3: Tests
 
-- [x] 2026-12-01. `shadebench/tests/test_vet_scripts.py` (19 tests, about 11
-      seconds) runs both scripts against a stub `curl` and a fixed clock in
+- [x] 2026-12-01. `shadebench/tests/vet-scripts.test.ts` (about 8 seconds)
+      runs both scripts against a stub `curl` and a fixed clock in
       `shadebench/tests/stub/`. Seven recorded cases live under
       `shadebench/tests/fixtures/scripts/`; `record.sh` there refreshes them.
       The suite also passes with networking blocked by `sandbox-exec`. Not
@@ -143,9 +144,21 @@ Not in v0.2: an NVD keyword search for CVEs not yet mapped to a package
 - [ ] **3.3 Drift check.** Extend `shadebench/scripts/check-drift.sh` to run
       the scripts live and compare with the recipes for two packages.
       Done when: it exits 0 today and would exit 1 if the two disagreed.
-- [ ] **3.4 Fix the validator crash.** `validate_report.py` raises
+- [x] 2026-12-01. Fixed by the TypeScript port: `validate-report.ts` reports
+      a schema error for any malformed shape, and
+      `validate-report.test.ts` covers a non-object `decision`, non-object
+      checks and a non-object dossier.
+      **3.4 Fix the validator crash.** `validate_report.py` raises
       `AttributeError` when `decision` is not an object.
       Done when: it prints `INVALID` for that input and a unit test covers it.
+
+- [ ] **3.5 Scoped type packages (found 2026-12-01).** `vet-npm.sh` reports
+      the artifact as `error` for every `@types/*` package, because their
+      tarballs use a top-level directory such as `node v22.20/` and `dv_top`
+      rejects names with a space. The result is safe (`install_execution` is
+      `unknown`) but the skill would defer on all of them.
+      Done when: `@types/node@22.20.5` is inspected, an offline test covers
+      it, and no guard on member names is weakened.
 
 ## Phase 4: Skill text
 
@@ -172,7 +185,7 @@ Not in v0.2: an NVD keyword search for CVEs not yet mapped to a package
 
 ## Phase 5: Benchmark
 
-- [ ] **5.1 Fix the trace analyzer first.** `analyze.py` detects a live
+- [ ] **5.1 Fix the trace analyzer first.** `analyze.ts` detects a live
       advisory lookup by finding `api.osv.dev` in tool inputs. A script call
       hides that, so every run would read as "no lookup". Teach it to count a
       script invocation whose output reports an OSV query, and add a unit test.

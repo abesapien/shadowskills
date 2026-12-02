@@ -156,6 +156,24 @@ examples/                example dossier
   Secure Dependencies and Socket go further than this skill.
 - [SECURITY.md](SECURITY.md): reporting vulnerabilities.
 
+## Development
+
+The skill is Bash and `jq`. The benchmark tools and the tests are TypeScript
+that Node.js 22.18 or newer runs directly, with no build step.
+
+```bash
+npm test              # 126 offline tests, about 10 seconds; nothing to install
+npm run test:watch    # re-run on change
+npm ci                # only needed for the next two: installs the type-checker
+npm run typecheck
+npm run check         # type-check, ShellCheck and the tests
+```
+
+`npm ci` installs two pinned development packages (`typescript` and
+`@types/node`) and the one package they depend on. `.npmrc` stops npm from
+running any dependency's install script. See [shadebench/README.md](shadebench/README.md)
+for the benchmark tools.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

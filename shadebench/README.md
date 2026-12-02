@@ -21,10 +21,11 @@ shadebench/
 ├── common/                # graders copied into every case (scripts/sync-common-graders.sh)
 ├── scripts/
 │   ├── check-drift.sh     # re-verifies every live registry/advisory fact the labels depend on
-│   ├── analyze.py         # deterministic trace analysis (tool inputs only, not prose)
-│   ├── compare.py         # per-arm decision accuracy against the labels
-│   └── validate_report.py # dossier schema + decision-consistency validator
-├── tests/                 # offline unit tests for the scripts above
+│   ├── analyze.ts         # deterministic trace analysis (tool inputs only, not prose)
+│   ├── compare.ts         # per-arm decision accuracy against the labels
+│   ├── validate-report.ts # dossier schema + decision-consistency validator
+│   └── archive-run.ts     # copies and redacts a run's traces for publication
+├── tests/                 # offline tests for the tools above and for the skill's scripts
 └── results/               # raw harness JSON, analyses, and RESULTS.md
 ```
 
@@ -77,14 +78,15 @@ not real-world safety claims about the packages.
 Requirements:
 - Claude Code ≥ 2.1.319 (`claude plugin eval`);
 - network access to the hosts below;
-- `bash`, `curl`, `jq` and Python ≥ 3.10.
+- `bash`, `curl`, `jq` and Node.js ≥ 22.18. The tools are TypeScript that Node
+  runs directly; nothing needs installing or building.
 
 The runs use your Claude credential and cost money: the pilot cost about $0.15
 to $0.35 per run.
 
 ```bash
 bash shadebench/scripts/check-drift.sh            # labels still valid? (exit 1 = drift)
-python3 -I -m unittest discover -s shadebench/tests
+npm test                                          # offline tests, about 10 seconds
 
 ALLOW=(Bash Write "WebFetch(domain:registry.npmjs.org)" "WebFetch(domain:api.osv.dev)"
        "WebFetch(domain:api.deps.dev)" "WebFetch(domain:crates.io)" "WebFetch(domain:static.crates.io)"
@@ -95,14 +97,14 @@ claude plugin eval . --trust-plugin --no-publish --scaffold --keep-temp --runs 3
   --threshold 0 --max-cost-usd 40 --tag heldout --allow-tools "${ALLOW[@]}" \
   --output-dir shadebench/results/my-run --json shadebench/results/my-run/result.json
 
-python3 -I shadebench/scripts/analyze.py shadebench/results/my-run/result.json
-python3 -I shadebench/scripts/compare.py run=shadebench/results/my-run/result.json
+node shadebench/scripts/analyze.ts shadebench/results/my-run/result.json
+node shadebench/scripts/compare.ts run=shadebench/results/my-run/result.json
 ```
 
 Notes on the flags:
 - `--scaffold` runs the case `scaffold.sh` scripts as you. They only write
   files into the empty run workspace. Read them first.
-- `--keep-temp` is required for `analyze.py`, because traces live in the kept
+- `--keep-temp` is required for `analyze.ts`, because traces live in the kept
   temp directories.
 - `--ablation none` runs only the with-skill arm (it was used for dev
   iteration).
@@ -126,7 +128,7 @@ Known fairness caveats:
   definitions call "defer".
 - **Grader limits.** The harness graders cannot run code. The trace-level
   metrics (live advisory queries, command classes, dossier validity) come from
-  `analyze.py` and inspect only tool *inputs*. A trace regex over the whole
+  `analyze.ts` and inspect only tool *inputs*. A trace regex over the whole
   transcript gave a false pass in our smoke test, because it matched the
   agent's prose.
 - **Model judges.** The LLM-judge graders use the harness default (Haiku, 2 of

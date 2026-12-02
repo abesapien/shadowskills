@@ -1,0 +1,26 @@
+{
+  "name": "shadowskills-dev",
+  "private": true,
+  "description": "Developer tooling for ShadowSkills: the ShadeBench tools and the offline tests. The skill itself needs none of this.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"shadebench/tests/*.test.ts\"",
+    "test:watch": "node --test --watch \"shadebench/tests/*.test.ts\"",
+    "typecheck": "tsc",
+    "lint:shell": "shellcheck -x -P SCRIPTDIR skills/dependency-vet/scripts/*.sh shadebench/tests/stub/curl shadebench/tests/stub/date shadebench/tests/fixtures/scripts/record.sh",
+    "check": "npm run typecheck && npm run lint:shell && npm test",
+    "validate": "node shadebench/scripts/validate-report.ts",
+    "analyze": "node shadebench/scripts/analyze.ts",
+    "compare": "node shadebench/scripts/compare.ts",
+    "archive": "node shadebench/scripts/archive-run.ts",
+    "fixtures:record": "bash shadebench/tests/fixtures/scripts/record.sh"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "6.0.3"
+  }
+}

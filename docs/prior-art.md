@@ -111,7 +111,7 @@ not read.
   `references/` and `assets/` load on demand, using relative links one level
   deep.
 - **Validator:** `skills-ref validate`. It was not installed. Equivalent checks
-  run in `shadebench/tests/test_validate_report.py`.
+  run in `shadebench/tests/validate-report.test.ts`.
 
 ## Where dependency-vet is different (claims we can support)
 

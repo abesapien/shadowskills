@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-record the fixtures for shadebench/tests/test_vet_scripts.py.
+# Re-record the fixtures for shadebench/tests/vet-scripts.test.ts.
 #
 # Usage: bash shadebench/tests/fixtures/scripts/record.sh
 #

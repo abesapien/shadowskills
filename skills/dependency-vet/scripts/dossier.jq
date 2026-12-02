@@ -3,7 +3,8 @@
 # Input: the raw answer text (a bare JSON object, or Markdown with a fenced
 # json block containing "schema_version"). Argument: $schema (slurped).
 # Output: an array of error strings; empty means valid.
-# Mirrors shadebench/scripts/validate_report.py.
+# shadebench/scripts/validate-report.ts implements the same rules for the
+# benchmark; a test there requires both to report identical errors.
 
 def supported: ["$schema", "$id", "title", "description", "type", "const", "enum", "required", "properties",
                 "additionalProperties", "items", "minItems", "minLength", "pattern"];
