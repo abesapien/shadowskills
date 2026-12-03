@@ -1,7 +1,7 @@
 # Task list: deterministic tools for `dependency-vet`
 
 Target release: v0.2.0. Branch: `feat/deterministic-tools`.
-Status as of 2026-12-01: phases 1 and 2 done. In phase 3, tasks 3.1 and 3.4 are done. Next: 3.2.
+Status as of 2026-12-01: phases 1 and 2 done. In phase 3, tasks 3.1 and 3.4 are done. 3.2 is open: its tests exist, but an independent review on 2026-12-02 found further ways to get a wrong `pass`. Next: finish 3.2, then 3.3 and 3.5.
 
 Tick a box when the task's "done when" is met. Add the date and a one-line
 note after the box when something changes.
@@ -136,7 +136,42 @@ Not in v0.2: an NVD keyword search for CVEs not yet mapped to a package
       Done when: the suite covers a clean package, malware, a vulnerability, a
       404, an unpublished version, a manifest mismatch, an integrity mismatch
       and each failure in task 1.2, and runs with no network.
-- [ ] **3.2 Hostile input tests.** Names and versions with shell
+- [ ] In progress. 2026-12-01: `shadebench/tests/hostile-input.test.ts` (84 tests) covers
+      names, versions and options, registry metadata, oversized downloads,
+      hostile npm and crate archives, read caps, redirects, OSV paging and
+      `--read` mode. Every run is also checked for files
+      left in the working directory, `HOME` or the scratch area, and for a
+      canary file at an absolute path. The tests found six gaps in the
+      scripts, all fixed in the same commit:
+      - input checks piped values to `grep`, which tests each line alone, so
+        a name, version, `--min-age-days` value, `--read` member or tarball
+        URL containing a newline passed on the strength of one line;
+      - a top-level directory or member name starting with a dash reached
+        `tar` as an option;
+      - with two copies of `package.json` the first was read and the result
+        was not an error, although an install uses the last;
+      - `Cargo.toml` had the same duplicate problem;
+      - a build script or proc-macro declared with a quoted key
+        (`"build" = "evil.rs"`) or an escaped one (`"\u0062uild"`) was not
+        seen, so such a crate got a `pass`. Quoted keys are now matched and
+        a manifest with an escaped key is an `error`;
+      - a proc-macro crate declared through `crate-type = ["proc-macro"]`
+        was not seen.
+      The Cargo.toml reading is still text matching, not a TOML parser. A
+      form of the manifest that these tests did not think of could still
+      slip through; a real parser would need a tool beyond `jq`.
+      2026-12-02: an independent review confirmed that. It found about ten
+      more inputs that get `install_execution = pass` although code would
+      run (trailing archive data after a zero block, five `Cargo.toml`
+      spellings, `./` and upper-case member names, bundled dependencies, an
+      overlong listing), plus two ways for package text to pass as tool
+      output. Decision: `Cargo.toml` is accepted only in the plain form
+      `cargo publish` writes, and anything else is an `error`. This task
+      stays open until each finding has a test and a fix.
+      The whole suite passes on macOS (bsdtar 3.5, Bash 3.2, jq 1.7) and in a
+      Linux container (GNU tar 1.34, Bash 5.2, jq 1.6, no `shasum`), with
+      identical facts output for the recorded cases.
+      **3.2 Hostile input tests.** Names and versions with shell
       metacharacters, a tarball URL on another host, an oversized tarball, an
       archive with `../` and symlink members.
       Done when: every case is rejected or flagged and nothing is written

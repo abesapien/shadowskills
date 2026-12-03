@@ -26,6 +26,14 @@ dv_die() {
   exit "$dv_code"
 }
 
+# dv_match <extended regex> <value>: true when the whole value matches.
+# Do not pipe a value to grep directly: grep tests each line on its own, so a
+# value such as "ms<newline>anything" would pass on the strength of one line.
+dv_match() {
+  case "$2" in *[[:cntrl:]]*) return 1 ;; esac
+  printf '%s' "$2" | grep -Eq -- "$1"
+}
+
 dv_prereqs() {
   for dv_tool in curl jq mktemp date; do
     command -v "$dv_tool" >/dev/null 2>&1 \
@@ -221,12 +229,26 @@ dv_artifact_meta() {
 }
 
 # dv_top: first path component of the first archive member, or nothing if it
-# is not a plain directory name (which would be unsafe as a tar pattern).
+# is not a plain directory name (which would be unsafe as a tar pattern, or,
+# with a leading dash, could be read by tar as an option).
 dv_top() {
   dv_t="$(head -n 1 "${D:?}/names.txt" | cut -d/ -f1)"
-  if printf '%s' "$dv_t" | grep -Eq '^[A-Za-z0-9._@+-]+$' && [ "$dv_t" != . ] && [ "$dv_t" != .. ]; then
+  if dv_match '^[A-Za-z0-9._@+][A-Za-z0-9._@+-]*$' "$dv_t" && [ "$dv_t" != . ] && [ "$dv_t" != .. ]; then
     printf '%s' "$dv_t"
   fi
+}
+
+# dv_plain_member <member>: true when <member> appears exactly once in the
+# archive listing and is a regular file, not a link. Any other kind of entry
+# could show content that differs from what an install would put on disk.
+dv_plain_member() {
+  [ "$(grep -Fxc -- "$1" "${D:?}/names.txt")" -eq 1 ] || return 1
+  dv_entry="$(sed -n "$(grep -Fxn -- "$1" "${D:?}/names.txt" | cut -d: -f1)p" "${D:?}/verbose.txt")"
+  case "$dv_entry" in
+    *" link to "*) return 1 ;;
+    -*) return 0 ;;
+    *) return 1 ;;
+  esac
 }
 
 # dv_read_members <archive> <member>...
@@ -235,11 +257,12 @@ dv_top() {
 dv_read_members() {
   dv_archive="$1"; shift
   for dv_m in "$@"; do
+    dv_match '^[A-Za-z0-9._@+/-]+$' "$dv_m" \
+      || dv_die 64 "refusing member name that is empty or has unusual characters"
     case "$dv_m" in
       /*|../*|*/../*|*/..) dv_die 64 "refusing member with an absolute or parent path: $dv_m" ;;
+      -*) dv_die 64 "refusing member name that starts with a dash: $dv_m" ;;
     esac
-    printf '%s' "$dv_m" | grep -Eq '^[A-Za-z0-9._@+/-]+$' \
-      || dv_die 64 "refusing member name with unusual characters: $dv_m"
     dv_n="$(grep -Fxc -- "$dv_m" "${D:?}/names.txt")"
     [ "$dv_n" -eq 1 ] || dv_die 64 "member must appear exactly once in the archive listing (found $dv_n): $dv_m"
     dv_line="$(grep -Fxn -- "$dv_m" "${D:?}/names.txt" | cut -d: -f1)"
@@ -250,7 +273,7 @@ dv_read_members() {
     fi
   done
   for dv_m in "$@"; do
-    tar -xOzf "$dv_archive" "$dv_m" 2>/dev/null | head -c "$((DV_READ_CAP + 1))" > "${D:?}/member.out"
+    tar -xOzf "$dv_archive" -- "$dv_m" 2>/dev/null | head -c "$((DV_READ_CAP + 1))" > "${D:?}/member.out"
     dv_bytes="$(wc -c < "${D:?}/member.out" | tr -d ' ')"
     dv_note=""
     if [ "$dv_bytes" -gt "$DV_READ_CAP" ]; then dv_note=", truncated to $DV_READ_CAP bytes: review is partial"; fi

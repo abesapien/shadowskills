@@ -33,11 +33,11 @@ done
 [ $# -eq 2 ] || dv_die 64 "usage: vet-cargo.sh [--min-age-days N] [--read <member>]... <crate> <exact-version>"
 NAME="$1"; VER="$2"
 
-printf '%s' "$NAME" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' \
+dv_match '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' "$NAME" \
   || dv_die 64 "not a plain crate name: refusing to query"
-printf '%s' "$VER" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$' \
+dv_match '^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$' "$VER" \
   || dv_die 64 "not an exact version (resolve requirements to one version first)"
-printf '%s' "$MIN_AGE" | grep -Eq '^[0-9]{1,5}$' || dv_die 64 "--min-age-days must be a whole number"
+dv_match '^[0-9]{1,5}$' "$MIN_AGE" || dv_die 64 "--min-age-days must be a whole number"
 
 dv_prereqs
 dv_scratch
@@ -69,10 +69,19 @@ elif [ "$VER_CLASS" = notfound ]; then
   TB_WHY="no crate file for this version"
 fi
 if [ "$TB_CLASS" = ok ]; then
-  tar -xOzf "$D/c.crate" "$NAME-$VER/Cargo.toml" 2>/dev/null | head -c "$DV_MAX_MANIFEST" > "$D/manifest.txt"
+  # Read Cargo.toml only when the archive has exactly one, as a regular file:
+  # with two copies, the one read here need not be the one cargo builds from.
+  if dv_plain_member "$NAME-$VER/Cargo.toml"; then
+    tar -xOzf "$D/c.crate" -- "$NAME-$VER/Cargo.toml" 2>/dev/null | head -c "$DV_MAX_MANIFEST" > "$D/manifest.txt"
+  fi
   if ! grep -Eq '^[[:space:]]*\[[[:space:]]*package[[:space:]]*\]' "$D/manifest.txt"; then
     : > "$D/manifest.txt"
-    TB_CLASS=error; TB_WHY="Cargo.toml in the crate file is missing or has no [package] table"
+    TB_CLASS=error; TB_WHY="Cargo.toml in the crate file is missing, duplicated or has no [package] table"
+  elif grep -Eq '^[[:space:]]*\[[^]#]*\\|^[^#=]*\\[^=]*=' "$D/manifest.txt"; then
+    # TOML allows "\u0062uild" for the key build. The text matching in cargo.jq
+    # cannot see through that, so a manifest written this way is not assessed.
+    : > "$D/manifest.txt"
+    TB_CLASS=error; TB_WHY="Cargo.toml has a backslash escape in a key or table name, so it cannot be read reliably"
   fi
 fi
 

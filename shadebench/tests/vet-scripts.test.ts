@@ -8,170 +8,22 @@
  */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
-import os from "node:os";
+import { existsSync, readdirSync, symlinkSync } from "node:fs";
 import path from "node:path";
-import { after, describe, test } from "node:test";
-import { gunzipSync, gzipSync } from "node:zlib";
-import { readJson, ROOT, validate, type JsonObject } from "../scripts/validate-report.ts";
-import { readTar, tarEntry, writeTar } from "./tar.ts";
-
-const SCRIPTS = path.join(ROOT, "skills", "dependency-vet", "scripts");
-const STUB = path.join(ROOT, "shadebench", "tests", "stub");
-const FIXTURES = path.join(ROOT, "shadebench", "tests", "fixtures", "scripts");
-const SCHEMA = readJson(path.join(ROOT, "skills", "dependency-vet", "assets", "facts.schema.json")) as JsonObject;
+import { describe, test } from "node:test";
+import { readJson } from "../scripts/validate-report.ts";
+import {
+  CHECKS, every, FIXTURES, HTTP_503, MS_PACKUMENT, MS_TARBALL, msEntries, NO_NETWORK, OSV, run, SECTIONS, serveMsTarball,
+  setMsDigest, statuses, STUB, tempDir, TIMEOUT, verdicts, vet, type Facts, type Result, type Route, type Scenario,
+} from "./harness.ts";
+import { tarEntry } from "./tar.ts";
 
 const CASES = readdirSync(FIXTURES).filter((d) => existsSync(path.join(FIXTURES, d, "case.json"))).sort();
-const SECTIONS = ["registry", "advisories", "artifact", "dependencies", "provenance"];
-const CHECKS = ["identity", "install_execution", "malicious_advisory", "release_age", "source_policy", "vulnerability_advisory"];
 const SHARED_HOSTS = ["api.osv.dev", "api.deps.dev", "www.cisa.gov", "api.first.org"];
 const ALLOWED_HOSTS: Record<string, string[]> = {
   "vet-npm.sh": [...SHARED_HOSTS, "registry.npmjs.org"],
   "vet-cargo.sh": [...SHARED_HOSTS, "crates.io", "static.crates.io"],
 };
-const OSV = "POST https://api.osv.dev/v1/query";
-const MS_PACKUMENT = "GET https://registry.npmjs.org/ms";
-const MS_TARBALL = "GET https://registry.npmjs.org/ms/-/ms-2.1.3.tgz";
-
-type Route = { status: number; body: string | null } | { exit: number; stderr: string };
-type Routes = Record<string, Route>;
-const NO_NETWORK: Routes = { "*": { exit: 6, stderr: "curl: (6) Could not resolve host" } };
-const HTTP_503: Route = { status: 503, body: null };
-const TIMEOUT: Route = { exit: 28, stderr: "curl: (28) Operation timed out" };
-
-// The facts object is checked against its schema on every run, so tests read it untyped.
-type Facts = any;
-
-/** A private copy of a recorded case that a test may alter before the script runs. */
-class Scenario {
-  readonly dir: string;
-  routes: Routes;
-
-  constructor(dir: string) {
-    this.dir = dir;
-    this.routes = readJson(path.join(dir, "routes.json")) as Routes;
-  }
-
-  /** The one route key that starts with `prefix`. */
-  key(prefix: string): string {
-    const found = Object.keys(this.routes).filter((k) => k.startsWith(prefix));
-    assert.equal(found.length, 1, `expected one route starting with ${prefix}`);
-    return found[0] as string;
-  }
-
-  /** Path of the recorded body for a route. */
-  body(key: string): string {
-    const route = this.routes[key];
-    assert.ok(route && "body" in route && route.body !== null, `no recorded body for ${key}`);
-    return path.join(this.dir, route.body);
-  }
-
-  /** Answer a route with this text instead of the recording. */
-  serve(key: string, body: string, status = 200): void {
-    writeFileSync(path.join(this.dir, "altered.body"), body);
-    this.routes[key] = { status, body: "altered.body" };
-  }
-
-  /** Replace the route with this key, or else the one route whose key starts with it. */
-  fail(key: string, route: Route): void {
-    this.routes[key in this.routes ? key : this.key(key)] = route;
-  }
-}
-
-interface RunOptions {
-  /** Alter the scenario before the run. */
-  mutate?: (scenario: Scenario) => void;
-  /** Replace every recorded route. */
-  routes?: Routes;
-  /** Clock value, in place of the time the case was recorded. */
-  now?: string;
-  /** Script options that go before the package name. */
-  options?: string[];
-  /** PATH for the script, in place of the stubs followed by the caller's PATH. */
-  path?: string;
-}
-
-interface Result {
-  script: string;
-  code: number | null;
-  stdout: string;
-  stderr: string;
-  /** One entry per request the script made through the stub curl. */
-  requests: { key: string; url: string; argv: string[]; recorded: boolean }[];
-  /** Whatever the script left behind in its scratch area. Should be nothing. */
-  leftovers: string[];
-  facts: Facts;
-}
-
-const tempDirs: string[] = [];
-after(() => {
-  for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true });
-});
-
-function tempDir(prefix: string): string {
-  const dir = mkdtempSync(path.join(os.tmpdir(), prefix));
-  tempDirs.push(dir);
-  return dir;
-}
-
-/** Run a recorded case's script against a private copy of its fixtures. */
-function run(caseName: string, options: RunOptions = {}): Result {
-  const tmp = tempDir("dv-test.");
-  cpSync(path.join(FIXTURES, caseName), path.join(tmp, "case"), { recursive: true });
-  const scenario = new Scenario(path.join(tmp, "case"));
-  if (options.routes) scenario.routes = { ...options.routes };
-  options.mutate?.(scenario);
-  writeFileSync(path.join(scenario.dir, "routes.json"), JSON.stringify(scenario.routes));
-
-  const spec = readJson(path.join(scenario.dir, "case.json")) as { script: string; args: string[]; now: string };
-  const scratch = path.join(tmp, "scratch");
-  mkdirSync(scratch);
-  const log = path.join(tmp, "requests.log");
-  const env: NodeJS.ProcessEnv = {
-    ...process.env,
-    PATH: options.path ?? STUB + path.delimiter + process.env.PATH,
-    TMPDIR: scratch,
-    DV_STUB_DIR: scenario.dir,
-    DV_STUB_LOG: log,
-    DV_STUB_NOW: options.now ?? spec.now,
-  };
-  delete env.DV_STUB_RECORD;
-  const done = spawnSync(path.join(SCRIPTS, spec.script), [...(options.options ?? []), ...spec.args],
-    { env, encoding: "utf8", timeout: 120_000 });
-  return {
-    script: spec.script,
-    code: done.status,
-    stdout: done.stdout,
-    stderr: done.stderr,
-    requests: existsSync(log) ? readFileSync(log, "utf8").trim().split("\n").map((line) => JSON.parse(line)) : [],
-    leftovers: readdirSync(scratch),
-    facts: done.status === 0 ? JSON.parse(done.stdout) : null,
-  };
-}
-
-/** Run a case that must succeed, and apply the checks that hold for every successful run. */
-function vet(caseName: string, options: RunOptions = {}): Result {
-  const result = run(caseName, options);
-  assert.equal(result.code, 0, result.stderr);
-  assert.deepEqual(validate(result.facts, SCHEMA), [], "output does not fit facts.schema.json");
-  assert.deepEqual(result.leftovers, [], "scratch directory was not removed");
-  assert.deepEqual(result.facts.checks.map((c: Facts) => c.id).sort(), CHECKS);
-  const evidenceIds: string[] = result.facts.evidence.map((e: Facts) => e.id);
-  for (const check of result.facts.checks) {
-    for (const id of check.evidence_ids) assert.ok(evidenceIds.includes(id), `${check.id} cites missing evidence ${id}`);
-    if (check.verdict === "pass" || check.verdict === "fail") {
-      assert.ok(check.evidence_ids.length > 0, `${check.id} is ${check.verdict} with no evidence`);
-    }
-  }
-  return result;
-}
-
-const verdicts = (result: Result): Record<string, string> =>
-  Object.fromEntries(result.facts.checks.map((c: Facts) => [c.id, c.verdict]));
-const statuses = (result: Result): Record<string, string> =>
-  Object.fromEntries(SECTIONS.map((s) => [s, result.facts[s].status]));
-const every = (keys: string[], value: string): Record<string, string> => Object.fromEntries(keys.map((k) => [k, value]));
 
 describe("recorded cases", () => {
   test("there are at least seven", () => assert.ok(CASES.length >= 7));
@@ -278,16 +130,9 @@ describe("verdicts for the recorded cases", () => {
 });
 
 describe("artifact mismatches", () => {
-  /** Point the registry metadata at this digest for ms@2.1.3. */
-  function setDigest(scenario: Scenario, integrity: string, shasum: string): void {
-    const packument = readJson(scenario.body(MS_PACKUMENT)) as Facts;
-    Object.assign(packument.versions["2.1.3"].dist, { integrity, shasum });
-    writeFileSync(scenario.body(MS_PACKUMENT), JSON.stringify(packument));
-  }
-
   test("a tarball that does not match the registry digest fails", () => {
     const result = vet("npm-clean-ms", {
-      mutate: (s) => setDigest(s, "sha512-" + Buffer.alloc(64).toString("base64"), "0".repeat(40)),
+      mutate: (s) => setMsDigest(s, "sha512-" + Buffer.alloc(64).toString("base64"), "0".repeat(40)),
     });
     assert.equal(result.facts.artifact.integrity.match, false);
     assert.equal(verdicts(result).install_execution, "fail");
@@ -298,16 +143,12 @@ describe("artifact mismatches", () => {
     // digest is the one the registry lists, so integrity alone would pass it.
     const result = vet("npm-clean-ms", {
       mutate: (scenario) => {
-        const entries = readTar(gunzipSync(readFileSync(scenario.body(MS_TARBALL))));
-        const repacked = gzipSync(writeTar(entries.map((entry) => {
+        serveMsTarball(scenario, msEntries(scenario).map((entry) => {
           if (entry.name !== "package/package.json") return entry.raw;
           const manifest = JSON.parse(entry.data.toString("utf8"));
           manifest.scripts = { ...manifest.scripts, postinstall: "node index.js" };
           return tarEntry(entry.name, JSON.stringify(manifest));
-        })));
-        writeFileSync(scenario.body(MS_TARBALL), repacked);
-        setDigest(scenario, "sha512-" + createHash("sha512").update(repacked).digest("base64"),
-          createHash("sha1").update(repacked).digest("hex"));
+        }));
       },
     });
     const artifact = result.facts.artifact;

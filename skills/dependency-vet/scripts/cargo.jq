@@ -14,11 +14,13 @@ $meta[0] as $meta
 
 | def unquote: gsub("^\\s+|\\s+$"; "") | sub("\\s+#.*$"; "") | gsub("^[\"']|[\"']$"; "");
 
+  # TOML lets a key be written bare, "quoted" or 'quoted'. All three are matched
+  # here. Keys written with backslash escapes are refused earlier, by vet-cargo.sh.
   # Sections of the published Cargo.toml, keyed by header ("package", "lib", ...).
   def toml_sections: ("\n" + $toml) | split("\n[") | .[1:] | map({head: (split("]")[0] | gsub("\\s"; "")), body: .});
   def toml_value($section; $key):
     [toml_sections[] | select(.head == $section) | .body
-     | match("(?m)^\\s*" + $key + "\\s*=\\s*(.+)$") | .captures[0].string | unquote] | first;
+     | match("(?m)^\\s*[\"']?" + $key + "[\"']?\\s*=\\s*(.+)$") | .captures[0].string | unquote] | first;
 
   def registry_section:
     { status: "ok", reason: null, locator: $crate_url, exists: null, version_exists: null, published_at: null,
@@ -72,13 +74,14 @@ $meta[0] as $meta
       | $l.names as $n
       # Conservative detection: a `build =` or `proc-macro = true` anywhere counts,
       # whatever TOML form it is written in. Values come from the normal form.
-      | ([$toml | match("(?m)^\\s*(?:package\\s*\\.\\s*)?build\\s*=\\s*(.+)$"; "g") | .captures[0].string | unquote]) as $builds
+      | ([$toml | match("(?m)^\\s*(?:[\"']?package[\"']?\\s*\\.\\s*)?[\"']?build[\"']?\\s*=\\s*(.+)$"; "g") | .captures[0].string | unquote]) as $builds
       | ([$builds[] | select(. != "false")]) as $build_paths
       | (($n | index("\($top)/build.rs")) != null) as $root_build
       | (if ($build_paths | length) > 0 then $build_paths
          elif ($builds | length) == 0 and $root_build then ["build.rs"]
          else [] end) as $scripts
-      | ($toml | test("proc[-_]macro\\s*=\\s*true")) as $proc
+      # A proc-macro crate is declared by `proc-macro = true` or by a crate-type list naming it.
+      | ($toml | test("proc[-_]macro[\"']?\\s*=\\s*true|crate[-_]type[\"']?\\s*=\\s*\\[[^\\]]*[\"']proc-macro[\"']")) as $proc
       | (toml_value("lib"; "path") // "src/lib.rs") as $libpath
       | (($v.lib_links | str) // toml_value("package"; "links")) as $links
       | ([ $scripts[] | {kind: "build_script", name: "build", value: (. | trunc(300))} ]

@@ -13,7 +13,10 @@
 #
 # A route is {"status": 200, "body": "<file in DV_STUB_DIR>" or null}, or
 # {"exit": <curl exit code>, "stderr": "<message>"} for a transport failure.
-# The route "*" answers any request that has no route of its own.
+# The route "*" answers any request that has no route of its own. A list of
+# routes answers successive requests in turn, repeating the last. Like curl,
+# the stub refuses a body larger than --max-filesize with exit 63, unless the
+# route has "unsized": true, which stands for a server that sends no length.
 set -u
 die() { printf 'stub curl: %s\n' "$*" >&2; exit 2; }
 fail() { printf '%s\n' "$2" >&2; printf '000'; exit "$1"; }
@@ -55,10 +58,14 @@ if [ "${DV_STUB_RECORD:-}" = 1 ]; then
   exit "$rc"
 fi
 
-# One jq call reads the route: exit code, status, body file and stderr text.
-route="$(jq -r --arg key "$key" \
-  '(.[$key] // .["*"]) as $r
-   | if $r == null then "none" else [$r.exit // "", $r.status // "", $r.body // "", $r.stderr // ""] | map(tostring) | join("\u001f") end' \
+# How many earlier requests had this key: picks the entry when a route is a list.
+seen="$(grep -Fxc -- "$key" "$DV_STUB_DIR/.calls" 2>/dev/null)"
+printf '%s\n' "$key" >> "$DV_STUB_DIR/.calls"
+# One jq call reads the route: exit code, status, body file, unsized flag and stderr text.
+route="$(jq -r --arg key "$key" --argjson seen "${seen:-0}" \
+  '(.[$key] // .["*"]) as $found
+   | (if ($found | type) == "array" then $found[[$seen, ($found | length) - 1] | min] else $found end) as $r
+   | if $r == null then "none" else [$r.exit // "", $r.status // "", $r.body // "", $r.unsized // false, $r.stderr // ""] | map(tostring) | join("\u001f") end' \
   "$routes")" || die "cannot read $routes"
 if [ -n "${DV_STUB_LOG:-}" ]; then
   # No argument the scripts pass contains a newline, so one line per argument is safe.
@@ -66,13 +73,13 @@ if [ -n "${DV_STUB_LOG:-}" ]; then
     '{key: $key, url: $url, argv: [inputs], recorded: ($route != "none")}' >> "$DV_STUB_LOG"
 fi
 [ "$route" != none ] || fail 7 "stub curl: no recorded response for $key"
-IFS=$'\037' read -r exit_code status body stderr_text <<EOF
+IFS=$'\037' read -r exit_code status body unsized stderr_text <<EOF
 $route
 EOF
 [ -z "$exit_code" ] || fail "$exit_code" "${stderr_text:-curl: ($exit_code) recorded failure}"
 size=0
 [ -z "$body" ] || size="$(wc -c < "$DV_STUB_DIR/$body" | tr -d ' ')"
-if [ -n "$max" ] && [ "$size" -gt "$max" ]; then fail 63 "curl: (63) Maximum file size exceeded"; fi
+if [ -n "$max" ] && [ "$unsized" != true ] && [ "$size" -gt "$max" ]; then fail 63 "curl: (63) Maximum file size exceeded"; fi
 if [ -n "$out" ]; then
   if [ -n "$body" ]; then cat "$DV_STUB_DIR/$body" > "$out"; else : > "$out"; fi
 fi

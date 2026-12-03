@@ -33,12 +33,12 @@ done
 [ $# -eq 2 ] || dv_die 64 "usage: vet-npm.sh [--min-age-days N] [--read <member>]... <name> <exact-version>"
 NAME="$1"; VER="$2"
 
-printf '%s' "$NAME" | grep -Eq '^(@[a-z0-9][a-z0-9._~-]*/)?[a-z0-9][a-z0-9._~-]*$' \
+dv_match '^(@[a-z0-9][a-z0-9._~-]*/)?[a-z0-9][a-z0-9._~-]*$' "$NAME" \
   || dv_die 64 "not a plain npm package name: refusing to query"
 [ "${#NAME}" -le 214 ] || dv_die 64 "package name too long"
-printf '%s' "$VER" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$' \
+dv_match '^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$' "$VER" \
   || dv_die 64 "not an exact version (resolve ranges and tags to one version first)"
-printf '%s' "$MIN_AGE" | grep -Eq '^[0-9]{1,5}$' || dv_die 64 "--min-age-days must be a whole number"
+dv_match '^[0-9]{1,5}$' "$MIN_AGE" || dv_die 64 "--min-age-days must be a whole number"
 
 dv_prereqs
 dv_scratch
@@ -56,7 +56,7 @@ if [ "$REG_CLASS" = ok ]; then
   URL="$(jq -r --arg v "$VER" '(.versions // {})[$v].dist.tarball // "" | strings' "$D/packument.json" 2>/dev/null)"
   if [ -z "$URL" ]; then
     TB_WHY="no tarball for this version"
-  elif printf '%s' "$URL" | grep -Eq '^https://registry\.npmjs\.org/[A-Za-z0-9@._~/+-]+\.tgz$'; then
+  elif dv_match '^https://registry\.npmjs\.org/[A-Za-z0-9@._~/+-]+\.tgz$' "$URL"; then
     dv_artifact "$URL" "$D/pkg.tgz"
   else
     TB_URL="$(printf '%s' "$URL" | head -c 300)"
@@ -68,8 +68,12 @@ if [ "$TB_CLASS" = ok ]; then
   if [ -z "$TOP" ]; then
     TB_CLASS=error; TB_WHY="the archive's top-level directory has an unexpected name"
   else
-    tar -xOzf "$D/pkg.tgz" "$TOP/package.json" 2>/dev/null | head -c "$DV_MAX_MANIFEST" > "$D/manifest.json"
-    if ! jq -e 'type == "object"' "$D/manifest.json" >/dev/null 2>&1; then
+    # Read package.json only when the archive has exactly one, as a regular
+    # file: with two copies, the one read here need not be the one installed.
+    if dv_plain_member "$TOP/package.json"; then
+      tar -xOzf "$D/pkg.tgz" -- "$TOP/package.json" 2>/dev/null | head -c "$DV_MAX_MANIFEST" > "$D/manifest.json"
+    fi
+    if ! jq -es 'length == 1 and (.[0] | type == "object")' "$D/manifest.json" >/dev/null 2>&1; then
       printf 'null\n' > "$D/manifest.json"
       TB_CLASS=error; TB_WHY="package.json in the tarball is missing, duplicated or not valid JSON"
     fi

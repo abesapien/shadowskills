@@ -162,7 +162,7 @@ The skill is Bash and `jq`. The benchmark tools and the tests are TypeScript
 that Node.js 22.18 or newer runs directly, with no build step.
 
 ```bash
-npm test              # 126 offline tests, about 10 seconds; nothing to install
+npm test              # offline tests, about 30 seconds; nothing to install
 npm run test:watch    # re-run on change
 npm ci                # only needed for the next two: installs the type-checker
 npm run typecheck
