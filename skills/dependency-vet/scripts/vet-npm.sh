@@ -71,9 +71,12 @@ if [ "$TB_CLASS" = ok ]; then
     # Read package.json only when the archive has exactly one, as a regular
     # file: with two copies, the one read here need not be the one installed.
     if dv_plain_member "$TOP/package.json"; then
-      tar -xOzf "$D/pkg.tgz" -- "$TOP/package.json" 2>/dev/null | head -c "$DV_MAX_MANIFEST" > "$D/manifest.json"
+      dv_tar -xOzf "$D/pkg.tgz" -- "$TOP/package.json" 2>/dev/null | head -c "$((DV_MAX_MANIFEST + 1))" > "$D/manifest.json"
     fi
-    if ! jq -es 'length == 1 and (.[0] | type == "object")' "$D/manifest.json" >/dev/null 2>&1; then
+    if [ "$(wc -c < "$D/manifest.json" | tr -d ' ')" -gt "$DV_MAX_MANIFEST" ]; then
+      printf 'null\n' > "$D/manifest.json"
+      TB_CLASS=error; TB_WHY="package.json is larger than the $DV_MAX_MANIFEST byte read cap"
+    elif ! jq -es 'length == 1 and (.[0] | type == "object")' "$D/manifest.json" >/dev/null 2>&1; then
       printf 'null\n' > "$D/manifest.json"
       TB_CLASS=error; TB_WHY="package.json in the tarball is missing, duplicated or not valid JSON"
     fi
@@ -82,13 +85,17 @@ fi
 
 if [ "$READ_MODE" -eq 1 ]; then
   [ "$TB_CLASS" = ok ] || dv_die 66 "cannot read members: $TB_WHY"
-  WANT="$(jq -r --arg v "$VER" '(.versions // {})[$v].dist | "\(.integrity // "") sha1hex-\(.shasum // "")"' "$D/packument.json" 2>/dev/null)"
-  case " $WANT " in
-    *" sha512-${TB_SHA512:-unverified} "*) : ;;
-    *" sha512-"*) dv_die 66 "cannot read members: the tarball does not match the registry digest" ;;
-    *" sha1hex-${TB_SHA1:-unverified} "*) : ;;
-    *) dv_die 66 "cannot read members: the tarball's integrity could not be verified" ;;
-  esac
+  # The same rule as the integrity field of the facts: SHA-512 when the
+  # registry lists one and it can be computed here, else SHA-1.
+  WANT512="$(jq -r --arg v "$VER" '[(.versions // {})[$v].dist.integrity // "" | tostring | splits(" +") | select(startswith("sha512-"))] | first // ""' "$D/packument.json" 2>/dev/null)"
+  WANT1="$(jq -r --arg v "$VER" '(.versions // {})[$v].dist.shasum // "" | strings' "$D/packument.json" 2>/dev/null)"
+  if [ -n "$WANT512" ] && [ -n "$TB_SHA512" ]; then
+    [ "$WANT512" = "sha512-$TB_SHA512" ] || dv_die 66 "cannot read members: the tarball does not match the registry digest"
+  elif [ -n "$WANT1" ] && [ -n "$TB_SHA1" ]; then
+    [ "$WANT1" = "$TB_SHA1" ] || dv_die 66 "cannot read members: the tarball does not match the registry digest"
+  else
+    dv_die 66 "cannot read members: the tarball's integrity could not be verified"
+  fi
   dv_read_members "$D/pkg.tgz" "${MEMBERS[@]}" > "$D/read.out" || exit $?
   cat "$D/read.out"
   exit 0

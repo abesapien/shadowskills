@@ -86,7 +86,7 @@ to $0.35 per run.
 
 ```bash
 bash shadebench/scripts/check-drift.sh            # labels still valid? (exit 1 = drift)
-npm test                                          # offline tests, about 30 seconds
+npm test                                          # offline tests, about 40 seconds
 
 ALLOW=(Bash Write "WebFetch(domain:registry.npmjs.org)" "WebFetch(domain:api.osv.dev)"
        "WebFetch(domain:api.deps.dev)" "WebFetch(domain:crates.io)" "WebFetch(domain:static.crates.io)"

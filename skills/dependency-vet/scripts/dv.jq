@@ -5,6 +5,22 @@ def trunc($n): if type == "string" then .[0:$n] else null end;
 def str: if type == "string" then . else null end;
 def obj: if type == "object" then . else {} end;
 
+# Package and registry text must not be able to pass for the tool's own words.
+# A value goes into a note or an evidence summary only if all of it fits a
+# narrow pattern; the full value is always in its own data field. \A and \z
+# are used because ^ and $ also match around a newline inside the value.
+def plain($chars; $max):
+  if type == "string" and test("\\A[\($chars)]{1,\($max)}\\z") then . else "(a value with unusual characters)" end;
+def plain_or($chars; $max; $missing): if . == null then $missing else plain($chars; $max) end;
+# "a, b, and 2 whose name has unusual characters (see <field>)".
+def plain_names($field):
+  [.[] | select(type == "string" and test("\\A[@A-Za-z0-9._/~-]{1,214}\\z"))] as $ok
+  | (length - ($ok | length)) as $odd
+  | ($ok | .[0:20] | join(", "))
+    + (if $odd == 0 then ""
+       else (if ($ok | length) > 0 then ", and " else "" end) + "\($odd) whose name has unusual characters (see \($field))" end);
+def plain_id: plain("A-Za-z0-9._:-"; 64);
+
 # ISO-8601 UTC timestamp (with or without fractional seconds) to epoch seconds.
 def epoch: sub("\\.[0-9]+"; "") | sub("\\+00:00$"; "Z") | fromdateiso8601;
 def age_days($now): . as $p | try ((($now | epoch) - ($p | epoch)) / 86400 | floor) catch null;
@@ -48,7 +64,7 @@ def cross_check($vulns; $dd; $ddm):
   end;
 
 def exploitation($vulns; $kev; $kevm; $epss; $epssm):
-  ([$vulns[] | (.id, .aliases[]?) | strings | select(test("^CVE-[0-9]{4}-[0-9]{4,}$"))] | unique | .[0:50]) as $cves
+  ([$vulns[] | (.id, .aliases[]?) | strings | select(test("\\ACVE-[0-9]{4}-[0-9]{4,}\\z"))] | unique | .[0:50]) as $cves
   | if ($cves | length) == 0 then {kev: "skipped", epss: "skipped", reason: null, cves: []}
     else
       ($kevm.class == "ok" and ($kev | type) == "array") as $k
@@ -95,20 +111,31 @@ def listing($names; $verbose):
               then (reduce range(0; $n | length) as $i ({}; .[$n[$i]] = ($v[$i] | lsize)))
               else {} end) };
 
+# A member path as a case-insensitive file system would resolve it: lower
+# case, with "." and empty components dropped. Two members with the same
+# normal form overwrite each other on such a system, and a hook file is a hook
+# under any spelling that resolves to its name.
+def norm_path: ascii_downcase | [split("/")[] | select(. != "" and . != ".")] | join("/");
+
 def listing_flags($n; $top; $symlinks; $hardlinks; $truncated):
-  [ (if $symlinks > 0 then "symlink" else empty end),
-    (if $hardlinks > 0 then "hardlink" else empty end),
-    (if any($n[]; test("(^|/)\\.\\.(/|$)")) then "parent_path" else empty end),
-    (if any($n[]; startswith("/")) then "absolute_path" else empty end),
-    (if ($n | length) != ($n | unique | length) then "duplicate_member" else empty end),
-    (if any($n[]; (split("/")[0]) != $top) then "unexpected_top_level" else empty end),
-    (if $truncated then "listing_truncated" else empty end) ];
+  ($n | map(norm_path)) as $norm
+  | [ (if $symlinks > 0 then "symlink" else empty end),
+      (if $hardlinks > 0 then "hardlink" else empty end),
+      (if any($n[]; test("(^|/)\\.\\.(/|$)")) then "parent_path" else empty end),
+      (if any($n[]; startswith("/")) then "absolute_path" else empty end),
+      (if ($norm | length) != ($norm | unique | length) then "duplicate_member" else empty end),
+      (if any($n[]; (split("/")[0]) != $top) then "unexpected_top_level" else empty end),
+      # A "." or empty component, a backslash (which is also how tar prints a
+      # byte outside ASCII) or any other character outside printable ASCII:
+      # readers and file systems disagree about what such a name refers to.
+      (if any($n[]; test("(^|/)\\.(/|$)|//|\\\\|[^ -~]")) then "unusual_path" else empty end),
+      (if $truncated then "listing_truncated" else empty end) ];
 
 # Members that look like native code or binaries: a known extension, or a file
 # of 1 MiB or more that is not an obviously textual type (prebuilt executables
 # often have no extension at all).
 def native_files($n; $sizes; $re):
-  [ $n[] | select(test($re)
+  [ $n[] | select(test($re; "i")
                   or ((($sizes[.] // 0) >= 1048576)
                       and (test("\\.(js|mjs|cjs|jsx|ts|mts|cts|tsx|json|map|md|markdown|txt|css|scss|html|htm|svg|yml|yaml|toml|rs|flow|lock)$"; "i") | not))) ];
 
@@ -129,9 +156,9 @@ def evidence($f; $src):
            summary: (
              if $f.registry.exists == false then "HTTP 404: no package named \($c.name) in this registry."
              elif $f.registry.version_exists == false then
-               "Package \($c.name) exists (latest \($f.registry.latest // "unknown"), \($f.registry.version_count // 0) versions) but version \($c.version) is absent."
+               "Package \($c.name) exists (latest \($f.registry.latest | plain_or("0-9A-Za-z.+-"; 64; "unknown")), \($f.registry.version_count // 0) versions) but version \($c.version) is absent."
              else
-               "\($nv) exists, published \($f.registry.published_at // "at an unknown time") by \($f.registry.publisher // "an unrecorded publisher"); latest is \($f.registry.latest // "unknown"); \($f.registry.version_count // 0) versions."
+               "\($nv) exists, published \($f.registry.published_at | plain_or("0-9TZ:.+-"; 40; "at an unknown time")) by \($f.registry.publisher | plain_or("A-Za-z0-9._@~-"; 64; "an unrecorded publisher")); latest is \($f.registry.latest | plain_or("0-9A-Za-z.+-"; 64; "unknown")); \($f.registry.version_count // 0) versions."
                + (if $f.registry.security_placeholder == true then " It is a security-holding placeholder." else "" end)
                + (if $f.registry.yanked == true then " The version is yanked." else "" end)
                + (if $f.registry.deprecated != null then " The version is deprecated." else "" end)
@@ -142,7 +169,7 @@ def evidence($f; $src):
          { id: "e2", source: "OSV", locator: $f.advisories.locator, method: "\($f.tool): OSV query for the exact version",
            summary: (
              "Query succeeded: \($f.advisories.malware | length) malware records, \($f.advisories.vulnerabilities | length) vulnerability records."
-             + (([$f.advisories.malware[].id, $f.advisories.vulnerabilities[].id] | .[0:20])
+             + (([$f.advisories.malware[].id, $f.advisories.vulnerabilities[].id] | .[0:20] | map(plain_id))
                 | if length > 0 then " IDs: " + join(", ") + "." else "" end)
              + ([$f.advisories.exploitation.cves[] | select(.known_exploited == true) | .cve]
                 | if length > 0 then " In the CISA Known Exploited Vulnerabilities list: " + join(", ") + "." else "" end)) }
@@ -157,7 +184,7 @@ def evidence($f; $src):
                 else "integrity was not verified." end)
              + " Install or build-time hooks: "
              + (if ($f.artifact.hooks | length) == 0 then "none"
-                else ([$f.artifact.hooks[] | "\(.kind) \(.name)"] | join(", ")) end)
+                else ([$f.artifact.hooks[] | "\(.kind) \(.name | plain("A-Za-z0-9._@+/-"; 200))"] | join(", ")) end)
              + "; native files: \($f.artifact.native_file_count)"
              + "; manifest mismatches: " + (if ($f.artifact.manifest_mismatch | length) == 0 then "none" else ($f.artifact.manifest_mismatch | join(", ")) end)
              + "; listing flags: " + (if ($f.artifact.listing_flags | length) == 0 then "none" else ($f.artifact.listing_flags | join(", ")) end)
@@ -184,27 +211,27 @@ def checks($f; $have):
                notes: ("Package and version exist. Confirm it is the package the user meant. "
                        + (if $r.similar_names == null then "The similar-name lookup returned nothing usable."
                           elif ($r.similar_names | length) == 0 then "No similarly named packages were reported."
-                          else "Similarly named packages: " + ($r.similar_names | join(", ")) + "." end))}
+                          else "Similarly named packages: " + ($r.similar_names | plain_names("registry.similar_names")) + "." end))}
          end),
       { id: "source_policy", evidence_ids: cite(["e1", "e3"]; $have) }
       + (if $present | not then {verdict: "unknown", notes: "No published version to assess."}
          else {verdict: "needs_judgement",
                notes: ("Served by \($f.candidate.source). "
                        + ([$f.dependencies.direct[] | select(.non_registry) | .name]
-                          | if length > 0 then "Non-registry direct dependencies: " + join(", ") + ". " else "" end)
+                          | if length > 0 then "Non-registry direct dependencies: " + plain_names("dependencies.direct") + ". " else "" end)
                        + "Compare with the project's policy and the requested spec.")}
          end),
       { id: "malicious_advisory", evidence_ids: cite((if $r.security_placeholder == true then ["e1", "e2"] else ["e2"] end); $have) }
       + (if $r.security_placeholder == true then {verdict: "fail", notes: "The registry replaced this package with a security-holding placeholder."}
          elif $a.status != "ok" then {verdict: "unknown", notes: "Advisory query failed: \($a.reason // "no reason recorded")."}
-         elif ($a.malware | length) > 0 then {verdict: "fail", notes: ("Malware records: " + ([$a.malware[].id] | join(", ")) + ".")}
+         elif ($a.malware | length) > 0 then {verdict: "fail", notes: ("Malware records: " + ([$a.malware[].id | plain_id] | join(", ")) + ".")}
          else {verdict: "pass", notes: "OSV answered with no malware records."}
          end),
       { id: "vulnerability_advisory", evidence_ids: cite(["e2"]; $have) }
       + (if $a.status != "ok" then {verdict: "unknown", notes: "Advisory query failed: \($a.reason // "no reason recorded")."}
          elif ($a.vulnerabilities | length) > 0 then
            {verdict: "needs_judgement",
-            notes: ("Vulnerability records: " + ([$a.vulnerabilities[] | "\(.id) (\(.severity))"] | join(", "))
+            notes: ("Vulnerability records: " + ([$a.vulnerabilities[] | "\(.id | plain_id) (\(.severity | plain("A-Za-z0-9.:/_-"; 120)))"] | join(", "))
                     + ". Judge severity and whether each applies to the intended use.")}
          else {verdict: "pass", notes: "OSV answered with no vulnerability records."}
          end),

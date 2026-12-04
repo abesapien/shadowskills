@@ -31,7 +31,7 @@ while [ $# -gt 0 ]; do
     -o)             [ $# -ge 2 ] || die "$1 needs a value"; out="$2"; shift 2 ;;
     --max-filesize) [ $# -ge 2 ] || die "$1 needs a value"; max="$2"; shift 2 ;;
     -m|-A|-w|-H|--data|--proto|--proto-redir) [ $# -ge 2 ] || die "$1 needs a value"; shift 2 ;;
-    -sS)            shift ;;
+    -q|-sS)         shift ;;
     -*)             die "unexpected option: $1" ;;
     *)              [ -z "$url" ] || die "more than one URL"; url="$1"; shift ;;
   esac

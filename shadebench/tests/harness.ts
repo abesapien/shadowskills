@@ -240,3 +240,28 @@ export const statuses = (result: Result): Record<string, string> =>
   Object.fromEntries(SECTIONS.map((s) => [s, result.facts[s].status]));
 export const every = (keys: string[], value: string): Record<string, string> =>
   Object.fromEntries(keys.map((k) => [k, value]));
+
+/** The script refused before doing anything: no output, no request, nothing left behind. */
+export function assertRefused(result: Result, code: number, label: string): void {
+  assert.equal(result.code, code, `${label}: exit code (stderr: ${result.stderr.trim()})`);
+  assert.equal(result.stdout, "", `${label}: stdout must be empty`);
+  assert.deepEqual(result.leftovers, [], `${label}: files left behind`);
+}
+
+/** The artifact was inspected and something about it needs a person: the install check must not pass. */
+export function assertFlagged(result: Result, flag: string): void {
+  const artifact = result.facts.artifact;
+  assert.equal(artifact.status, "ok", artifact.reason);
+  assert.equal(artifact.integrity.match, true);
+  assert.ok(artifact.listing_flags.includes(flag), `expected listing flag ${flag}, got ${JSON.stringify(artifact.listing_flags)}`);
+  assert.equal(verdicts(result).install_execution, "needs_judgement");
+}
+
+/** The artifact could not be trusted at all: nothing about it is reported and the install check is unknown. */
+export function assertNotInspected(result: Result, status: string, reason: string): void {
+  const artifact = result.facts.artifact;
+  assert.deepEqual([artifact.status, artifact.coverage], [status, "not_inspected"], artifact.reason);
+  assert.ok(artifact.reason.includes(reason), `reason was: ${artifact.reason}`);
+  assert.deepEqual([artifact.hooks, artifact.native_files, artifact.review_members], [[], [], []]);
+  assert.equal(verdicts(result).install_execution, "unknown");
+}

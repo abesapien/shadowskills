@@ -673,6 +673,8 @@
               "absolute_path",
               "duplicate_member",
               "unexpected_top_level",
+              "unusual_path",
+              "bundled_dependencies",
               "listing_truncated"
             ]
           }

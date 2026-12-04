@@ -73,7 +73,10 @@ $meta[0] as $meta
       | ($n[0] | split("/")[0]) as $top
       | ($mf | obj) as $m
       | ($m.scripts | obj) as $ms
-      | ([$n[] | select(test("^[^/]+/binding\\.gyp$"))]) as $gyp
+      # Matched on the normal form, so BINDING.GYP and ./binding.gyp count too.
+      | ([$n[] | select(norm_path | test("^[^/]+/binding\\.gyp$"))]) as $gyp
+      # Packages shipped inside this one. npm runs their install scripts as well.
+      | ([$n[] | select(norm_path | test("^[^/]+/node_modules/"))]) as $bundled
       | ([lifecycle[] as $k | select(($ms[$k] | type) == "string")
           | {kind: "npm_script", name: $k, value: ($ms[$k] | trunc(500))}]
          + [$gyp[] | {kind: "binding_gyp", name: ., value: null}]) as $hooks
@@ -103,7 +106,8 @@ $meta[0] as $meta
             (if ($m.bin | normbin($m.name // "")) != ($pv.bin | normbin($pv.name // "")) then "bin" else empty end),
             (if ($m.dependencies | obj) != ($pv.dependencies | obj) then "dependencies" else empty end),
             (if ($m.optionalDependencies | obj) != ($pv.optionalDependencies | obj) then "optionalDependencies" else empty end) ],
-          listing_flags: listing_flags($n; $top; $tm.symlinks; $tm.hardlinks; $tm.truncated),
+          listing_flags: (listing_flags($n; $top; $tm.symlinks; $tm.hardlinks; $tm.truncated)
+                          + (if ($bundled | length) > 0 then ["bundled_dependencies"] else [] end)),
           native_files: (native_files($n; $l.sizes; "\\.(node|so(\\.[0-9.]+)?|dll|dylib|exe|a|o|obj|lib|wasm|gyp|gypi|c|cc|cpp|cxx)$") | .[0:20]),
           native_file_count: (native_files($n; $l.sizes; "\\.(node|so(\\.[0-9.]+)?|dll|dylib|exe|a|o|obj|lib|wasm|gyp|gypi|c|cc|cpp|cxx)$") | length),
           review_members: (
@@ -112,7 +116,9 @@ $meta[0] as $meta
                | "\($top)/\(.)" as $cand
                | select(($n | index($cand)) != null)
                | {member: $cand, bytes: ($l.sizes[$cand] // null), why: "referenced by the \($h.name) script"} ]
-             + [ $gyp[] | {member: ., bytes: ($l.sizes[.] // null), why: "binding.gyp: npm runs node-gyp rebuild at install"} ])
+             + [ $gyp[] | {member: ., bytes: ($l.sizes[.] // null), why: "binding.gyp: npm runs node-gyp rebuild at install"} ]
+             + ([ $bundled[] | select(norm_path | test("/node_modules/(@[^/]+/)?[^/]+/package\\.json$"))
+                  | {member: ., bytes: ($l.sizes[.] // null), why: "manifest of a bundled dependency: npm runs its install scripts too"} ] | .[0:20]))
             | unique_by(.member)) }
     end;
 

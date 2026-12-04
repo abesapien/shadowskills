@@ -2,6 +2,7 @@
 # Arguments: $name $ver $now $minage, slurped $meta $crate $version $deps
 # $owners $osv $depsdev $similar $kev $epss, raw $names $verbose $toml.
 include "dv";
+include "toml";
 
 $meta[0] as $meta
 | $crate[0] as $cr
@@ -12,15 +13,15 @@ $meta[0] as $meta
 | "https://crates.io/api/v1/crates/\($name)" as $crate_url
 | "\($name)-\($ver)" as $top
 
-| def unquote: gsub("^\\s+|\\s+$"; "") | sub("\\s+#.*$"; "") | gsub("^[\"']|[\"']$"; "");
+| ($toml | toml_strict) as $mf
 
-  # TOML lets a key be written bare, "quoted" or 'quoted'. All three are matched
-  # here. Keys written with backslash escapes are refused earlier, by vet-cargo.sh.
-  # Sections of the published Cargo.toml, keyed by header ("package", "lib", ...).
-  def toml_sections: ("\n" + $toml) | split("\n[") | .[1:] | map({head: (split("]")[0] | gsub("\\s"; "")), body: .});
-  def toml_value($section; $key):
-    [toml_sections[] | select(.head == $section) | .body
-     | match("(?m)^\\s*[\"']?" + $key + "[\"']?\\s*=\\s*(.+)$") | .captures[0].string | unquote] | first;
+  # Entries for one key of [package] (or its old name, [project]) or of [lib].
+| def pkg($k): [$mf.entries[]? | select((.t == "package" or .t == "project") and .k == $k)];
+  def lib($k): [$mf.entries[]? | select(.t == "lib" and .k == $k)];
+  # The text of a value that is a plain one-line string with no escapes, else null.
+  def plain_string:
+    if . != null and .kind == "atom" and (.text | test("\\A(?:\"[^\"\\\\]*\"|'[^']*')\\z")) then .text[1:-1] else null end;
+  def raw: if .kind == "array" then (.items | join(", ")) else .text end;
 
   def registry_section:
     { status: "ok", reason: null, locator: $crate_url, exists: null, version_exists: null, published_at: null,
@@ -69,25 +70,36 @@ $meta[0] as $meta
       empty_artifact("unknown"; (if $vm.class == "notfound" then "no crate file for this version" else "registry metadata unavailable" end); null)
     elif $tm.class != "ok" then
       empty_artifact((if $tm.class == "error" then "error" else "unknown" end); ($tm.why // "crate file not inspected"); $tm.url)
+    elif $mf.error != null then
+      empty_artifact("error"; $mf.error; $tm.url)
     else
       listing($names; $verbose) as $l
       | $l.names as $n
-      # Conservative detection: a `build =` or `proc-macro = true` anywhere counts,
-      # whatever TOML form it is written in. Values come from the normal form.
-      | ([$toml | match("(?m)^\\s*(?:[\"']?package[\"']?\\s*\\.\\s*)?[\"']?build[\"']?\\s*=\\s*(.+)$"; "g") | .captures[0].string | unquote]) as $builds
-      | ([$builds[] | select(. != "false")]) as $build_paths
-      | (($n | index("\($top)/build.rs")) != null) as $root_build
-      | (if ($build_paths | length) > 0 then $build_paths
-         elif ($builds | length) == 0 and $root_build then ["build.rs"]
-         else [] end) as $scripts
-      # A proc-macro crate is declared by `proc-macro = true` or by a crate-type list naming it.
-      | ($toml | test("proc[-_]macro[\"']?\\s*=\\s*true|crate[-_]type[\"']?\\s*=\\s*\\[[^\\]]*[\"']proc-macro[\"']")) as $proc
-      | (toml_value("lib"; "path") // "src/lib.rs") as $libpath
-      | (($v.lib_links | str) // toml_value("package"; "links")) as $links
+      # A build script: the path that `build` names in [package], or build.rs
+      # at the crate root when the key is absent or true. Only the boolean
+      # false switches it off; the string "false" is a path.
+      | (any($n[]; norm_path == ("\($top)/build.rs" | norm_path))) as $root_build
+      | pkg("build") as $builds
+      | (if ($builds | length) == 0 then (if $root_build then ["build.rs"] else [] end)
+         else [ $builds[]
+                | if .kind == "atom" and .text == "false" then empty
+                  elif .kind == "atom" and .text == "true" then (if $root_build then "build.rs" else empty end)
+                  else (plain_string // ("not a plain string: " + raw)) end ]
+         end) as $scripts
+      # A proc-macro crate: any proc-macro value in [lib] other than the boolean
+      # false, or a crate-type that is not a list of the ordinary library kinds.
+      | ([("lib", "rlib", "dylib", "cdylib", "staticlib", "bin") | "\"\(.)\"", "'\(.)'"]) as $ordinary
+      | (any((lib("proc-macro"), lib("proc_macro"))[]; .kind != "atom" or .text != "false")
+         or any((lib("crate-type"), lib("crate_type"))[];
+                .kind != "array" or any(.items[]; . as $i | ($ordinary | index($i)) == null))) as $proc
+      | ((lib("path")[0] | plain_string) // "src/lib.rs") as $libpath
+      | (($v.lib_links | str) // (pkg("links")[0] | if . == null then null else (plain_string // raw) end)) as $links
       | ([ $scripts[] | {kind: "build_script", name: "build", value: (. | trunc(300))} ]
          + (if $proc then [{kind: "proc_macro", name: "proc-macro", value: $libpath}] else [] end)
          + (if $links != null then [{kind: "links", name: "links", value: ($links | trunc(100))}] else [] end)) as $hooks
-      | ($v.checksum | str) as $want
+      # Members to read, found by normal form so that BUILD.RS or ./build.rs is listed too.
+      | def members($path): ("\($top)/\($path)" | norm_path) as $want | [$n[] | select(norm_path == $want)];
+      ($v.checksum | str) as $want
       | { status: "ok", reason: null, locator: $tm.url, coverage: "inspected",
           integrity: (
             if $want != null and $tm.sha256 != null
@@ -97,18 +109,17 @@ $meta[0] as $meta
           file_count: ($n | length),
           hooks: $hooks,
           manifest_mismatch: [
-            (if toml_value("package"; "name") != $name then "name" else empty end),
-            (if toml_value("package"; "version") != $ver then "version" else empty end) ],
+            (if (pkg("name")[0] | plain_string) != $name then "name" else empty end),
+            (if (pkg("version")[0] | plain_string) != $ver then "version" else empty end) ],
           listing_flags: listing_flags($n; $top; $tm.symlinks; $tm.hardlinks; $tm.truncated),
           native_files: (native_files($n; $l.sizes; "\\.(c|cc|cpp|cxx|h|hpp|S|s|asm|a|o|obj|lib|so(\\.[0-9.]+)?|dll|dylib|wasm|exe|bin)$") | .[0:20]),
           native_file_count: (native_files($n; $l.sizes; "\\.(c|cc|cpp|cxx|h|hpp|S|s|asm|a|o|obj|lib|so(\\.[0-9.]+)?|dll|dylib|wasm|exe|bin)$") | length),
           review_members: (
-            ([ $scripts[] | ltrimstr("./") | "\($top)/\(.)" as $m
-               | {member: $m, bytes: ($l.sizes[$m] // null), why: "build script: runs at compile time"} ]
-             + (if $proc then [ "\($top)/\($libpath | ltrimstr("./"))" as $m
-                                | {member: $m, bytes: ($l.sizes[$m] // null), why: "proc-macro entry: runs inside the compiler"} ]
+            ([ $scripts[] | members(.)[] | {member: ., bytes: ($l.sizes[.] // null), why: "build script: runs at compile time"} ]
+             + (if $proc then [ members($libpath)[]
+                                | {member: ., bytes: ($l.sizes[.] // null), why: "proc-macro entry: runs inside the compiler"} ]
                 else [] end))
-            | map(select(.member as $m | ($n | index($m)) != null)) | unique_by(.member)) }
+            | unique_by(.member)) }
     end;
 
   def dependencies_section:

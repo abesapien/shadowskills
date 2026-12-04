@@ -1,7 +1,7 @@
 # Task list: deterministic tools for `dependency-vet`
 
 Target release: v0.2.0. Branch: `feat/deterministic-tools`.
-Status as of 2026-12-01: phases 1 and 2 done. In phase 3, tasks 3.1 and 3.4 are done. 3.2 is open: its tests exist, but an independent review on 2026-12-02 found further ways to get a wrong `pass`. Next: finish 3.2, then 3.3 and 3.5.
+Status as of 2026-12-02: phases 1 and 2 done. In phase 3, tasks 3.1, 3.2 and 3.4 are done. Next: 3.3 and 3.5.
 
 Tick a box when the task's "done when" is met. Add the date and a one-line
 note after the box when something changes.
@@ -136,7 +136,7 @@ Not in v0.2: an NVD keyword search for CVEs not yet mapped to a package
       Done when: the suite covers a clean package, malware, a vulnerability, a
       404, an unpublished version, a manifest mismatch, an integrity mismatch
       and each failure in task 1.2, and runs with no network.
-- [ ] In progress. 2026-12-01: `shadebench/tests/hostile-input.test.ts` (84 tests) covers
+- [x] 2026-12-02. First pass, 2026-12-01: `shadebench/tests/hostile-input.test.ts` (84 tests) covers
       names, versions and options, registry metadata, oversized downloads,
       hostile npm and crate archives, read caps, redirects, OSV paging and
       `--read` mode. Every run is also checked for files
@@ -166,8 +166,36 @@ Not in v0.2: an NVD keyword search for CVEs not yet mapped to a package
       spellings, `./` and upper-case member names, bundled dependencies, an
       overlong listing), plus two ways for package text to pass as tool
       output. Decision: `Cargo.toml` is accepted only in the plain form
-      `cargo publish` writes, and anything else is an `error`. This task
-      stays open until each finding has a test and a fix.
+      `cargo publish` writes, and anything else is an `error`.
+      All of them are now fixed, each with a test that failed first
+      (`hostile-input.test.ts` and the new `hostile-crate.test.ts`, 190 tests
+      between them; 263 in the suite, passing on macOS and in the Linux
+      container):
+      - archives are listed with `--ignore-zeros`, as npm's reader sees them,
+        and any complaint from `tar` makes the artifact an `error`;
+      - `toml.jq` reads `Cargo.toml` strictly. The newest versions of the 300
+        most-downloaded crates are all accepted, and on all 300 it agrees
+        with Python's TOML parser on name, version, build script, `links`,
+        proc-macro and lib path. Of the oldest versions of 40 of them, 3
+        (hand-written, 2015 to 2016) are refused;
+      - a manifest over the 1 MB cap is an `error`;
+      - member names are compared lower-cased with `.` and empty components
+        dropped; new flags `unusual_path` and `bundled_dependencies`;
+      - a listing that hits either cap, or whose two forms disagree, is
+        flagged as truncated;
+      - `--read` marker lines carry a random token made for the run;
+      - package and registry text reaches notes and evidence summaries only
+        when it fits a narrow pattern.
+      Also: SHA-512 no longer needs `openssl`, `--read` uses the same digest
+      rule as the facts, a refused `Cargo.toml` can still be read with
+      `--read`, and `curl -q` and `LC_ALL=C` are set.
+      A second independent review of the fixed scripts (183 crafted
+      manifests against Python's parser; pax, GNU long-name, prefix-field and
+      multi-member gzip archives) reproduced no wrong `pass`. Not verified by
+      a run, because neither is installed here: what npm's tar reader and
+      cargo itself do with these archives. Those claims rest on reading their
+      behaviour, and task 6.6 should test against the real installers in a
+      sandbox.
       The whole suite passes on macOS (bsdtar 3.5, Bash 3.2, jq 1.7) and in a
       Linux container (GNU tar 1.34, Bash 5.2, jq 1.6, no `shasum`), with
       identical facts output for the recorded cases.

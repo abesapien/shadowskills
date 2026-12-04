@@ -68,25 +68,28 @@ if [ "$VER_CLASS" = ok ]; then
 elif [ "$VER_CLASS" = notfound ]; then
   TB_WHY="no crate file for this version"
 fi
+# Members can be read whenever the crate file itself is sound. That does not
+# depend on Cargo.toml: a manifest this script refuses is one a person may
+# want to read.
+READ_WHY="$TB_WHY"; READ_OK=0
 if [ "$TB_CLASS" = ok ]; then
+  READ_OK=1
   # Read Cargo.toml only when the archive has exactly one, as a regular file:
   # with two copies, the one read here need not be the one cargo builds from.
+  # cargo.jq then accepts it only in the plain form that cargo publish writes.
   if dv_plain_member "$NAME-$VER/Cargo.toml"; then
-    tar -xOzf "$D/c.crate" -- "$NAME-$VER/Cargo.toml" 2>/dev/null | head -c "$DV_MAX_MANIFEST" > "$D/manifest.txt"
+    dv_tar -xOzf "$D/c.crate" -- "$NAME-$VER/Cargo.toml" 2>/dev/null | head -c "$((DV_MAX_MANIFEST + 1))" > "$D/manifest.txt"
   fi
-  if ! grep -Eq '^[[:space:]]*\[[[:space:]]*package[[:space:]]*\]' "$D/manifest.txt"; then
+  if [ "$(wc -c < "$D/manifest.txt" | tr -d ' ')" -gt "$DV_MAX_MANIFEST" ]; then
     : > "$D/manifest.txt"
-    TB_CLASS=error; TB_WHY="Cargo.toml in the crate file is missing, duplicated or has no [package] table"
-  elif grep -Eq '^[[:space:]]*\[[^]#]*\\|^[^#=]*\\[^=]*=' "$D/manifest.txt"; then
-    # TOML allows "\u0062uild" for the key build. The text matching in cargo.jq
-    # cannot see through that, so a manifest written this way is not assessed.
-    : > "$D/manifest.txt"
-    TB_CLASS=error; TB_WHY="Cargo.toml has a backslash escape in a key or table name, so it cannot be read reliably"
+    TB_CLASS=error; TB_WHY="Cargo.toml is larger than the $DV_MAX_MANIFEST byte read cap"
+  elif [ ! -s "$D/manifest.txt" ]; then
+    TB_CLASS=error; TB_WHY="Cargo.toml in the crate file is missing, duplicated or empty"
   fi
 fi
 
 if [ "$READ_MODE" -eq 1 ]; then
-  [ "$TB_CLASS" = ok ] || dv_die 66 "cannot read members: $TB_WHY"
+  [ "$READ_OK" -eq 1 ] || dv_die 66 "cannot read members: $READ_WHY"
   WANT="$(jq -r '.version.checksum // ""' "$D/version.json" 2>/dev/null)"
   { [ -n "$TB_SHA256" ] && [ "$WANT" = "$TB_SHA256" ]; } \
     || dv_die 66 "cannot read members: the crate file does not match the registry checksum, or it could not be verified"
