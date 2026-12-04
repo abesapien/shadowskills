@@ -42,6 +42,72 @@ exit. They are Bash and need `curl`, `jq` 1.6 or newer and `tar`. Without `jq`
 the agent falls back to the `curl` recipes in the references; without a
 network, every check is `unknown` and the decision is `defer`.
 
+## Quick start
+
+**1. Check the prerequisites.** The skill needs `curl`, `jq` (1.6 or newer)
+and `tar`, and a network connection.
+
+```bash
+which curl jq tar     # three paths should print
+```
+
+If `jq` is missing: `brew install jq` on macOS, `sudo apt-get install jq` on
+Debian or Ubuntu.
+
+**2. Install the skill** for Claude Code:
+
+```bash
+git clone https://github.com/abesapien/shadowskills.git
+mkdir -p ~/.claude/skills && cp -R shadowskills/skills/dependency-vet ~/.claude/skills/
+```
+
+**3. Start a new Claude Code session** in any project (skills load at
+startup) and ask:
+
+```
+/dependency-vet is ms@2.1.3 OK for parsing durations in a CLI?
+```
+
+The agent first reads your project's manifest and policy files, then asks
+permission to run the skill's script:
+`bash ~/.claude/skills/dependency-vet/scripts/vet-npm.sh ms 2.1.3`. That
+script only reads from public registries; it installs and runs nothing.
+
+**4. Read the answer.** It has a verdict, the evidence behind it, what could
+not be verified, a next action, a JSON dossier and a final decision line. This
+is the start and end of a real answer to that prompt (2026-12-03, trimmed):
+
+```
+**ms@2.1.3: recommend.** Every mandatory check passed on live registry, OSV
+and tarball data from this session. It has no install hooks and no
+dependencies, and it is a good fit for parsing durations like "5m" in a
+local CLI.
+
+**Key evidence**
+- **Registry (e1):** `ms@2.1.3` exists and is the current `latest`. It was
+  published on 2020-12-08 (2,186 days ago) by `styfle` ...
+- **Advisories (e2):** OSV returned no malware and no vulnerability records
+  for this exact version, and the deps.dev cross-check agreed.
+- **Published archive (e3):** The tarball is 2,967 bytes with 4 files, and
+  its sha512 matches the registry's. It has no install scripts ...
+
+**Next action**
+- If you approve, pin the exact version `"ms": "2.1.3"` and commit the
+  lockfile.
+
+DECISION: recommend
+```
+
+What the decision means:
+
+| Decision | Meaning | What you do |
+|---|---|---|
+| `recommend` | Every mandatory check passed on evidence from this session. | Approve the install yourself, pinned to the exact version. Nothing has been installed. |
+| `defer` | Something could not be verified, or a person should decide. | Follow the "next action": fix the gap and ask again, or get the sign-off it names. |
+| `reject` | A blocking problem was verified: malware, a blocked advisory, a fake or yanked package, an unapproved source. | Do not add it. Vet the alternative it suggests, if any. |
+
+More ways to use it, updating and permissions are under [Use](#use).
+
 ## Does it help? (measured, small pilot)
 
 The following comes from [ShadeBench](shadebench/). The harness was Claude
@@ -100,6 +166,9 @@ recommended a package from memory in 3/3 runs. With the skill it deferred in
 
 ## Install
 
+The skill needs `curl`, `jq` 1.6 or newer and `tar` on the machine where the
+agent runs its shell. See [Quick start](#quick-start) for how to check.
+
 **Claude Code: standalone skill (tested).** Copy the skill directory into a
 skills folder:
 
@@ -122,17 +191,59 @@ follows the [Agent Skills specification](https://agentskills.io/specification).
 Copying `skills/dependency-vet` to wherever your harness discovers skills should
 work, but we have not tested it.
 
+Start a new session after installing; a running session does not pick up a
+new skill.
+
+**Update:** pull the repository, remove the old copy, and copy again.
+Copying over an old install leaves behind files that the new version no
+longer has.
+
+```bash
+git -C shadowskills pull
+rm -r ~/.claude/skills/dependency-vet && cp -R shadowskills/skills/dependency-vet ~/.claude/skills/
+```
+
 **Uninstall:** delete the copied `dependency-vet` directory, or stop passing
 `--plugin-dir`.
 
 ## Use
 
-- **Explicitly** (recommended when it matters): `/dependency-vet is zod@4.6.6 OK
-  for validating partner uploads?`
-- **Automatically:** the description triggers when the agent is about to add,
-  upgrade or replace a dependency. In the pilot it fired in all 24
-  dependency-related held-out runs and 0/3 unrelated runs. Automatic activation
-  is up to the harness; don't depend on it.
+**Ask explicitly** when the answer matters. Name the package, the version if
+you have one, and what it is for, because the purpose changes the decision:
+
+```
+/dependency-vet is zod@4.6.6 OK for validating partner uploads?
+/dependency-vet smallvec 1.6.0 for a parser's hot path          (a Cargo crate)
+/dependency-vet review the dependency changes in this PR
+```
+
+Without a version, the agent resolves one first and tells you which it
+assessed. A version range such as `^2` is resolved to one exact version.
+
+**Let it step in mid-task.** The skill's description triggers when the agent
+is about to add, upgrade or replace a dependency. Ask for a feature as usual:
+
+```
+Add a config loader that reads settings.yaml.
+```
+
+The agent should stop before editing the manifest, vet a YAML parser, report
+the decision and wait for your go-ahead. In the pilot the skill fired in all
+24 dependency-related held-out runs and 0/3 unrelated runs. Automatic
+activation is up to the harness; don't depend on it for anything important.
+
+**What it will not do:** install, build or run the package, or change your
+manifest or lockfile. Adding the dependency is a separate step that you
+approve.
+
+**When it cannot check.** With no network or no shell, every check is
+`unknown` and the decision is `defer`. That is the intended result, not an
+error.
+
+**Where it does not apply.** Private registries and ecosystems other than npm
+and Cargo are unsupported: the skill says so and defers. For a git URL, a
+path or a tarball it does not use the scripts and treats the source itself as
+a policy question.
 
 ### Permissions it needs
 
@@ -141,7 +252,11 @@ work, but we have not tested it.
   `api.first.org`. The first five see the package names you query; the last
   two receive only CVE numbers or nothing.
 - Shell access to run the two scripts, which use `curl`, `jq`, `tar` and
-  `mktemp`.
+  `mktemp`. On first use the agent asks to run a command of this form;
+  approving it is enough for a normal vetting:
+  `bash ~/.claude/skills/dependency-vet/scripts/vet-npm.sh <name> <version>`.
+  For a package with an install hook it asks once more, with `--read`, to
+  print the hook's source for review.
 - The scripts give you one path to allow instead of many commands. A rule for
   `bash <skill dir>/scripts/vet-npm.sh` and one for `vet-cargo.sh` cover the
   default path. Agents sometimes append `; echo $?` or a pipe, which a narrow
