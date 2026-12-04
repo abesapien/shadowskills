@@ -8,8 +8,31 @@ import { archive, redact, type Operator } from "../scripts/archive-run.ts";
 
 test("redaction replaces the home directory, the user name and the system temp directory", () => {
   const who: Operator = { home: "/Users/alex", user: "alex", repo: "/Users/alex/repo" };
-  assert.equal(redact("cd /Users/alex/repo && ls /private/var/folders/ab/T as alex", who), "cd ~/repo && ls <tmp>/ab/T as <user>");
+  assert.equal(redact("cd /Users/alex/repo && ls /private/var/folders/ab/c_d123/T as alex", who), "cd ~/repo && ls <tmp>/T as <user>");
   assert.equal(redact("unchanged", { home: "", user: "", repo: "" }), "unchanged");
+});
+
+test("redaction removes the per-user part of a macOS temp path in every form", () => {
+  const who: Operator = { home: "", user: "", repo: "" };
+  assert.equal(redact("mkdtemp failed on /var/folders/q3/abc_123def456/T/tmp.r6CT", who), "mkdtemp failed on <tmp>/T/tmp.r6CT");
+  assert.equal(redact("D=/private/var/folders/q3/abc_123def456/T/dv.abc", who), "D=<tmp>/T/dv.abc");
+  assert.equal(redact("an earlier archive wrote <tmp>/q3/abc_123def456/T/dv.abc", who), "an earlier archive wrote <tmp>/T/dv.abc");
+  assert.equal(redact('{"cwd":"/var/folders/q3/abc_123def456"}', who), '{"cwd":"<tmp>"}');
+  assert.equal(redact("<tmp>/T/dv.abc", who), "<tmp>/T/dv.abc", "already redacted text is left alone");
+});
+
+test("redaction replaces e-mail addresses, which registry responses in a trace carry", () => {
+  const who: Operator = { home: "", user: "", repo: "" };
+  assert.equal(redact('"_npmUser":{"name":"alex","email":"alex.smith+npm@example.co.uk"}', who), '"_npmUser":{"name":"alex","email":"<email>"}');
+  assert.equal(redact("Alex <alex@example.com>, Sam <sam_1@mail.example.org>", who), "Alex <<email>>, Sam <<email>>");
+  // Package specs, scoped names and git remotes are not addresses.
+  for (const text of ["ms@2.1.3", "@types/node@22.20.5", "esbuild@0.25.10", "pkg@1.0.0-beta.rc", "x@latest",
+    "git+ssh://git@github.com/owner/repo.git", "git@github.com:owner/repo.git", "git@gitlab.com:owner/repo.git",
+    "@esbuild/darwin-arm64@0.25.10"]) {
+    assert.equal(redact(text, who), text, text);
+  }
+  assert.equal(redact("git@example.me", who), "<email>", "an address that only starts like a git remote");
+  assert.equal(redact("<email>", who), "<email>");
 });
 
 test("a run is archived in place with its traces copied and redacted", (t) => {
@@ -38,6 +61,13 @@ test("a run is archived in place with its traces copied and redacted", (t) => {
   assert.equal(result.cwd, "~");
   assert.equal(copied.tracePath, path.join("results", "run-1", "traces", "a-case__with__0.jsonl"));
   assert.equal(missing.tracePath, "~/kept/gone.jsonl", "a trace that was not found keeps its (redacted) path");
+
+  // A second pass changes nothing, and does not re-serialise a result file it has no reason to touch.
+  const escaped = readFileSync(resultPath, "utf8").replace('"cwd": "~"', '"cwd": "~", "note": "caf\\u00e9 <alex@example.com>"');
+  writeFileSync(resultPath, escaped);
+  assert.deepEqual(archive(resultPath, who), { copied: 0, missing: 1 });
+  assert.equal(readFileSync(resultPath, "utf8"), escaped.replace("alex@example.com", "<email>"));
+  assert.ok(readFileSync(resultPath, "utf8").includes("caf\\u00e9 <<email>>"));
   assert.equal(readFileSync(path.join(runDir, "traces", "a-case__with__0.jsonl"), "utf8"),
     JSON.stringify({ type: "result", result: "ran in ~/project" }) + "\n");
   assert.equal(readFileSync(path.join(runDir, "run.log"), "utf8"), "started by <user> in ~\n");
