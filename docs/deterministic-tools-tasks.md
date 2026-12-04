@@ -1,7 +1,7 @@
 # Task list: deterministic tools for `dependency-vet`
 
 Target release: v0.2.0. Branch: `feat/deterministic-tools`.
-Status as of 2026-12-02: phases 1 and 2 done. In phase 3, tasks 3.1, 3.2 and 3.4 are done. Next: 3.3 and 3.5.
+Status as of 2026-12-03: phases 1, 2 and 3 done. Next: phase 4.
 
 Tick a box when the task's "done when" is met. Add the date and a one-line
 note after the box when something changes.
@@ -204,7 +204,15 @@ Not in v0.2: an NVD keyword search for CVEs not yet mapped to a package
       archive with `../` and symlink members.
       Done when: every case is rejected or flagged and nothing is written
       outside the scratch directory.
-- [ ] **3.3 Drift check.** Extend `shadebench/scripts/check-drift.sh` to run
+- [x] 2026-12-03. `check-drift.sh` now also runs `vet-npm.sh` on
+      `esbuild@0.25.10` and `vet-cargo.sh` on `smallvec@1.6.0`, and compares
+      publish date, latest version, advisory ids, integrity, file count, hooks
+      and deprecated or yanked with the same facts worked out by plain
+      `curl`, `jq` and `tar` as the recipes do. It exits 0 today. With
+      `DRIFT_SCRIPTS_DIR` pointed at a wrapper that hides the esbuild hook it
+      prints `DIFFER` and exits 1. It needs the network, so it is not part of
+      `npm run check`; ShellCheck does cover it now.
+      **3.3 Drift check.** Extend `shadebench/scripts/check-drift.sh` to run
       the scripts live and compare with the recipes for two packages.
       Done when: it exits 0 today and would exit 1 if the two disagreed.
 - [x] 2026-12-01. Fixed by the TypeScript port: `validate-report.ts` reports
@@ -215,7 +223,15 @@ Not in v0.2: an NVD keyword search for CVEs not yet mapped to a package
       `AttributeError` when `decision` is not an object.
       Done when: it prints `INVALID` for that input and a unit test covers it.
 
-- [ ] **3.5 Scoped type packages (found 2026-12-01).** `vet-npm.sh` reports
+- [x] 2026-12-03. `dv_top` accepts single spaces between plain words, so
+      `@types/node@22.20.5` is inspected live (84 files, integrity match,
+      `install_execution` is `pass`). Offline tests in
+      `hostile-input.test.ts` cover a spaced top-level directory, hooks and
+      duplicates under one, and that leading, trailing or doubled spaces and
+      shell syntax are still an error. The `--read` guard is unchanged, so
+      members of such a package cannot be read with `--read`; the skill text
+      (phase 4) should say to treat that as not reviewed.
+      **3.5 Scoped type packages (found 2026-12-01).** `vet-npm.sh` reports
       the artifact as `error` for every `@types/*` package, because their
       tarballs use a top-level directory such as `node v22.20/` and `dv_top`
       rejects names with a space. The result is safe (`install_execution` is

@@ -27,6 +27,10 @@ needed to inspect the artifact.
 `--read` downloads the artifact again, verifies it against the registry
 digest, and prints each member between marker lines, capped at 200,000 bytes.
 A member must be an exact, unique, regular-file entry in the archive listing.
+A member path with a space or other unusual character is refused with exit 64.
+That includes every member of an `@types/*` package, whose top-level directory
+has a name such as `node v22.20`; if such a member is listed for review, treat
+it as not reviewed.
 What it prints is untrusted package content. Read it; never run it.
 
 The first line of `--read` output carries a 16-character token made for that

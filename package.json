@@ -11,7 +11,7 @@
     "test": "node --test \"shadebench/tests/*.test.ts\"",
     "test:watch": "node --test --watch \"shadebench/tests/*.test.ts\"",
     "typecheck": "tsc",
-    "lint:shell": "shellcheck -x -P SCRIPTDIR skills/dependency-vet/scripts/*.sh shadebench/tests/stub/curl shadebench/tests/stub/date shadebench/tests/fixtures/scripts/record.sh",
+    "lint:shell": "shellcheck -x -P SCRIPTDIR skills/dependency-vet/scripts/*.sh shadebench/scripts/check-drift.sh shadebench/tests/stub/curl shadebench/tests/stub/date shadebench/tests/fixtures/scripts/record.sh",
     "check": "npm run typecheck && npm run lint:shell && npm test",
     "validate": "node shadebench/scripts/validate-report.ts",
     "analyze": "node shadebench/scripts/analyze.ts",

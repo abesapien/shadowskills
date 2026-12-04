@@ -21,6 +21,7 @@ shadebench/
 ├── common/                # graders copied into every case (scripts/sync-common-graders.sh)
 ├── scripts/
 │   ├── check-drift.sh     # re-verifies every live registry/advisory fact the labels depend on
+│   │                      # and compares the vetting scripts with the recipes on two packages
 │   ├── analyze.ts         # deterministic trace analysis (tool inputs only, not prose)
 │   ├── compare.ts         # per-arm decision accuracy against the labels
 │   ├── validate-report.ts # dossier schema + decision-consistency validator
@@ -85,7 +86,7 @@ The runs use your Claude credential and cost money: the pilot cost about $0.15
 to $0.35 per run.
 
 ```bash
-bash shadebench/scripts/check-drift.sh            # labels still valid? (exit 1 = drift)
+bash shadebench/scripts/check-drift.sh            # labels still valid, scripts agree with recipes? (exit 1 = no)
 npm test                                          # offline tests, about 40 seconds
 
 ALLOW=(Bash Write "WebFetch(domain:registry.npmjs.org)" "WebFetch(domain:api.osv.dev)"

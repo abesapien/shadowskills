@@ -273,10 +273,13 @@ dv_artifact_meta() {
 
 # dv_top: first path component of the first archive member, or nothing if it
 # is not a plain directory name (which would be unsafe as a tar pattern, or,
-# with a leading dash, could be read by tar as an option).
+# with a leading dash, could be read by tar as an option). Single spaces
+# between plain words are allowed: @types/* tarballs use names such as
+# "node v22.20". A space is not a pattern character, and the name is always
+# passed to tar as one quoted argument after "--".
 dv_top() {
   dv_t="$(head -n 1 "${D:?}/names.txt" | cut -d/ -f1)"
-  if dv_match '^[A-Za-z0-9._@+][A-Za-z0-9._@+-]*$' "$dv_t" && [ "$dv_t" != . ] && [ "$dv_t" != .. ]; then
+  if dv_match '^[A-Za-z0-9._@+][A-Za-z0-9._@+-]*( [A-Za-z0-9._@+][A-Za-z0-9._@+-]*)*$' "$dv_t" && [ "$dv_t" != . ] && [ "$dv_t" != .. ]; then
     printf '%s' "$dv_t"
   fi
 }
