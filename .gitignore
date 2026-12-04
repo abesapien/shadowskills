@@ -4,3 +4,11 @@ shadebench/cases/results/
 node_modules/
 SHADOWSKILLS_STRATEGY.md
 *.swp
+# Raw benchmark runs ship as a release archive, not in the repository.
+# See "Raw runs" in shadebench/results/RESULTS.md.
+shadebench/results/*/traces/
+shadebench/results/*/result.json
+shadebench/results/*/aggregate-result.json
+shadebench/results/*/report.html
+shadebench/results/*/run.log
+dist/

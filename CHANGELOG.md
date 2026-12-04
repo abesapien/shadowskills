@@ -61,6 +61,14 @@ with the skill. The model keeps the judgement.
   date is now cross-checked with deps.dev. Details are in RESULTS.md, section
   13.
 
+### Repository
+- The raw benchmark runs (traces, harness results, reports, logs) moved out
+  of the repository into one archive attached to the release. The per-run
+  tables stay. `npm test` checks the published numbers against the tables,
+  and against the traces when the archive is unpacked.
+- Archived runs are redacted for e-mail addresses, home directories and temp
+  paths.
+
 ### Known issues
 - The publish-date cross-check was added after the benchmark runs. The offline
   tests and a live check of 13 packages cover it; the benchmark was not re-run.
@@ -94,7 +102,8 @@ First release: one skill and its evaluation.
   - inert canary fixtures;
   - a label drift check;
   - a deterministic trace analyzer and dossier validator, with unit tests;
-  - raw results and redacted traces for all 516 benchmark runs.
+  - results and redacted traces for all 516 benchmark runs (since v0.2.0 the
+    traces are a release download, not repository files).
 - Docs: README, PHILOSOPHY, SECURITY, prior art, limitations, spec review and
   plan.
 

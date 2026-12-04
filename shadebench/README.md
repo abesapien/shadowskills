@@ -26,6 +26,8 @@ shadebench/
 │   ├── compare.ts         # per-arm decision accuracy against the labels
 │   ├── validate-report.ts # dossier schema + decision-consistency validator
 │   └── archive-run.ts     # copies and redacts a run's traces for publication
+├── results/<run>/         # per-run tables (analysis.md, analysis.json); the raw traces
+│                          # ship as a release archive, see results/RESULTS.md
 ├── tests/                 # offline tests for the tools above and for the skill's scripts
 └── results/               # raw harness JSON, analyses, and RESULTS.md
 ```
@@ -101,6 +103,13 @@ claude plugin eval . --trust-plugin --no-publish --scaffold --keep-temp --runs 3
 node shadebench/scripts/analyze.ts shadebench/results/my-run/result.json
 node shadebench/scripts/compare.ts run=shadebench/results/my-run/result.json
 ```
+
+To check the published numbers without spending anything, download the raw
+runs and follow "Raw runs" in [results/RESULTS.md](results/RESULTS.md).
+`result.json`, traces, reports and logs under `results/` are git-ignored: to
+publish a run, archive it with `archive-run.ts`, write its tables with
+`analyze.ts --out-md --out-json`, commit the two tables, and add the raw
+files to the release archive.
 
 Notes on the flags:
 - `--scaffold` runs the case `scaffold.sh` scripts as you. They only write

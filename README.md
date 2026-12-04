@@ -114,7 +114,9 @@ The following comes from [ShadeBench](shadebench/). The harness was Claude
 Code 2.1.319 (`claude plugin eval`) with `claude-opus-5-5`, on 2026-11-28. The
 held-out split ran 3 runs per arm, comparing the same model with and without
 the skill. Full numbers, failures and caveats are in
-[shadebench/results/RESULTS.md](shadebench/results/RESULTS.md).
+[shadebench/results/RESULTS.md](shadebench/results/RESULTS.md). The raw,
+redacted traces of every run are a download attached to the release, with
+instructions there for checking the numbers against them.
 
 | Held-out (9 cases, 27 runs/arm) | Without skill | With skill |
 |---|---|---|
@@ -285,7 +287,7 @@ a policy question.
 
 ```
 skills/dependency-vet/   the skill (SKILL.md, scripts/, references/, assets/, LICENSE)
-shadebench/              benchmark cases, graders, scripts, raw results and traces
+shadebench/              benchmark cases, graders, tools, tests and per-run result tables
 docs/                    plan and spec review, prior art, limitations
 examples/                example dossier
 ```

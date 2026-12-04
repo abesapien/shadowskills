@@ -11,6 +11,10 @@
  *   - can be run again on an archived run to apply the current rules
  *   - deletes nothing, and writes nothing outside the run directory
  *
+ * The raw files it prepares (result.json, traces and so on) are git-ignored:
+ * they are published as a release archive, and only the tables that
+ * analyze.ts writes are committed. See "Raw runs" in results/RESULTS.md.
+ *
  * Usage: node shadebench/scripts/archive-run.ts shadebench/results/<run>/result.json [...]
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";

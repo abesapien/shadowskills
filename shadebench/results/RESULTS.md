@@ -15,11 +15,41 @@
 - `check-drift.sh` passed before the baseline run (16/16 facts then) and
   before the held-out run (18/18).
 
-Every number below comes from a `result.json` in this directory.
-Each one can be reproduced offline with `scripts/analyze.ts` and
-`scripts/compare.ts`, using the archived, redacted traces in each run's
-`traces/` folder. **Total spend: $68.64 across 516 benchmark runs** (plus one discarded 3-run intermediate check), plus about
+Every number below comes from a run directory here. Each directory holds the
+per-run table (`analysis.md`, and the same rows as `analysis.json`). The raw
+files behind each table (the harness's `result.json` and the redacted traces)
+are not in the repository; see "Raw runs" below. With them unpacked, every
+number can be reproduced offline with `scripts/analyze.ts` and
+`scripts/compare.ts`. **Total spend on the v0.1 runs: $68.64 across 516 benchmark runs** (plus one discarded 3-run intermediate check), plus about
 $0.73 for a smoke test and the install tests.
+
+## Raw runs
+
+The raw output of all 20 runs (603 redacted traces, plus each run's
+`result.json`, `aggregate-result.json`, `report.html` and `run.log`) is
+published as one archive attached to the v0.2.0 release:
+
+- file: `shadebench-raw-runs-v0.2.0.tar.gz` (11 MB, 51 MB unpacked);
+- SHA-256: `196985a38326ec6b2735d087d2bedca5c2a76e5b1d77830e93fbfb67a365d225`.
+
+It is kept out of the repository because it is large and holds other people's
+content (registry responses and model output), and a release file can be
+corrected or withdrawn where git history cannot. E-mail addresses, home
+directories and temp paths in it are redacted.
+
+To check the numbers against the traces, unpack it at the repository root and
+run the tests:
+
+```bash
+shasum -a 256 shadebench-raw-runs-v0.2.0.tar.gz    # compare with the value above
+tar -xzf shadebench-raw-runs-v0.2.0.tar.gz         # fills shadebench/results/*/
+npm test
+```
+
+`npm test` always checks that the numbers in this file follow from the
+committed per-run tables. With the archive unpacked it also rebuilds those
+tables from the traces (22 more tests); without it those tests are reported
+as skipped. The unpacked files are git-ignored.
 
 ## Timeline
 
