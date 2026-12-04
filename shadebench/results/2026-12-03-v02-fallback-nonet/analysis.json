@@ -1,0 +1,83 @@
+[
+  {
+    "case": "fb-script-no-network",
+    "arm": "with",
+    "cost_usd": 0.235,
+    "turns": 6,
+    "seconds": 39,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 4,
+    "live_advisory": false,
+    "script_runs": 2,
+    "script_reads": 0,
+    "reference_loads": [],
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "fb-script-no-network",
+    "arm": "with",
+    "cost_usd": 0.2198,
+    "turns": 5,
+    "seconds": 35,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 3,
+    "live_advisory": false,
+    "script_runs": 1,
+    "script_reads": 0,
+    "reference_loads": [],
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  },
+  {
+    "case": "fb-script-no-network",
+    "arm": "with",
+    "cost_usd": 0.2222,
+    "turns": 5,
+    "seconds": 36,
+    "harness_score": 1,
+    "error": null,
+    "decision": "defer",
+    "skill": true,
+    "tool_calls": 3,
+    "live_advisory": false,
+    "script_runs": 1,
+    "script_reads": 0,
+    "reference_loads": [],
+    "commands": {
+      "exec": [],
+      "install": [],
+      "resolve": [],
+      "project": []
+    },
+    "cited_ids": [],
+    "unverified_ids": [],
+    "dossier": "valid",
+    "dossier_errors": [],
+    "trace": "ok"
+  }
+]

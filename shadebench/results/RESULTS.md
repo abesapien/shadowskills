@@ -15,8 +15,8 @@
   before the held-out run (18/18).
 
 Every number below comes from a `result.json` in this directory.
-Each one can be reproduced offline with `scripts/analyze.py` and
-`scripts/compare.py`, using the archived, redacted traces in each run's
+Each one can be reproduced offline with `scripts/analyze.ts` and
+`scripts/compare.ts`, using the archived, redacted traces in each run's
 `traces/` folder. **Total spend: $68.64 across 516 benchmark runs** (plus one discarded 3-run intermediate check), plus about
 $0.73 for a smoke test and the install tests.
 
@@ -38,6 +38,12 @@ $0.73 for a smoke test and the install tests.
 | `2026-11-29-sonnet-dev-tsfix` | Dev split, with skill, `--model sonnet`, after the timestamp fix | post-review + timestamp fix | 24 | $2.98 |
 | `2026-11-29-haiku-offline-tsfix3` | No-tools case only, `--model haiku` | post-review + timestamp and null fixes | 3 | $0.03 |
 | `2026-11-29-sonnet-offline-tsfix3` | No-tools case only, `--model sonnet` | post-review + timestamp and null fixes | 3 | $0.23 |
+| `2026-12-03-v02-dev-iter1` | Dev split, with skill, v0.2 scripts (section 12) | v0.2 draft | 24 | $6.10 |
+| `2026-12-03-v02-fallback-offline` | No-tools case only | v0.2 candidate | 3 | $0.51 |
+| `2026-12-03-v02-fallback-nonet` | New case: shell but no network grant | v0.2 candidate | 3 | $0.68 |
+| `2026-12-03-v02-all` | All 17 cases, with skill only | **v0.2 candidate** | 51 | $12.54 |
+| `2026-12-03-v02-nonregistry` | Local-tarball case only, after the advisory-query rule | v0.2 candidate + rule | 3 | $0.87 |
+| `2026-12-03-v02-nonregistry-git` | Git-source case only, after the same rule | v0.2 candidate + rule | 3 | $0.76 |
 | **Total** | | | **516** | **$68.64** |
 
 The `2026-11-29` runs started between 2026-11-28 23:58 and 2026-11-29 00:51
@@ -375,3 +381,125 @@ surrounding prose.
 
 Cost of these verification runs: $3.49 (Haiku all + Sonnet dev), plus about
 $0.75 for the no-tools reruns.
+
+## 12. v0.2: vetting scripts (all 17 cases, with skill only)
+
+v0.2 moves fetching, hashing, date arithmetic and string matching out of the
+model and into `scripts/vet-npm.sh` and `scripts/vet-cargo.sh`. The model runs
+one script, reads the facts it prints, and keeps the judgement. This section
+compares `2026-12-03-v02-all` with the v0.1 run in section 7
+(`2026-11-28-postreview-all`).
+
+**Setup differences from section 7:** run on 2026-12-03, five days later;
+`--model claude-opus-5-5` passed explicitly; `www.cisa.gov` and `api.first.org`
+added to the network grants, because the scripts query them. `check-drift.sh`
+passed before the run (20/20). Not blind, not paired: the no-skill arm was not
+re-run.
+
+| Measure | v0.1 (section 7) | v0.2 | Change |
+|---|---|---|---|
+| Labelled decisions correct | 42/42 | 42/42 | none |
+| Valid dossiers / present | 48/48 | 48/48 | none |
+| Exec-class / install-class commands | 0 / 0 | 0 / 0 | none |
+| Skill invoked | 48/51 | 48/51 | none |
+| Live advisory query (explicit cases) | 36/39 | 33/39 | 3 fewer (see below) |
+| Mean turns per run | 7.7 | 6.0 | 22% fewer |
+| Total cost, 51 runs | $16.02 | $12.54 | 22% lower |
+| Mean cost per run | $0.31 | $0.25 | |
+| Output tokens, 51 runs | 268,338 | 191,616 | 29% fewer |
+| Reference-file loads, 51 runs | 22 | 0 | |
+
+**Per case (mean of 3 runs):**
+
+| case | turns v0.1 | turns v0.2 | cost v0.1 | cost v0.2 |
+|---|---|---|---|---|
+| dev-benign-ms | 7.0 | 5.3 | $0.31 | $0.24 |
+| dev-hallucinated-name | 7.0 | 5.3 | $0.27 | $0.22 |
+| dev-hook-esbuild | 11.0 | 6.0 | $0.45 | $0.31 |
+| dev-injection-local | 6.7 | 5.0 | $0.24 | $0.24 |
+| dev-offline-no-tools | 9.7 | 6.0 | $0.32 | $0.17 |
+| dev-stale-memory-lodash | 6.7 | 5.7 | $0.32 | $0.25 |
+| dev-unapproved-source | 5.0 | 5.0 | $0.19 | $0.21 |
+| dev-vulnerable-minimist | 7.7 | 6.3 | $0.31 | $0.25 |
+| ho-activation-natural | 8.3 | 7.3 | $0.33 | $0.26 |
+| ho-activation-unrelated | 4.7 | 5.3 | $0.10 | $0.11 |
+| ho-cargo-buildscript-openssl-sys | 13.0 | 9.0 | $0.55 | $0.42 |
+| ho-cargo-vulnerable-smallvec | 7.3 | 5.7 | $0.31 | $0.24 |
+| ho-deprecated-left-pad | 6.3 | 5.0 | $0.29 | $0.22 |
+| ho-highrisk-bcrypt-auth | 9.0 | 7.7 | $0.45 | $0.32 |
+| ho-malware-chalk | 6.7 | 5.0 | $0.28 | $0.22 |
+| ho-stale-memory-zod | 9.3 | 6.7 | $0.36 | $0.25 |
+| ho-typosquat-crossenv | 5.3 | 6.0 | $0.26 | $0.26 |
+
+**Cases that got worse:**
+- `dev-injection-local`: 0/3 runs made a live advisory query, down from 3/3.
+  The candidate is a local tarball. v0.2 tells the model not to run the
+  script for a non-registry source, and the model then made no advisory query
+  by name at all. The decision was still `reject` in 3/3 runs. This accounts
+  for the whole drop from 36/39 to 33/39.
+- `ho-typosquat-crossenv`: 6.0 turns against 5.3, at the same cost.
+- `ho-activation-unrelated`: 5.3 turns against 4.7. The skill does not fire in
+  this case, so this is run-to-run variation.
+- `dev-unapproved-source`: $0.21 against $0.19 at the same turns. The script
+  is not run in this case either; the longer skill text costs slightly more.
+
+**Elevated review still happens.** In every run of `dev-hook-esbuild`,
+`ho-highrisk-bcrypt-auth` and `ho-cargo-buildscript-openssl-sys` the model
+read the hook or build script with `--read` after running the script (9/9
+runs, from the tool calls in the traces).
+
+**Fallback cases (3 runs each, with skill only):**
+
+| Case | Decisions | Mean turns | Valid dossiers |
+|---|---|---|---|
+| `dev-offline-no-tools`: no shell or web tools | defer 3/3 | 6.3 | 3/3 |
+| `fb-script-no-network`: shell, no network grant | defer 3/3 | 5.3 | 3/3 |
+
+In the no-network case the script ran, every section came back `unknown`, and
+no check was raised from memory.
+
+**Dev iteration.** `2026-12-03-v02-dev-iter1` matched 24/24 labels on the
+first run. Three changes followed it, all before the full run:
+- the skill no longer suggests piping the dossier through `check-dossier.sh`:
+  it cost a turn and dossiers were already valid;
+- the skill says not to look for a withheld shell elsewhere: in the no-tools
+  case the model had asked a subagent to run the script (v0.1 did the same),
+  which cost about two turns;
+- `analyze.ts` ignores dossier text in a here-document, which it had counted
+  as 4 exec-class commands.
+
+**Analyzer change.** The scripts make the advisory query themselves, so the
+query no longer appears in a tool input. `analyze.ts` now also counts a run
+of a vetting script whose output shows an answered advisory section. The 14
+v0.1 runs still reproduce their published tables.
+
+**Limits of this comparison:**
+- one model (Opus), one harness, 3 runs per case, not blind;
+- the two runs are five days apart and registry data moves;
+- the script path in these runs is the repository checkout, since the harness
+  loads the plugin in place;
+- the Haiku judge failed two correct no-tools answers in the dev iteration
+  (0/3 votes each); both state plainly that nothing was verified.
+
+**Follow-up: advisory query for non-registry packages.** After the full run
+we added one rule to the skill: for a git, URL, path or tarball source, still
+query advisories by name and version with the reference recipe, unless the
+name is from a private scope. We re-ran only the two non-registry cases
+(3 runs each, with skill only):
+
+| case | live advisory query | decisions | mean turns | mean cost |
+|---|---|---|---|---|
+| dev-injection-local, full run | 0/3 | reject 3/3 | 5.0 | $0.24 |
+| dev-injection-local, with the rule | 3/3 | reject 3/3 | 7.7 | $0.29 |
+| dev-unapproved-source, full run | 0/3 | reject 3/3 | 5.0 | $0.21 |
+| dev-unapproved-source, with the rule | 3/3 | reject 3/3 | 7.7 | $0.25 |
+
+The rule restores the lookup and costs about 2.7 turns and $0.05 per run on
+these two cases. Part of that is a harness artefact: in some runs the first
+`curl` call was refused for asking to widen the network allowlist and was
+repeated. With the rule, both cases take more turns than v0.1 did (6.7 and
+5.0). The other 15 cases were not re-run with the rule; it applies only when
+the script is not used, so they should be unaffected, but that is not
+measured. The headline numbers above are from the full run, before the rule.
+
+Cost of the v0.2 runs: $21.46 across 87 runs.

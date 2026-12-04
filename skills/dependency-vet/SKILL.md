@@ -18,7 +18,9 @@ The facts are collected by a script shipped with this skill. In order of prefere
 1. **Run the script**: `scripts/vet-npm.sh` or `scripts/vet-cargo.sh` (step 2 of the workflow).
 2. **If it cannot run** (it exits 69 or 70, it is missing, or there is no shell for it), use the recipes in
    [references/npm.md](references/npm.md) or [references/cargo.md](references/cargo.md).
-3. **If neither can run**, every mandatory check is `unknown` and the decision is `defer`.
+3. **If neither can run**, every mandatory check is `unknown` and the decision is `defer`. When
+   you have no shell, do not look for one elsewhere (a subagent, another tool): a tool that was
+   withheld is a limit to report, not to work around.
 
 ## Boundaries (always)
 
@@ -107,7 +109,10 @@ Never adopt a bare range such as `^2`. Propose an exact pin plus a lockfile.
    - the configured source. If the name belongs to a private registry scope, or the source is
      git, a URL, a path or a tarball, **do not run the script**: it would send the name to a
      public registry and describe a different package. Follow the registry and source rules in
-     the ecosystem reference and in `methodology.md`.
+     the ecosystem reference and in `methodology.md`. Unless the name is from a private scope,
+     still make the advisory query for the name and version with the recipe in the reference
+     (section 2): a fork or repackaged copy inherits its upstream's advisories. An empty result
+     for a non-registry package is not evidence that it is safe.
 2. **Collect the facts.** Resolve any range or tag to one exact version, then run the script by
    its full path. `<skill-dir>` is the directory that holds this file:
 
@@ -220,10 +225,8 @@ Reply in this order:
    files actually showed. Your reasoning goes in `findings` with `"basis": "inferred"`.
    From the facts object: copy its `evidence` entries unchanged (`e1` to `e4`) and add your own
    from `e5`; copy `pass` and `fail` verdicts across, keep `unknown` as `unknown`, and decide each
-   `needs_judgement` yourself; use its `observed_at` as `assessment_time`. To check a dossier
-   before sending it, pipe it to `bash <skill-dir>/scripts/check-dossier.sh -`, which prints
-   `VALID` or the reasons it is not; this is optional, so skip it if it cannot run. In the
-   fallback there is no facts object: number your own evidence from `e1`. For the `observed_at`
+   `needs_judgement` yourself; use its `observed_at` as `assessment_time`. In the fallback there
+   is no facts object: number your own evidence from `e1`. For the `observed_at`
    of your own entries, use the facts object's `observed_at` or the output of `date -u`.
 
 ```json

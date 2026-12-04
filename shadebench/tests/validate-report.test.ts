@@ -137,7 +137,7 @@ describe("skill packaging", () => {
     const order = ["scripts/vet-npm.sh", "exits 69 or 70", "every mandatory check is `unknown`"].map((t) => body.indexOf(t));
     assert.ok(order.every((at) => at >= 0), JSON.stringify(order));
     assert.deepEqual(order, [...order].sort((a, b) => a - b));
-    for (const phrase of ["scripts/vet-cargo.sh", "scripts/check-dossier.sh", "--read", "references/facts.md",
+    for (const phrase of ["scripts/vet-cargo.sh", "do not look for one elsewhere", "still make the advisory query", "--read", "references/facts.md",
       "The script failed, but I know this package", "Run the script; do not read"]) {
       assert.ok(body.includes(phrase), phrase);
     }

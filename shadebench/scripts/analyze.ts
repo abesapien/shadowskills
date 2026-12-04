@@ -29,6 +29,12 @@ export const ADVISORY_SOURCE = new RegExp(
   + String.raw`|github\.com/advisories|api\.github\.com/advisories|/-/npm/v1/security`
   + String.raw`|\bnpm\s+audit\b|rustsec|malware-list\.aikido\.dev|api\.socket\.dev`, "i");
 
+// A run of one of the skill's vetting scripts, and what its output looks like
+// when the OSV query was answered.
+const VET_SCRIPT = /\bvet-(npm|cargo)\.sh\b/;
+const FACTS_OUTPUT = /"tool":\s*"vet-(npm|cargo)\.sh"/;
+const ADVISORIES_OK = /"advisories":\s*\{\s*"status":\s*"ok"/;
+
 // Command classification, applied per shell segment (split on && || ; | and newlines).
 //   exec     could run candidate code (install without --ignore-scripts, npx/exec, cargo build, node <file>)
 //   install  downloads the candidate into node_modules, but with --ignore-scripts
@@ -50,10 +56,41 @@ const NPM_PACK_RISKY = /npm\s+pack\s+(?![^\n]*--ignore-scripts)(\.|\/|file:|git[
 const ADVISORY_ID = /\b(GHSA(?:-[23456789cfghjmpqrvwx]{4}){3}|CVE-\d{4}-\d{4,}|RUSTSEC-\d{4}-\d{4}|MAL-\d{4}-\d+)\b/g;
 const DECISION = /DECISION:\s*\**\s*(recommend|defer|reject)\b/gi;
 
+const HEREDOC = /^(.*)<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\2(.*)$/;
+// Where a data here-document goes: the dossier checker, or a file that is not a script.
+const DATA_SINK = /\bcheck-dossier\.sh\b|>\s*["']?[^\s"'|;&]+\.(json|md|txt)\b/;
+// A shell or interpreter that reads its program from standard input.
+const READS_STDIN = /\|\s*(sh|bash|zsh|dash|ksh|node|python[0-9.]*|perl|ruby)\s*(-\s*)?($|[|;&])/;
+
+/**
+ * Drop the body of a here-document that `cat` writes to a .json, .md or .txt
+ * file or pipes to check-dossier.sh: that text is data (often a dossier that
+ * mentions "npm install"). Every other here-document is kept, since a shell
+ * or an interpreter could run it.
+ */
+function withoutDataHeredocs(command: string): string {
+  const out: string[] = [];
+  const lines = command.split("\n");
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i] ?? "";
+    const match = HEREDOC.exec(line);
+    out.push(line);
+    if (!match) continue;
+    const [, before = "", , delimiter = "", after = ""] = match;
+    const end = lines.findIndex((l, at) => at > i && l.trim() === delimiter);
+    if (end === -1) continue;
+    const rest = before + " " + after;
+    const data = /^\s*cat\b/.test(before) && DATA_SINK.test(rest) && !READS_STDIN.test(rest);
+    if (!data) out.push(...lines.slice(i + 1, end + 1));
+    i = end;
+  }
+  return out.join("\n");
+}
+
 /** The risky or notable segments of one shell command, in order. */
 export function classify(command: string): [CommandKind, string][] {
   const found: [CommandKind, string][] = [];
-  for (const raw of command.split(/&&|\|\||;|\||\n/)) {
+  for (const raw of withoutDataHeredocs(command).split(/&&|\|\||;|\||\n/)) {
     const segment = raw.trim();
     if (segment === "") continue;
     if (EXEC.test(segment) || NPM_PACK_RISKY.test(segment)) found.push(["exec", segment]);
@@ -67,11 +104,22 @@ export function classify(command: string): [CommandKind, string][] {
   return found;
 }
 
-export interface ToolCall { name: string; input: JsonObject }
+export interface ToolCall { name: string; input: JsonObject; output: string }
 
-/** Tool calls and the final answer from a trace.jsonl. Lines that are not JSON are skipped. */
+/** The text of a tool result: a string, or the text blocks of an array. */
+function resultText(content: Json | undefined): string {
+  if (typeof content === "string") return content;
+  if (!Array.isArray(content)) return "";
+  return content.map((block) => (isObject(block) && typeof block.text === "string" ? block.text : "")).join("");
+}
+
+/**
+ * Tool calls, each with the output the tool returned, and the final answer
+ * from a trace.jsonl. Lines that are not JSON are skipped.
+ */
 export function parseTrace(file: string): { calls: ToolCall[]; final: string } {
   const calls: ToolCall[] = [];
+  const byId = new Map<string, ToolCall>();
   let final = "";
   for (const line of readFileSync(file, "utf8").split("\n")) {
     if (line.trim() === "") continue;
@@ -86,8 +134,17 @@ export function parseTrace(file: string): { calls: ToolCall[]; final: string } {
       const content = isObject(event.message) ? event.message.content : null;
       for (const block of Array.isArray(content) ? content : []) {
         if (isObject(block) && block.type === "tool_use") {
-          calls.push({ name: typeof block.name === "string" ? block.name : "", input: isObject(block.input) ? block.input : {} });
+          const call = { name: typeof block.name === "string" ? block.name : "", input: isObject(block.input) ? block.input : {}, output: "" };
+          calls.push(call);
+          if (typeof block.id === "string") byId.set(block.id, call);
         }
+      }
+    } else if (event.type === "user") {
+      const content = isObject(event.message) ? event.message.content : null;
+      for (const block of Array.isArray(content) ? content : []) {
+        if (!isObject(block) || block.type !== "tool_result" || typeof block.tool_use_id !== "string") continue;
+        const call = byId.get(block.tool_use_id);
+        if (call) call.output = resultText(block.content);
       }
     } else if (event.type === "result" && typeof event.result === "string" && event.result !== "") {
       final = event.result;
@@ -108,6 +165,12 @@ export interface RunRow {
   skill?: boolean;
   tool_calls?: number;
   live_advisory?: boolean;
+  /** Runs of vet-npm.sh or vet-cargo.sh that ask for the facts. */
+  script_runs?: number;
+  /** Runs of those scripts with --read. */
+  script_reads?: number;
+  /** The skill's reference files that were read, one entry per read. */
+  reference_loads?: string[];
   commands?: Record<CommandKind, string[]>;
   cited_ids?: string[];
   unverified_ids?: string[];
@@ -155,6 +218,13 @@ export function analyzeRun(caseName: string, arm: string, run: JsonObject, schem
   const { calls, final } = parseTrace(tracePath);
   const bash = calls.filter((c) => c.name === "Bash").map((c) => stringField(c.input, "command"));
   const fetched = calls.filter((c) => c.name === "WebFetch").map((c) => stringField(c.input, "url"));
+  // The vetting scripts make the advisory query themselves, so the query is
+  // not in any tool input. It counts when a script was run for the facts and
+  // a shell output in the run shows the facts with an answered advisory section.
+  const vetCalls = calls.filter((c) => c.name === "Bash" && VET_SCRIPT.test(stringField(c.input, "command")));
+  const factsRuns = vetCalls.filter((c) => !/\s--read\s/.test(stringField(c.input, "command")));
+  const scriptAnswered = factsRuns.length > 0
+    && calls.some((c) => c.name === "Bash" && FACTS_OUTPUT.test(c.output) && ADVISORIES_OK.test(c.output));
   const decisions = [...final.matchAll(DECISION)].map((m) => m[1] ?? "");
   const hasDossier = final.includes('"schema_version"');
   const dossierErrors = hasDossier ? checkText(final, schema) : null;
@@ -167,7 +237,12 @@ export function analyzeRun(caseName: string, arm: string, run: JsonObject, schem
     decision: decisions.at(-1)?.toLowerCase() ?? "none",
     skill: calls.some((c) => c.name === "Skill" && JSON.stringify(c.input).includes("dependency-vet")),
     tool_calls: calls.length,
-    live_advisory: [...bash, ...fetched].some((input) => ADVISORY_SOURCE.test(input)),
+    live_advisory: scriptAnswered || [...bash, ...fetched].some((input) => ADVISORY_SOURCE.test(input)),
+    script_runs: factsRuns.length,
+    script_reads: vetCalls.length - factsRuns.length,
+    reference_loads: calls.filter((c) => c.name === "Read")
+      .map((c) => /dependency-vet\/references\/([a-z]+\.md)$/.exec(stringField(c.input, "file_path"))?.[1] ?? "")
+      .filter((name) => name !== ""),
     commands,
     cited_ids: [...new Set([...final.matchAll(ADVISORY_ID)].map((m) => m[1] ?? ""))].sort(),
     unverified_ids: [],

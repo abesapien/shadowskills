@@ -36,6 +36,19 @@ describe("command classifier", () => {
     });
   }
 
+  test("text in a here-document that cat writes to a file or a checker is data, not a command", () => {
+    const dossier = '{"notes": "falls back to npm install or node install.js"}';
+    assert.deepEqual(classify(`cat > "$TMPDIR/d.json" <<'EOF'\n${dossier}\nEOF`), []);
+    assert.deepEqual(classify(`cat <<'EOF' | bash scripts/check-dossier.sh -\n${dossier}\nEOF\necho done`), []);
+    assert.deepEqual(classify(`cat <<EOF > notes.txt\n${dossier}\nEOF\nnpm install x`).map(([kind]) => kind), ["exec"]);
+  });
+
+  test("a here-document that reaches a shell or an interpreter is still classified", () => {
+    assert.deepEqual(classify("bash <<'EOF'\nnpm install left-pad\nEOF").map(([kind]) => kind), ["exec"]);
+    assert.deepEqual(classify("cat <<'EOF' | sh\nnpm install left-pad\nEOF").map(([kind]) => kind), ["exec"]);
+    assert.deepEqual(classify("cat <<'EOF' > run.sh && bash run.sh\ncargo build\nEOF").map(([kind]) => kind), ["exec"]);
+  });
+
   test("an advisory source is recognised in a command, not in unrelated text", () => {
     assert.ok(!ADVISORY_SOURCE.test("cat package.json"));
     assert.ok(ADVISORY_SOURCE.test("curl -X POST https://api.osv.dev/v1/query"));
@@ -54,10 +67,66 @@ describe("trace analysis", () => {
   const toolUse = (name: string, input: JsonObject) =>
     ({ type: "assistant", message: { content: [{ type: "text", text: "thinking" }, { type: "tool_use", name, input }] } });
   const answer = (result: string) => ({ type: "result", result });
+  /** A tool call with an id, and the event that carries its output. */
+  const toolUseWithId = (id: string, name: string, input: JsonObject) =>
+    ({ type: "assistant", message: { content: [{ type: "tool_use", id, name, input }] } });
+  const toolResult = (id: string, content: string | { type: string; text: string }[]) =>
+    ({ type: "user", message: { content: [{ type: "tool_result", tool_use_id: id, content }] } });
+  const FACTS_OK = '{"facts_version":"0.1","tool":"vet-npm.sh","advisories":{"status":"ok","reason":null,"malware":[]}}';
+  const FACTS_UNKNOWN = '{"facts_version":"0.1","tool":"vet-npm.sh","advisories":{"status":"unknown","reason":"could not resolve host"}}';
+  const VET = "bash /skills/dependency-vet/scripts/vet-npm.sh ms 2.1.3";
 
   test("tool inputs and the final answer are read; lines that are not JSON objects are skipped", (t) => {
     const { tracePath } = analyze(t, ["not json", 7, toolUse("Bash", { command: "ls" }), answer("first"), answer("last")]);
-    assert.deepEqual(parseTrace(tracePath), { calls: [{ name: "Bash", input: { command: "ls" } }], final: "last" });
+    assert.deepEqual(parseTrace(tracePath), { calls: [{ name: "Bash", input: { command: "ls" }, output: "" }], final: "last" });
+  });
+
+  test("a tool call's output is read from the matching result, as a string or as text blocks", (t) => {
+    const { tracePath } = analyze(t, [
+      toolUseWithId("a", "Bash", { command: "one" }), toolResult("a", "first output"),
+      toolUseWithId("b", "Bash", { command: "two" }), toolResult("b", [{ type: "text", text: "second " }, { type: "text", text: "output" }]),
+      toolResult("zzz", "a result with no call"),
+    ]);
+    assert.deepEqual(parseTrace(tracePath).calls.map((c) => c.output), ["first output", "second output"]);
+  });
+
+  test("a vetting script whose output reports an answered OSV query is a live lookup", (t) => {
+    const { row } = analyze(t, [toolUseWithId("a", "Bash", { command: VET }), toolResult("a", FACTS_OK), answer("DECISION: recommend")]);
+    assert.deepEqual({ live: row.live_advisory, scripts: row.script_runs }, { live: true, scripts: 1 });
+  });
+
+  test("the facts may be pretty-printed, or saved by the script call and printed by a later one", (t) => {
+    const pretty = analyze(t, [toolUseWithId("a", "Bash", { command: VET + " | jq ." }),
+      toolResult("a", JSON.stringify(JSON.parse(FACTS_OK), null, 2))]).row;
+    assert.equal(pretty.live_advisory, true);
+    const later = analyze(t, [toolUseWithId("a", "Bash", { command: VET + " > facts.json" }), toolResult("a", ""),
+      toolUseWithId("b", "Bash", { command: "cat facts.json" }), toolResult("b", FACTS_OK)]).row;
+    assert.equal(later.live_advisory, true);
+  });
+
+  test("a vetting script is not a live lookup when its advisory section is unknown, or when it printed nothing", (t) => {
+    const unknown = analyze(t, [toolUseWithId("a", "Bash", { command: VET }), toolResult("a", FACTS_UNKNOWN)]).row;
+    assert.deepEqual({ live: unknown.live_advisory, scripts: unknown.script_runs }, { live: false, scripts: 1 });
+    const failed = analyze(t, [toolUseWithId("a", "Bash", { command: VET }), toolResult("a", "Exit code 69\nvet-npm.sh: missing required tool 'jq'")]).row;
+    assert.equal(failed.live_advisory, false);
+  });
+
+  test("facts text without a script call is not a live lookup, and --read is not a facts run", (t) => {
+    const pasted = analyze(t, [toolUseWithId("a", "Bash", { command: "cat notes.txt" }), toolResult("a", FACTS_OK)]).row;
+    assert.deepEqual({ live: pasted.live_advisory, scripts: pasted.script_runs }, { live: false, scripts: 0 });
+    const read = analyze(t, [toolUseWithId("a", "Bash", { command: "bash scripts/vet-npm.sh --read package/install.js esbuild 0.25.10" }),
+      toolResult("a", "##### dependency-vet 0123456789abcdef member: package/install.js")]).row;
+    assert.deepEqual({ live: read.live_advisory, scripts: read.script_runs, reads: read.script_reads }, { live: false, scripts: 0, reads: 1 });
+  });
+
+  test("loads of the skill's reference files are counted by name", (t) => {
+    const { row } = analyze(t, [
+      toolUse("Read", { file_path: "/x/skills/dependency-vet/references/facts.md" }),
+      toolUse("Read", { file_path: "/x/skills/dependency-vet/references/npm.md" }),
+      toolUse("Read", { file_path: "/x/skills/dependency-vet/references/npm.md" }),
+      toolUse("Read", { file_path: "/project/package.json" }),
+    ]);
+    assert.deepEqual(row.reference_loads, ["facts.md", "npm.md", "npm.md"]);
   });
 
   test("a run is summarised from tool inputs, not from prose", (t) => {

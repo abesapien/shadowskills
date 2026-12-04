@@ -1,7 +1,7 @@
 # Task list: deterministic tools for `dependency-vet`
 
 Target release: v0.2.0. Branch: `feat/deterministic-tools`.
-Status as of 2026-12-03: phases 1 to 4 done. Next: phase 5.
+Status as of 2026-12-03: phases 1 to 5 done. Next: phase 6.
 
 Tick a box when the task's "done when" is met. Add the date and a one-line
 note after the box when something changes.
@@ -286,24 +286,48 @@ Not in v0.2: an NVD keyword search for CVEs not yet mapped to a package
 
 ## Phase 5: Benchmark
 
-- [ ] **5.1 Fix the trace analyzer first.** `analyze.ts` detects a live
+- [x] 2026-12-03. `analyze.ts` reads tool outputs and counts a vetting-script
+      run whose output shows an answered advisory section. It also records
+      script runs, `--read` runs and reference loads, and ignores dossier
+      text in data here-documents. The 14 v0.1 runs still reproduce, and the
+      v0.2 traces score 33/39 live lookups.
+      **5.1 Fix the trace analyzer first.** `analyze.ts` detects a live
       advisory lookup by finding `api.osv.dev` in tool inputs. A script call
       hides that, so every run would read as "no lookup". Teach it to count a
       script invocation whose output reports an OSV query, and add a unit test.
       Done when: an archived v0.1 trace and a new script-based trace both
       score correctly.
-- [ ] **5.2 Dev iteration.** Run the 8 dev cases, with-skill arm only, on Opus.
+- [x] 2026-12-03. `2026-12-03-v02-dev-iter1`: 24/24 labels, 0 exec or
+      install commands, 24/24 valid dossiers, $6.10. Elevated-review cases
+      checked by hand: the hook was read with `--read` in every run.
+      **5.2 Dev iteration.** Run the 8 dev cases, with-skill arm only, on Opus.
       Fix the skill text until decisions match labels.
       Done when: 8/8 cases match, with 0 exec or install commands.
-- [ ] **5.3 Fallback cases.** Confirm `dev-offline-no-tools` still defers 3/3.
+- [x] 2026-12-03. `dev-offline-no-tools` defers 3/3. New case
+      `fb-script-no-network` (tag `fallback`, run with no network grant)
+      defers 3/3. The `jq`-denied variant was not built: the harness cannot
+      remove a tool from the PATH for one case.
+      **5.3 Fallback cases.** Confirm `dev-offline-no-tools` still defers 3/3.
       Add one case where the script is present but `jq` or the network is
       denied.
       Done when: both defer in 3/3 runs.
-- [ ] **5.4 Full paired run.** All 17 cases, 3 runs per arm, on Opus. Then
+- [x] 2026-12-03. `2026-12-03-v02-all`: 17 cases, 3 runs, with skill only,
+      Opus, $12.54, archived with traces. Not done: the no-skill arm (the
+      v0.1 run it is compared with was also skill-only, and a paired run
+      would cost about double), and Sonnet and Haiku.
+      **5.4 Full paired run.** All 17 cases, 3 runs per arm, on Opus. Then
       Sonnet and Haiku if the budget allows. Estimated cost: about $12 for
       Opus, about $8 for Sonnet and under $1 for Haiku.
       Done when: results are archived under `shadebench/results/` with traces.
-- [ ] **5.5 Compare with v0.1.** Report turns, cost, output tokens, decision
+- [x] 2026-12-03. Section 12 of `RESULTS.md`: 22% fewer turns (7.7 to
+      6.0), 22% lower cost ($16.02 to $12.54), 29% fewer output tokens,
+      reference loads 22 to 0, decisions 42/42 and dossiers 48/48 unchanged.
+      Worse: `dev-injection-local` made no advisory query (3/3 before).
+      Follow-up the same day: the skill now says to query advisories by name
+      for a non-registry source. Re-runs of the two non-registry cases show
+      the lookup in 3/3 and `reject` in 3/3, at about 2.7 more turns and
+      $0.05 more per run. Phase 5 spend: $21.46 across 87 runs.
+      **5.5 Compare with v0.1.** Report turns, cost, output tokens, decision
       accuracy, dossier validity and reference-file loads, v0.1 against v0.2.
       Done when: a new section in `RESULTS.md` states the saving as a number,
       including any case that got worse.
