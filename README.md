@@ -3,7 +3,7 @@
 **Think adversarially. Build securely.**
 
 ShadowSkills is an open-source library of security engineering skills for AI
-coding agents. Release v0.1.0 is an **experimental preview** with exactly one
+coding agents. Release v0.2.0 is an **experimental preview** with exactly one
 skill:
 
 ## `dependency-vet`: trust before installation
@@ -29,12 +29,18 @@ It makes the agent:
 - **Vet before adopting.** When the agent wants a new library in the middle of
   a task, it vets the library first and asks before adding it.
 
-It is ~1.8k words of instructions plus three on-demand references
+It is ~2.5k words of instructions, two read-only shell scripts that collect
+the facts ([what they print](skills/dependency-vet/references/facts.md)), and
+three on-demand references
 ([npm](skills/dependency-vet/references/npm.md),
 [Cargo](skills/dependency-vet/references/cargo.md),
-[methodology](skills/dependency-vet/references/methodology.md)). It has no
-scripts and no runtime dependencies. It needs `curl`; `jq`, `tar` and `openssl`
-are optional.
+[methodology](skills/dependency-vet/references/methodology.md)).
+
+It has no third-party dependencies, and the scripts never execute the
+candidate: they fetch, hash and list it, and delete their scratch directory on
+exit. They are Bash and need `curl`, `jq` 1.6 or newer and `tar`. Without `jq`
+the agent falls back to the `curl` recipes in the references; without a
+network, every check is `unknown` and the decision is `defer`.
 
 ## Does it help? (measured, small pilot)
 
@@ -56,6 +62,18 @@ the skill. Full numbers, failures and caveats are in
 After an independent security review, we fixed the skill and re-ran all 17
 cases (not blind). The result was 42/42 labelled decisions, 0 exec or install
 commands and 48/48 valid dossiers, at about $0.31 per run.
+
+**v0.2 moved the mechanical steps into scripts.** Fetching, hashing, date
+arithmetic and string matching are now done by `vet-npm.sh` and `vet-cargo.sh`;
+the model keeps the judgement. On the same 17 cases with Opus on 2026-12-03
+(with skill only, not blind), against the post-review v0.1 run:
+- labelled decisions 42/42 and valid dossiers 48/48, both unchanged;
+- 0 exec or install commands, unchanged;
+- mean turns 7.7 → 6.0 and cost per run $0.31 → $0.25 (22% lower);
+- output tokens 29% fewer.
+
+The numbers above this paragraph, and the Sonnet and Haiku numbers below, were
+measured with v0.1 and have not been re-run. See RESULTS.md, section 12.
 
 The same paired comparison on Sonnet and Haiku (all 17 cases, not blind) showed
 the same pattern:
@@ -119,12 +137,18 @@ work, but we have not tested it.
 ### Permissions it needs
 
 - Read-only network access to `registry.npmjs.org`, `api.osv.dev`,
-  `api.deps.dev`, `crates.io` and `static.crates.io`. These services see the
-  package names you query.
-- Shell access for `curl`, `tar -t` / `tar -xO` and `mktemp`.
-- The reference recipes are multi-statement shell commands. Narrow prefix
-  allow-rules such as `Bash(curl:*)` don't match them. Without network tools
-  the skill correctly `defer`s everything.
+  `api.deps.dev`, `crates.io`, `static.crates.io`, `www.cisa.gov` and
+  `api.first.org`. The first five see the package names you query; the last
+  two receive only CVE numbers or nothing.
+- Shell access to run the two scripts, which use `curl`, `jq`, `tar` and
+  `mktemp`.
+- The scripts give you one path to allow instead of many commands. A rule for
+  `bash <skill dir>/scripts/vet-npm.sh` and one for `vet-cargo.sh` cover the
+  default path. Agents sometimes append `; echo $?` or a pipe, which a narrow
+  rule may not match.
+- The fallback recipes in the references are multi-statement shell commands.
+  Narrow prefix allow-rules such as `Bash(curl:*)` don't match them. Without
+  network tools the skill correctly `defer`s everything.
 - **The skill cannot enforce anything.** Pair it with real controls:
   - sandboxed or approved Bash;
   - `--ignore-scripts` and minimum-release-age settings in your package
@@ -136,8 +160,8 @@ work, but we have not tested it.
 
 | | Status |
 |---|---|
-| npm (public registry) | Tested (14 ShadeBench cases + manual install test) |
-| Cargo (crates.io) | Experimental (2 held-out cases, live recipe tests) |
+| npm (public registry) | Tested (14 ShadeBench cases, offline script tests + manual install test) |
+| Cargo (crates.io) | Experimental (2 held-out cases, offline script tests). `Cargo.toml` is read only in the plain form `cargo publish` writes |
 | Other ecosystems, private registries | Unsupported: the skill says so and defers |
 | Claude Code 2.1.319: Opus / Sonnet / Haiku 5.5 | Tested (Opus most extensively) |
 | Codex and other harnesses or models | Untested |
@@ -145,7 +169,7 @@ work, but we have not tested it.
 ## Repository
 
 ```
-skills/dependency-vet/   the skill (SKILL.md, references/, assets/report.schema.json)
+skills/dependency-vet/   the skill (SKILL.md, scripts/, references/, assets/)
 shadebench/              benchmark cases, graders, scripts, raw results and traces
 docs/                    plan and spec review, prior art, limitations
 examples/                example dossier

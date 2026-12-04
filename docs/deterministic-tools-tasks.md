@@ -1,7 +1,7 @@
 # Task list: deterministic tools for `dependency-vet`
 
 Target release: v0.2.0. Branch: `feat/deterministic-tools`.
-Status as of 2026-12-03: phases 1 to 5 done. Next: phase 6.
+Status as of 2026-12-03: all six phases done. Not done: push, merge and release, which are the owner's.
 
 Tick a box when the task's "done when" is met. Add the date and a one-line
 note after the box when something changes.
@@ -334,16 +334,35 @@ Not in v0.2: an NVD keyword search for CVEs not yet mapped to a package
 
 ## Phase 6: Documentation and release
 
-- [ ] **6.1 `README.md`.** Reword the "no scripts" sentence, update the
+- [x] 2026-12-03. Reworded to "no third-party dependencies, and the scripts
+      never execute the candidate"; requirements, hosts, the allow-rule note
+      and the v0.2 numbers added, with a note that the older numbers are
+      v0.1 and were not re-run.
+      **6.1 `README.md`.** Reword the "no scripts" sentence, update the
       requirements and the permissions section (a single script path is easier
       to allowlist), and add the v0.2 numbers.
-- [ ] **6.2 `docs/plan.md` and `docs/prior-art.md`.** Correct the comparison
+- [x] 2026-12-03. Both now say the difference from Secure Dependencies is
+      size and runtime, not "no scripts".
+      **6.2 `docs/plan.md` and `docs/prior-art.md`.** Correct the comparison
       with Secure Dependencies, which currently rests on having no scripts.
-- [ ] **6.3 `docs/limitations.md` and `SECURITY.md`.** Say that the skill now
+- [x] 2026-12-03. `SECURITY.md` has a section on what the scripts do, what
+      they do not do and how to audit them, and two new vulnerability
+      classes. `limitations.md` lists the script limits.
+      **6.3 `docs/limitations.md` and `SECURITY.md`.** Say that the skill now
       ships executable code, what it can reach, and how to audit it.
-- [ ] **6.4 `TESTING.md`.** Add script tests and a manual fallback test.
-- [ ] **6.5 `CHANGELOG.md` and `.claude-plugin/plugin.json`.** Version 0.2.0.
-- [ ] **6.6 Security review.** Run an independent review of the scripts before
+- [x] 2026-12-03. Sections 2a (offline script tests), 2b (scripts by hand)
+      and three behaviour checks (script first, manual fallback, no `jq`)
+      added. The file is the owner's and stays untracked.
+      **6.4 `TESTING.md`.** Add script tests and a manual fallback test.
+- [x] 2026-12-03. Both say 0.2.0, as does the `SKILL.md` frontmatter.
+      **6.5 `CHANGELOG.md` and `.claude-plugin/plugin.json`.** Version 0.2.0.
+- [x] 2026-12-03. A third independent review ran about 24 crafted archives
+      through real npm 10.9 and cargo 1.99 in containers: no wrong `pass` for
+      install or build execution, and both open ideas from task 3.2 resolved
+      in the scripts' favour. One low finding is listed, not fixed:
+      `release_age` trusts the registry's publish time. Section 13 of
+      `RESULTS.md` has the detail.
+      **6.6 Security review.** Run an independent review of the scripts before
       release, as was done for v0.1.
       Done when: findings are fixed or listed in `RESULTS.md`.
 

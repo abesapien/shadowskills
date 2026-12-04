@@ -503,3 +503,63 @@ the script is not used, so they should be unaffected, but that is not
 measured. The headline numbers above are from the full run, before the rule.
 
 Cost of the v0.2 runs: $21.46 across 87 runs.
+
+## 13. Independent security review of the v0.2 scripts
+
+Three reviews were run on `skills/dependency-vet/scripts/`, each by a separate
+agent with no access to the authors' reasoning. The threat model: the attacker
+controls the package (archive bytes, manifest, file names, text) and the
+registry's JSON for it.
+
+**Reviews 1 and 2 (2026-12-02).** The first found 12 ways to make
+`install_execution` report `pass` for an archive that would run code on
+install or build, and 2 ways to forge tool output. Examples:
+- members placed after an end-of-archive block, which `tar` skipped and npm
+  reads;
+- member names that differ only by letter case, or by `.` components;
+- bundled dependencies with their own install scripts;
+- `Cargo.toml` forms that a pattern match misread, such as `build = false`
+  under another table.
+
+All were fixed, each with a test that failed first. `Cargo.toml` is now read
+only in the plain form `cargo publish` writes. The second review re-tested the
+fixes with 183 crafted manifests and several archive forms and found no wrong
+`pass`. Neither review ran a real installer.
+
+**Review 3 (2026-12-03), with real installers.** About 24 crafted npm and
+cargo archives were installed or built in containers with no network: npm
+10.9.9 (node 22, node-tar 11.5) in `node:22-bookworm-slim`, and cargo 1.99.0
+in `rust:1.99-bookworm`. Payloads were inert (a hook that writes a marker
+file). Each archive was also run through the scripts.
+
+| Question | Result |
+|---|---|
+| `install_execution: pass` while the installer ran code | none found |
+| `tar` stopping before npm's reader does | the opposite: npm ignored a `binding.gyp` after an end-of-archive block, in a second gzip member and under an unknown entry type; the scripts listed and flagged all three |
+| A path form npm normalises that the scripts do not | none found; pax `path=`, GNU long names and the ustar prefix field are read the same way by bsdtar, GNU tar and node-tar |
+| `build = false` with a `build.rs` present | cargo did not run it; the scripts pass, correctly |
+| `build = "false"` (a string) | cargo ran a script of that name; flagged |
+| Package text in notes, evidence summaries or `--read` markers | none; it appears only in data fields |
+| Code execution in the scripts, writes outside the scratch directory | none found |
+
+**Finding, low severity, not fixed.** `release_age` trusts the publish time in
+the registry's JSON. Editing that time in a fixture turned `release_age` from
+`fail` to `pass`. A publisher cannot set the time on npm or crates.io, so this
+needs a compromised registry or mirror. A cross-check against a second source
+would narrow it; it is documented in `facts.md` and `docs/limitations.md`.
+
+**Over-flagging, left as is.** The three archive forms in the second row make
+`install_execution` need judgement for an archive npm would install without
+running anything. That errs on the safe side.
+
+**Not covered by review 3:**
+- the scripts end to end under GNU tar (the review compared GNU tar and bsdtar
+  listings, which matched; the offline test suite does run the scripts under
+  GNU tar);
+- real npm on a case-insensitive file system;
+- proc-macro execution in a consuming crate (detection was verified);
+- other versions of npm and cargo.
+
+The reviews are model-run and their crafted archives are not in this
+repository; only the fixes and their tests are.
+

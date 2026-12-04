@@ -117,6 +117,10 @@ Mapping to the dossier: `pass` and `fail` copy across. `unknown` stays
 in `findings` marked `"basis": "inferred"`. `dependency_exposure` and
 `context_fit` are always yours to fill in.
 
+`release_age` rests on the publish time the registry reports
+(`registry.published_at`). The registry sets it, not the publisher, but it is
+a single source: nothing cross-checks it.
+
 ## Advisories
 
 `malware` and `vulnerabilities` come from one OSV query for the exact version.

@@ -119,9 +119,13 @@ not read.
    negative results. See `shadebench/`.
 2. **Cargo** gets a tested, non-executing procedure: `build` key, proc-macro
    and `links` detection, plus a checksum check.
-3. **Small and dependency-free.** One SKILL.md (~1.8k words) and three
-   references. It needs no scripts, no Python and no nested model calls; it
-   only needs curl (jq and tar are optional).
+3. **Small, with no third-party dependencies.** One SKILL.md (~2.5k words),
+   four references and, since v0.2, about 1,400 lines of Bash and `jq` that
+   collect the facts. It needs no Python, no package installs and no nested
+   model calls; it needs `curl`, `jq` and `tar`. The scripts never execute the
+   candidate. v0.1 claimed "no scripts"; that is no longer true, and the
+   difference from Secure Dependencies is now one of size and runtime, not of
+   kind.
 4. **An auditable dossier** with deterministic schema and consistency
    validation.
 

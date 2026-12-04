@@ -1,5 +1,75 @@
 # Changelog
 
+## v0.2.0: deterministic vetting scripts (unreleased, pending owner review)
+
+The mechanical parts of vetting move out of the model and into scripts shipped
+with the skill. The model keeps the judgement.
+
+### Added
+- **`scripts/vet-npm.sh` and `scripts/vet-cargo.sh`.** One call fetches the
+  registry metadata and the published archive, verifies its digest, lists it,
+  reads its manifest, queries OSV (with a deps.dev cross-check, the CISA Known
+  Exploited Vulnerabilities list and EPSS scores) and prints one JSON facts
+  object with a mechanical verdict for each mandatory check. `--read` prints
+  archive members for review between marker lines that carry a per-run token.
+  Bash, `curl`, `jq` 1.6+ and `tar`; no third-party dependencies. They never
+  install, build, extract to disk or run the candidate.
+- **`scripts/check-dossier.sh`**: validates a dossier offline.
+- **`references/facts.md`** and `assets/facts.schema.json`: every field,
+  verdict, failure and exit code of the facts object.
+- **Offline tests** for the scripts (`npm test`): recorded registry fixtures
+  behind a stub `curl`, plus hostile names, registry responses and archives.
+  They pass on macOS (bsdtar, Bash 3.2) and Linux (GNU tar, jq 1.6).
+- `check-drift.sh` also compares the scripts with the reference recipes on two
+  packages.
+- A benchmark case for a shell with no network (`fb-script-no-network`).
+
+### Changed
+- `SKILL.md`: run the script first, fall back to the reference recipes, else
+  every check is `unknown` and the decision is `defer`. Script output counts
+  as a tool observation; a verdict may be lowered but never raised.
+- The references `npm.md` and `cargo.md` are now the fallback.
+- Without a shell, the skill no longer asks a subagent to find one.
+- For a git, URL, path or tarball source the scripts are not used, and the
+  advisory query by name is still made.
+- Network hosts now include `www.cisa.gov` and `api.first.org`.
+- The benchmark tools and tests were ported from Python to TypeScript that
+  Node.js 22.18+ runs directly.
+- The README no longer says the skill has no scripts. It has no third-party
+  dependencies.
+
+### Measured (see `shadebench/results/RESULTS.md`, section 12)
+- All 17 cases, 3 runs each, with skill only, claude-opus-5-5, not blind,
+  against the v0.1 post-review run:
+  - labelled decisions 42/42 and valid dossiers 48/48, unchanged;
+  - mean turns 7.7 → 6.0, cost $16.02 → $12.54 (22% lower), output tokens 29%
+    fewer;
+  - reference-file loads 22 → 0.
+- The no-skill arm, Sonnet and Haiku were not re-run with v0.2.
+
+### Security review (pre-release)
+- Two reviews during development found 12 ways to get `install_execution:
+  pass` for an archive that would run code, and 2 ways to forge tool output.
+  All are fixed, each with a test.
+- A third, independent review ran about 24 crafted archives through real npm
+  10.9 and cargo 1.99 in containers. It found no wrong `pass` for install or
+  build execution, no code execution, no write outside the scratch directory
+  and no package text in the scripts' own sentences. It found one low-severity
+  issue, listed below. Details are in RESULTS.md, section 13.
+
+### Known issues
+- `release_age` trusts the registry's publish time, with no second source. A
+  compromised registry could backdate a release.
+- Some harmless archives are over-flagged (trailing bytes, a second gzip
+  member, unknown entry types).
+- `Cargo.toml` is accepted only in the plain form `cargo publish` writes;
+  anything else is an `error` and the model must read it.
+- `--read` refuses member paths with a space, which includes `@types/*`
+  packages.
+- There is no `jq`-free script path.
+- The advisory-query rule for non-registry sources adds about 2.7 turns on the
+  two cases it affects.
+
 ## v0.1.0: experimental preview (unreleased, pending owner review)
 
 First release: one skill and its evaluation.

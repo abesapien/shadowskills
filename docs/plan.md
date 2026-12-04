@@ -65,10 +65,11 @@ Where we disagree with it, or where it is incomplete:
 | Low friction | Not measurable this weekend. We report latency, turns and cost, but claim nothing about retention. |
 | Reproducible evaluations | **The strongest real gap.** Secure Dependencies has no agent-behaviour evals, and Trail of Bits has small expectation lists. A published, honest with-vs-without benchmark is genuinely new. |
 | Cargo depth | **A real gap.** Secure Dependencies has no Cargo support, and Trail of Bits explicitly refuses Cargo. |
-| Compact, portable skill | **A real gap**, but small. Secure Dependencies' SKILL.md is ~20 KB and it depends on Python scripts plus a nested `claude -p`. |
+| Compact, portable skill | **A real gap**, but small. Secure Dependencies' SKILL.md is ~20 KB and it depends on Python scripts plus a nested `claude -p`. (Update for v0.2: dependency-vet now ships Bash and `jq` scripts too, so the gap is size and runtime, with no Python and no nested model call, and no longer "no scripts".) |
 
 Conclusion: lead with **measured evidence** and a **small, portable,
-no-dependency skill for npm and Cargo**. Do not lead with novelty of the checks.
+no-dependency skill for npm and Cargo** (since v0.2: no third-party
+dependencies; it does ship its own scripts). Do not lead with novelty of the checks.
 
 ## 3. Mandatory checks and decision criteria
 
