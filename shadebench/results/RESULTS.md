@@ -1,6 +1,7 @@
-# ShadeBench v0.1 results: dependency-vet
+# ShadeBench results: dependency-vet v0.1 and v0.2
 
-**Run dates:** 2026-11-28 and 2026-11-29.
+**Run dates:** 2026-11-28 and 2026-11-29 for the v0.1 skill (sections 1 to
+11); 2026-12-03 for the v0.2 skill (sections 12 and 13).
 
 **Setup:**
 - Harness: Claude Code 2.1.319, `claude plugin eval`.

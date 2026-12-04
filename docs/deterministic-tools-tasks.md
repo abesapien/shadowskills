@@ -1,7 +1,7 @@
 # Task list: deterministic tools for `dependency-vet`
 
 Target release: v0.2.0. Branch: `feat/deterministic-tools`.
-Status as of 2026-12-03: all six phases done. Not done: push, merge and release, which are the owner's.
+Status as of 2026-12-03: all six phases done. Merged into `main` locally. Not done: the push and the release, which are the owner's.
 
 Tick a box when the task's "done when" is met. Add the date and a one-line
 note after the box when something changes.
