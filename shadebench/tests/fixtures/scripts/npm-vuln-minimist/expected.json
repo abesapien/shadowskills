@@ -11,14 +11,14 @@
       "cves": [
         {
           "cve": "CVE-2020-7598",
-          "epss": 0.019310000,
-          "epss_percentile": 0.806150000,
+          "epss": 0.01931,
+          "epss_percentile": 0.80615,
           "known_exploited": false
         },
         {
           "cve": "CVE-2021-44906",
-          "epss": 0.045810000,
-          "epss_percentile": 0.918270000,
+          "epss": 0.04581,
+          "epss_percentile": 0.91827,
           "known_exploited": false
         }
       ],
@@ -128,7 +128,7 @@
         "e1"
       ],
       "id": "release_age",
-      "notes": "Published 4666 days ago; the threshold is 7.",
+      "notes": "Published 4666 days ago by the registry's record; the threshold is 7. deps.dev gives the same date.",
       "verdict": "pass"
     },
     {
@@ -211,6 +211,14 @@
       "emilbayes"
     ],
     "published_at": "2014-02-21T04:46:49.997Z",
+    "published_cross_check": {
+      "difference_days": 0,
+      "known": true,
+      "published_at": "2014-02-21T04:46:49Z",
+      "reason": null,
+      "source": "deps.dev",
+      "status": "ok"
+    },
     "publisher": "substack",
     "publisher_changed": false,
     "reason": null,

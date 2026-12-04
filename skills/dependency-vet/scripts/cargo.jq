@@ -27,7 +27,8 @@ $meta[0] as $meta
     { status: "ok", reason: null, locator: $crate_url, exists: null, version_exists: null, published_at: null,
       age_days: null, latest: null, created_at: null, version_count: null, publisher: null,
       publisher_changed: null, maintainers: [], deprecated: null, yanked: null, yank_message: null,
-      security_placeholder: null, repository: null, license: null, similar_names: null } as $blank
+      security_placeholder: null, repository: null, license: null, similar_names: null,
+      published_cross_check: published_cross_check(null; null; {}) } as $blank
     | if $rm.class == "notfound" then $blank + {exists: false, version_exists: false}
       elif $rm.class != "ok" then $blank + {status: section_status($rm), reason: ($rm.why // "registry request failed")}
       elif ($cr | obj | .crate | type) != "object" then $blank + {status: "error", reason: "unexpected registry response shape"}
@@ -45,6 +46,7 @@ $meta[0] as $meta
             version_exists: $has,
             published_at: $pub,
             age_days: (if $pub == null then null else ($pub | age_days($now)) end),
+            published_cross_check: published_cross_check($pub; $depsdev[0]; $meta.depsdev),
             latest: ($cr.crate.max_stable_version | str),
             created_at: ($cr.crate.created_at | str),
             version_count: ($cr.crate.num_versions | if type == "number" then . else ([$cr.versions[]?] | length) end),

@@ -25,6 +25,24 @@ def plain_id: plain("A-Za-z0-9._:-"; 64);
 def epoch: sub("\\.[0-9]+"; "") | sub("\\+00:00$"; "Z") | fromdateiso8601;
 def age_days($now): . as $p | try ((($now | epoch) - ($p | epoch)) / 86400 | floor) catch null;
 
+# The registry's publish time for a version, compared with the one deps.dev
+# holds. $dd is the deps.dev version record and $ddm its fetch record. A
+# registry whose JSON is wrong or altered could otherwise make a new release
+# look old. `known: false` means deps.dev answered that it has no such version.
+def published_cross_check($pub; $dd; $ddm):
+  {status: "unknown", reason: null, source: "deps.dev", known: null, published_at: null, difference_days: null} as $blank
+  | if $pub == null then $blank + {reason: "the registry gave no publish time"}
+    elif $ddm.class == "notfound" then $blank + {status: "ok", known: false}
+    elif $ddm.class != "ok" then $blank + {reason: ($ddm.why // "deps.dev request failed")}
+    else
+      ($dd | if type == "object" then .publishedAt else null end
+       | if type == "string" and test("\\A[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|\\+00:00)\\z") then . else null end) as $other
+      | (if $other == null then null
+         else (try ((($pub | epoch) - ($other | epoch)) | fabs / 86400 | floor) catch null) end) as $diff
+      | if $diff == null then $blank + {reason: "deps.dev gave no usable publish time"}
+        else $blank + {status: "ok", known: true, published_at: $other, difference_days: $diff} end
+    end;
+
 def section_status($m):
   if $m.class == "ok" or $m.class == "notfound" then "ok"
   elif $m.class == "error" then "error"
@@ -239,7 +257,18 @@ def checks($f; $have):
       + (if ($present | not) or $r.age_days == null then {verdict: "unknown", notes: "No publish time for this version."}
          elif $r.yanked == true then {verdict: "fail", notes: "The version is yanked."}
          elif $r.age_days < $min then {verdict: "fail", notes: "Published \($r.age_days) days ago; the threshold is \($min)."}
-         else {verdict: "pass", notes: "Published \($r.age_days) days ago; the threshold is \($min)."}
+         else
+           $r.published_cross_check as $x
+           | "Published \($r.age_days) days ago by the registry's record; the threshold is \($min)." as $base
+           | if $x.status == "ok" and $x.known == false then
+               {verdict: "needs_judgement",
+                notes: ($base + " deps.dev has no record of this version, which is unusual for a release that old. Confirm the publish date before relying on it.")}
+             elif $x.status == "ok" and $x.difference_days >= 1 then
+               {verdict: "needs_judgement",
+                notes: ($base + " deps.dev says \($x.published_at), which differs by \($x.difference_days) days. Judge the age from the later of the two dates.")}
+             elif $x.status == "ok" then {verdict: "pass", notes: ($base + " deps.dev gives the same date.")}
+             else {verdict: "pass", notes: ($base + " The date was not cross-checked with deps.dev.")}
+             end
          end),
       { id: "install_execution", evidence_ids: cite(["e3"]; $have) }
       + (if $art.status != "ok" then {verdict: "unknown", notes: "Artifact not inspected: \($art.reason // "no reason recorded")."}

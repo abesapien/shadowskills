@@ -19,6 +19,14 @@
     "version_exists": true,
     "published_at": "2020-12-08T13:54:35.223Z",
     "age_days": 2183,
+    "published_cross_check": {
+      "status": "ok",
+      "reason": null,
+      "source": "deps.dev",
+      "known": true,
+      "published_at": "2020-12-08T13:54:35Z",
+      "difference_days": 0
+    },
     "latest": "2.1.3",
     "created_at": "2011-12-21T19:38:08.664Z",
     "version_count": 32,
@@ -134,7 +142,7 @@
       "evidence_ids": [
         "e1"
       ],
-      "notes": "Published 2183 days ago; the threshold is 7."
+      "notes": "Published 2183 days ago by the registry's record; the threshold is 7. deps.dev gives the same date."
     },
     {
       "id": "install_execution",

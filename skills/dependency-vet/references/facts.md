@@ -109,7 +109,7 @@ package text.
 | `source_policy` | never | never | the version exists: compare the source and any `non_registry` dependency with the project's policy |
 | `malicious_advisory` | OSV answered with no malware records | any malware record, or a security placeholder | never |
 | `vulnerability_advisory` | OSV answered with no vulnerability records | never | any vulnerability record: judge severity and whether it applies |
-| `release_age` | `age_days` is at least `policy.min_age_days` and the version is not yanked | it is too new (dossier: `defer`) or yanked (dossier: `reject`) | never |
+| `release_age` | `age_days` is at least `policy.min_age_days`, the version is not yanked, and deps.dev does not contradict the date | it is too new (dossier: `defer`) or yanked (dossier: `reject`) | the registry's date makes it old enough, but deps.dev gives a date at least a day different or has no record of the version |
 | `install_execution` | integrity matches and there are no hooks, native files, manifest mismatches or listing flags | the integrity does not match | anything in `hooks`, `native_files`, `manifest_mismatch` or `listing_flags`: read every entry in `review_members` first |
 
 Mapping to the dossier: `pass` and `fail` copy across. `unknown` stays
@@ -118,8 +118,18 @@ in `findings` marked `"basis": "inferred"`. `dependency_exposure` and
 `context_fit` are always yours to fill in.
 
 `release_age` rests on the publish time the registry reports
-(`registry.published_at`). The registry sets it, not the publisher, but it is
-a single source: nothing cross-checks it.
+(`registry.published_at`). `registry.published_cross_check` compares it with
+the publish time deps.dev holds for the same version:
+- `status: ok`, `known: true`: deps.dev's date is in `published_at` and
+  `difference_days` is the gap. A gap of a day or more makes `release_age`
+  `needs_judgement`: judge the age from the later date, and treat a registry
+  date that is much earlier as a finding.
+- `status: ok`, `known: false`: deps.dev has no record of the version. For a
+  release the registry calls old enough, that is `needs_judgement`.
+- `status: unknown`: deps.dev could not be consulted. The verdict then rests
+  on the registry alone, and the note says so.
+
+A cross-check never turns a too-new release into a pass.
 
 ## Advisories
 

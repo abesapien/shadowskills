@@ -102,7 +102,8 @@
         "security_placeholder",
         "repository",
         "license",
-        "similar_names"
+        "similar_names",
+        "published_cross_check"
       ],
       "properties": {
         "status": {
@@ -236,6 +237,56 @@
             "type": "string"
           },
           "description": "Similarly named packages from deps.dev (at most 20). null when that lookup failed or does not apply; it does not change the section status."
+        },
+        "published_cross_check": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The registry's publish time compared with the one deps.dev holds. A difference, or known: false for a release the registry calls old, keeps release_age from passing.",
+          "required": [
+            "status",
+            "reason",
+            "source",
+            "known",
+            "published_at",
+            "difference_days"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "ok",
+                "unknown"
+              ]
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source": {
+              "const": "deps.dev"
+            },
+            "known": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "false when deps.dev answered that it has no record of this version."
+            },
+            "published_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "difference_days": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Whole days between the two publish times."
+            }
+          }
         }
       }
     },

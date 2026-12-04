@@ -55,11 +55,13 @@ with the skill. The model keeps the judgement.
   10.9 and cargo 1.99 in containers. It found no wrong `pass` for install or
   build execution, no code execution, no write outside the scratch directory
   and no package text in the scripts' own sentences. It found one low-severity
-  issue, listed below. Details are in RESULTS.md, section 13.
+  issue: `release_age` trusted the registry's publish time alone. Fixed: the
+  date is now cross-checked with deps.dev. Details are in RESULTS.md, section
+  13.
 
 ### Known issues
-- `release_age` trusts the registry's publish time, with no second source. A
-  compromised registry could backdate a release.
+- The publish-date cross-check was added after the benchmark runs. The offline
+  tests and a live check of 13 packages cover it; the benchmark was not re-run.
 - Some harmless archives are over-flagged (trailing bytes, a second gzip
   member, unknown entry types).
 - `Cargo.toml` is accepted only in the plain form `cargo publish` writes;

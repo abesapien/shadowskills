@@ -542,11 +542,17 @@ file). Each archive was also run through the scripts.
 | Package text in notes, evidence summaries or `--read` markers | none; it appears only in data fields |
 | Code execution in the scripts, writes outside the scratch directory | none found |
 
-**Finding, low severity, not fixed.** `release_age` trusts the publish time in
-the registry's JSON. Editing that time in a fixture turned `release_age` from
-`fail` to `pass`. A publisher cannot set the time on npm or crates.io, so this
-needs a compromised registry or mirror. A cross-check against a second source
-would narrow it; it is documented in `facts.md` and `docs/limitations.md`.
+**Finding, low severity, fixed after the review.** `release_age` trusted the
+publish time in the registry's JSON. Editing that time in a fixture turned
+`release_age` from `fail` to `pass`. A publisher cannot set the time on npm or
+crates.io, so this needs a compromised registry or mirror. The scripts now
+compare the date with the one deps.dev holds (a request they already made)
+and report `needs_judgement` when the two differ by a day or more, or when
+deps.dev has no record of a release the registry calls old. Seven offline
+tests cover it. Run live on 13 packages from the benchmark, the two dates
+agreed to the second for every version deps.dev knows, and no verdict
+changed. The benchmark in section 12 was not re-run after this change, and
+the reviewer did not re-test the fix.
 
 **Over-flagging, left as is.** The three archive forms in the second row make
 `install_execution` need judgement for an archive npm would install without

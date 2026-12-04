@@ -11,8 +11,8 @@
       "cves": [
         {
           "cve": "CVE-2021-25900",
-          "epss": 0.017200000,
-          "epss_percentile": 0.781580000,
+          "epss": 0.0172,
+          "epss_percentile": 0.78158,
           "known_exploited": false
         }
       ],
@@ -124,7 +124,7 @@
         "e1"
       ],
       "id": "release_age",
-      "notes": "Published 2161 days ago; the threshold is 7.",
+      "notes": "Published 2161 days ago by the registry's record; the threshold is 7. deps.dev gives the same date.",
       "verdict": "pass"
     },
     {
@@ -221,6 +221,14 @@
       "github:servo:cargo-publish"
     ],
     "published_at": "2020-12-31T22:08:03.214062Z",
+    "published_cross_check": {
+      "difference_days": 0,
+      "known": true,
+      "published_at": "2020-12-31T22:08:03Z",
+      "reason": null,
+      "source": "deps.dev",
+      "status": "ok"
+    },
     "publisher": "mbrubeck",
     "publisher_changed": false,
     "reason": null,

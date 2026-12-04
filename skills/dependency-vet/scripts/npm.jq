@@ -25,7 +25,8 @@ $meta[0] as $meta
     { status: "ok", reason: null, locator: $reg_url, exists: null, version_exists: null, published_at: null,
       age_days: null, latest: null, created_at: null, version_count: null, publisher: null,
       publisher_changed: null, maintainers: [], deprecated: null, yanked: null, yank_message: null,
-      security_placeholder: null, repository: null, license: null, similar_names: null } as $blank
+      security_placeholder: null, repository: null, license: null, similar_names: null,
+      published_cross_check: published_cross_check(null; null; {}) } as $blank
     | if $rm.class == "notfound" then $blank + {exists: false, version_exists: false}
       elif $rm.class != "ok" then $blank + {status: section_status($rm), reason: ($rm.why // "registry request failed")}
       elif ($p | type) != "object" or (($p.name | type) != "string") then
@@ -39,6 +40,7 @@ $meta[0] as $meta
             version_exists: ($pv != null),
             published_at: $pub,
             age_days: (if $pub == null then null else ($pub | age_days($now)) end),
+            published_cross_check: published_cross_check($pub; $depsdev[0]; $meta.depsdev),
             latest: ($p."dist-tags" | obj | .latest | str),
             created_at: ($time.created | str),
             version_count: ($versions | length),

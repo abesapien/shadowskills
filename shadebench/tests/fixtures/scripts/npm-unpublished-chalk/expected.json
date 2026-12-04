@@ -166,6 +166,14 @@
       "sindresorhus"
     ],
     "published_at": "2025-09-08T13:13:05.239Z",
+    "published_cross_check": {
+      "difference_days": null,
+      "known": false,
+      "published_at": null,
+      "reason": null,
+      "source": "deps.dev",
+      "status": "ok"
+    },
     "publisher": null,
     "publisher_changed": null,
     "reason": null,

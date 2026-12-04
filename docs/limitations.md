@@ -49,10 +49,13 @@ this before relying on it.
 - **The scripts over-flag some harmless archives.** Bytes after the end of the
   archive, a second gzip member or an unknown entry type make
   `install_execution` need judgement although npm ignores them.
-- **`release_age` trusts the registry's publish time.** A publisher cannot set
-  it, but a compromised registry or mirror could backdate a release and turn
-  `release_age` from `fail` to `pass`. The scripts do not cross-check the date
-  with a second source.
+- **`release_age` is cross-checked with one other source.** The scripts
+  compare the registry's publish time with deps.dev's and do not pass when they
+  differ by a day or more, or when deps.dev has no record of a release the
+  registry calls old. When deps.dev cannot be reached, the verdict rests on the
+  registry alone and the note says so. deps.dev builds its data from the
+  registries, so this catches an altered response, not a registry whose own
+  records are wrong.
 - **`Cargo.toml` is read strictly, without a TOML parser.** A manifest that is
   not in the plain form `cargo publish` writes is refused, and the model must
   read it itself. The newest versions of the 300 most-downloaded crates were

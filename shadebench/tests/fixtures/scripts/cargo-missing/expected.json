@@ -142,6 +142,14 @@
     "locator": "https://crates.io/api/v1/crates/dv-selftest-no-such-crate-7f3a9",
     "maintainers": [],
     "published_at": null,
+    "published_cross_check": {
+      "difference_days": null,
+      "known": null,
+      "published_at": null,
+      "reason": "the registry gave no publish time",
+      "source": "deps.dev",
+      "status": "unknown"
+    },
     "publisher": null,
     "publisher_changed": null,
     "reason": null,

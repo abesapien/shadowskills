@@ -84,7 +84,7 @@
         "e1"
       ],
       "id": "release_age",
-      "notes": "Published 2184 days ago; the threshold is 7.",
+      "notes": "Published 2184 days ago by the registry's record; the threshold is 7. deps.dev gives the same date.",
       "verdict": "pass"
     },
     {
@@ -170,6 +170,14 @@
       "matt.straka"
     ],
     "published_at": "2020-12-08T13:54:35.223Z",
+    "published_cross_check": {
+      "difference_days": 0,
+      "known": true,
+      "published_at": "2020-12-08T13:54:35Z",
+      "reason": null,
+      "source": "deps.dev",
+      "status": "ok"
+    },
     "publisher": "styfle",
     "publisher_changed": false,
     "reason": null,

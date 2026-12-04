@@ -56,7 +56,8 @@ Since v0.2 the skill includes Bash and `jq` programs in
   documents every output field and exit code.
 - **Reviewed against the real installers.** An independent review ran about
   24 crafted archives through npm 10.9 and cargo 1.99 in containers and found
-  no case where the scripts passed something the installer executed. What it
+  no case where the scripts passed something the installer executed. Its one
+  finding, a publish date taken from the registry alone, is fixed. What it
   did not cover is in [docs/limitations.md](docs/limitations.md) and in
   section 13 of [RESULTS.md](shadebench/results/RESULTS.md).
 

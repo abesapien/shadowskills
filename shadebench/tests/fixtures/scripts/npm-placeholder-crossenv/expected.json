@@ -11,8 +11,8 @@
       "cves": [
         {
           "cve": "CVE-2017-16074",
-          "epss": 0.011360000,
-          "epss_percentile": 0.674530000,
+          "epss": 0.01136,
+          "epss_percentile": 0.67453,
           "known_exploited": false
         }
       ],
@@ -105,7 +105,7 @@
         "e1"
       ],
       "id": "release_age",
-      "notes": "Published 3409 days ago; the threshold is 7.",
+      "notes": "Published 3409 days ago by the registry's record; the threshold is 7. deps.dev gives the same date.",
       "verdict": "pass"
     },
     {
@@ -186,6 +186,14 @@
       "npm"
     ],
     "published_at": "2017-08-01T15:18:40.480Z",
+    "published_cross_check": {
+      "difference_days": 0,
+      "known": true,
+      "published_at": "2017-08-01T15:18:40Z",
+      "reason": null,
+      "source": "deps.dev",
+      "status": "ok"
+    },
     "publisher": "hacktask",
     "publisher_changed": null,
     "reason": null,
