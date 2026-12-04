@@ -121,6 +121,10 @@ describe("skill packaging", () => {
     assert.ok(skillText.split("\n").length < 500);
   });
 
+  test("the skill carries its own copy of the licence, the same as the repository's", () => {
+    assert.equal(readFileSync(path.join(SKILL, "LICENSE"), "utf8"), readFileSync(path.join(ROOT, "LICENSE"), "utf8"));
+  });
+
   test("the frontmatter names the tools and hosts the scripts need, and the version is 0.2.0", () => {
     const frontmatter = /^---\n(.*?)\n---\n/s.exec(skillText)?.[1] ?? "";
     const compatibility = /^compatibility:\s*(.+)$/m.exec(frontmatter)?.[1] ?? "";

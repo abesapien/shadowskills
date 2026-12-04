@@ -169,7 +169,7 @@ work, but we have not tested it.
 ## Repository
 
 ```
-skills/dependency-vet/   the skill (SKILL.md, scripts/, references/, assets/)
+skills/dependency-vet/   the skill (SKILL.md, scripts/, references/, assets/, LICENSE)
 shadebench/              benchmark cases, graders, scripts, raw results and traces
 docs/                    plan and spec review, prior art, limitations
 examples/                example dossier
@@ -200,4 +200,8 @@ for the benchmark tools.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). A copy travels with the skill at
+[skills/dependency-vet/LICENSE](skills/dependency-vet/LICENSE); keep it when
+you copy the skill.
+
+Created by [abesapien](https://github.com/abesapien).

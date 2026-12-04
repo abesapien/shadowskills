@@ -6,6 +6,8 @@ compatibility: Needs a shell with curl, jq 1.6 or newer and tar, and HTTPS acces
 metadata:
   version: "0.2.0"
   project: "ShadowSkills"
+  author: "abesapien"
+  homepage: "https://github.com/abesapien/shadowskills"
 ---
 
 # dependency-vet
