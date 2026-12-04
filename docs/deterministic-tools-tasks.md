@@ -1,7 +1,7 @@
 # Task list: deterministic tools for `dependency-vet`
 
 Target release: v0.2.0. Branch: `feat/deterministic-tools`.
-Status as of 2026-12-03: phases 1, 2 and 3 done. Next: phase 4.
+Status as of 2026-12-03: phases 1 to 4 done. Next: phase 5.
 
 Tick a box when the task's "done when" is met. Add the date and a one-line
 note after the box when something changes.
@@ -241,22 +241,44 @@ Not in v0.2: an NVD keyword search for CVEs not yet mapped to a package
 
 ## Phase 4: Skill text
 
-- [ ] Note from phase 2: the scripts always query the public registry, so the
+- [x] 2026-12-03. `SKILL.md` states the order of preference at the top
+      (script, then references, then `unknown` and `defer`), and step 1 keeps
+      the private-scope rule ahead of running the script. 255 lines, about
+      4,400 tokens. A fresh agent given only the skill ran `vet-npm.sh` first
+      on `esbuild@0.25.10`, used `--read` for the hook, read no script source
+      and never opened `npm.md`; its dossier passed `check-dossier.sh`.
+      Note from phase 2: the scripts always query the public registry, so the
       text must keep the private-scope rule ahead of running them.
       **4.1 `SKILL.md` workflow.** Tell the model to run the script first, use
       the facts object for steps 2 to 6, and fall back to the references when
       the script cannot run. State that the script is run, not read.
       Done when: the file is still under 500 lines and about 5k tokens, and a
       cold read makes the order of preference obvious.
-- [ ] **4.2 Evidence rule.** State that script output counts as a tool
+- [x] 2026-12-03. Added to "The evidence rule", with table rows for "the
+      script failed, but I know this package" and for empty lists in a
+      section that is not `ok`.
+      **4.2 Evidence rule.** State that script output counts as a tool
       observation, that an `unknown` field is an unknown check, and that the
       model must not upgrade it from memory.
       Done when: the rationalization table has a row for "the script failed,
       but I know this package".
-- [ ] **4.3 Frontmatter.** Add `compatibility`. Bump `metadata.version` to
+- [x] 2026-12-03. `compatibility` names the tools and the seven hosts;
+      `validate-report.test.ts` checks it and the version. `README.md` and
+      `CHANGELOG.md` still say 0.1.0 until phase 6.
+      **4.3 Frontmatter.** Add `compatibility`. Bump `metadata.version` to
       `0.2.0`.
       Done when: the frontmatter check passes.
-- [ ] **4.4 References.** Mark `npm.md` and `cargo.md` as the fallback and as
+- [x] 2026-12-03. Both files open with a fallback note; nothing was
+      removed. A fresh agent given a copy of the skill with `scripts/`
+      deleted got exit 127, fell back to `npm.md` and completed a dossier for
+      `ms@2.1.3`. Its questions led to wording fixes: a missing script counts
+      as "cannot run", `check-dossier.sh` is optional, evidence numbering and
+      timestamps in the fallback, and a failed lookalike lookup. Left open
+      for phase 5 to measure: what `dependency_exposure` should be when
+      direct dependencies are listed but not vetted, and whether a hook that
+      runs a binary from another package makes the review incomplete. The
+      facts object has no file listing, only counts and flags.
+      **4.4 References.** Mark `npm.md` and `cargo.md` as the fallback and as
       the explanation of how to read each field. Remove nothing the fallback
       needs.
       Done when: a run with the script deleted still completes from the

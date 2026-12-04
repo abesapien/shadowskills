@@ -1,5 +1,17 @@
 # npm reference for dependency-vet
 
+**This is the fallback.** The default is `scripts/vet-npm.sh`, which performs
+these steps in one call and prints the facts object described in
+[facts.md](facts.md). Use this file when:
+- the script cannot run (it exits 69 or 70, or `jq` is missing);
+- the package comes from a private registry or another source the script does
+  not query;
+- you want to know how a field of the facts object is obtained or how to read
+  it. The sections below cover the same facts, in the same order.
+
+Facts collected with these recipes count as tool observations in the same way.
+A recipe that fails leaves its check `unknown`.
+
 Every command here is read-only. None installs, imports, builds or runs the
 candidate, and none modifies the project. The commands were tested on
 2026-11-28 with curl 8.7, jq 1.7 and bsdtar 3.5. Run each block as **one** shell

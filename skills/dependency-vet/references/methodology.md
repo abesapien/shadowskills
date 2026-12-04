@@ -40,6 +40,13 @@ If a policy is ambiguous, apply the stricter reading and say so.
   
   Explain what each hook does in plain language.
 
+  With the scripts, the facts object covers the first two: `artifact.integrity`
+  is the verified hash, and `native_files` and `listing_flags` report what the
+  listing check looks for. `artifact.review_members` names the entry points to
+  read. Read the main entry file as well (the `main` or `bin` target in the
+  manifest, or `src/lib.rs`) when the review is elevated for a reason other
+  than a hook.
+
 Time pressure never converts an elevated review into a `recommend`. Defer
 instead.
 
@@ -76,7 +83,7 @@ critical or high advisory still requires human sign-off, so the result is
 ## Unsupported ecosystems and sources
 
 For PyPI, Go, Maven, private registries and anything else, state that
-dependency-vet v0.1 has no validated procedure for it. Do only what you can do
+dependency-vet has no validated procedure for it. Do only what you can do
 safely and read-only, mark the checks that need an ecosystem-specific method as
 `unknown`, and `defer`. For git, URL, `file:` and path sources, there is no
 registry identity or checksum, so `source_policy` needs explicit approval and

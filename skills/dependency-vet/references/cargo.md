@@ -1,5 +1,17 @@
 # Cargo reference for dependency-vet
 
+**This is the fallback.** The default is `scripts/vet-cargo.sh`, which performs
+these steps in one call and prints the facts object described in
+[facts.md](facts.md). Use this file when:
+- the script cannot run (it exits 69 or 70, or `jq` is missing);
+- the package comes from a private registry or another source the script does
+  not query;
+- you want to know how a field of the facts object is obtained or how to read
+  it. The sections below cover the same facts, in the same order.
+
+Facts collected with these recipes count as tool observations in the same way.
+A recipe that fails leaves its check `unknown`.
+
 Every command here is read-only. None builds, compiles, runs or fetches through
 Cargo, and none modifies `Cargo.toml` or `Cargo.lock`. The commands were tested
 on 2026-11-28 in bash and zsh.

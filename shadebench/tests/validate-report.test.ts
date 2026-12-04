@@ -120,4 +120,28 @@ describe("skill packaging", () => {
     assert.ok(description.length > 0 && description.length <= 1024);
     assert.ok(skillText.split("\n").length < 500);
   });
+
+  test("the frontmatter names the tools and hosts the scripts need, and the version is 0.2.0", () => {
+    const frontmatter = /^---\n(.*?)\n---\n/s.exec(skillText)?.[1] ?? "";
+    const compatibility = /^compatibility:\s*(.+)$/m.exec(frontmatter)?.[1] ?? "";
+    assert.ok(compatibility.length > 0 && compatibility.length <= 500, `compatibility is ${compatibility.length} characters`);
+    for (const word of ["curl", "jq", "tar", "registry.npmjs.org", "crates.io", "static.crates.io", "api.osv.dev",
+      "api.deps.dev", "www.cisa.gov", "api.first.org"]) {
+      assert.ok(compatibility.includes(word), word);
+    }
+    assert.match(frontmatter, /^ {2}version: "0\.2\.0"$/m);
+  });
+
+  test("the skill text puts the scripts first, the references second and unknown last", () => {
+    const body = skillText.replace(/\s+/g, " ");
+    const order = ["scripts/vet-npm.sh", "exits 69 or 70", "every mandatory check is `unknown`"].map((t) => body.indexOf(t));
+    assert.ok(order.every((at) => at >= 0), JSON.stringify(order));
+    assert.deepEqual(order, [...order].sort((a, b) => a - b));
+    for (const phrase of ["scripts/vet-cargo.sh", "scripts/check-dossier.sh", "--read", "references/facts.md",
+      "The script failed, but I know this package", "Run the script; do not read"]) {
+      assert.ok(body.includes(phrase), phrase);
+    }
+    // Rough size limit: about 5k tokens.
+    assert.ok(skillText.split(/\s+/).length <= 2600, `${skillText.split(/\s+/).length} words`);
+  });
 });
