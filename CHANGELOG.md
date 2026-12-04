@@ -1,6 +1,8 @@
 # Changelog
 
-## v0.2.0: deterministic vetting scripts (unreleased, pending owner review)
+## v0.2.0: deterministic vetting scripts (2026-12-03)
+
+The first version published.
 
 The mechanical parts of vetting move out of the model and into scripts shipped
 with the skill. The model keeps the judgement.
@@ -72,7 +74,7 @@ with the skill. The model keeps the judgement.
 - The advisory-query rule for non-registry sources adds about 2.7 turns on the
   two cases it affects.
 
-## v0.1.0: experimental preview (unreleased, pending owner review)
+## v0.1.0: experimental preview (2026-11-30, not published on its own)
 
 First release: one skill and its evaluation.
 
