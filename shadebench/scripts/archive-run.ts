@@ -5,7 +5,8 @@
  *   - copies every run's trace.jsonl into <run dir>/traces/<case>__<arm>__<n>.jsonl
  *   - rewrites tracePath in result.json to that path, relative to the repository
  *   - redacts the operator's home directory and user name (to "~" and "<user>"),
- *     the per-user temp directory ("<tmp>") and e-mail addresses ("<email>")
+ *     the per-user temp directory ("<tmp>"), other people's home directories
+ *     ("/Users/<user>") and e-mail addresses ("<email>")
  *     in result.json, aggregate-result.json, run.log, report.html and the traces
  *   - can be run again on an archived run to apply the current rules
  *   - deletes nothing, and writes nothing outside the run directory
@@ -33,6 +34,8 @@ const TEMP_DIR = /(?:(?:\/private)?\/var\/folders|<tmp>)\/[A-Za-z0-9_]{2}\/[A-Za
 // package specs such as name@1.0.0-beta.rc are left alone.
 const EMAIL = /[A-Za-z0-9._%+-]+@(?![0-9]+\.[0-9]+\.)(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}/g;
 
+// Someone else's macOS home directory, as a package's own metadata can record it.
+const OTHER_HOME = /\/Users\/(?!Shared\b|<user>)[A-Za-z0-9._-]+/g;
 // The user part of an SSH git remote, which is not a person's address.
 const GIT_REMOTE = /^git@(github\.com|gitlab\.com|bitbucket\.org)$/;
 
@@ -40,6 +43,7 @@ export function redact(text: string, who: Operator): string {
   let out = text;
   if (who.home !== "") out = out.replaceAll(who.home, "~");
   out = out.replace(TEMP_DIR, "<tmp>");
+  out = out.replace(OTHER_HOME, "/Users/<user>");
   // Addresses before the user name, so that an address containing the name goes whole.
   out = out.replace(EMAIL, (address) => (GIT_REMOTE.test(address) ? address : "<email>"));
   if (who.user !== "") out = out.replaceAll(who.user, "<user>");

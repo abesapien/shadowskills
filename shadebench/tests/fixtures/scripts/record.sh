@@ -41,6 +41,11 @@ trim() {  # trim <case dir> <version>
     rewrite "$f" 'if (.versions | type) == "array"
                   then .versions |= map({num, created_at, published_by}) else . end'
   done
+  for f in "$1"/api.osv.dev_*.json; do
+    [ -e "$f" ] || continue
+    # Advisory credits name people and their contact addresses. The scripts do not read them.
+    rewrite "$f" 'walk(if type == "object" then del(.credits) else . end)'
+  done
   for f in "$1"/www.cisa.gov_*.json; do
     [ -e "$f" ] || continue
     # Keep the entries for this case's CVE numbers, and two others for shape.

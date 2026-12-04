@@ -21,6 +21,14 @@ test("redaction removes the per-user part of a macOS temp path in every form", (
   assert.equal(redact("<tmp>/T/dv.abc", who), "<tmp>/T/dv.abc", "already redacted text is left alone");
 });
 
+test("redaction replaces another person's home directory, which a package's own metadata can carry", () => {
+  const who: Operator = { home: "/Users/alex", user: "alex", repo: "/Users/alex/repo" };
+  assert.equal(redact('"_resolved": "/Users/sam/Workspace/pkg/pkg-1.0.0.tgz"', who), '"_resolved": "/Users/<user>/Workspace/pkg/pkg-1.0.0.tgz"');
+  assert.equal(redact("cd /Users/alex/repo", who), "cd ~/repo", "the operator's own home is still ~");
+  assert.equal(redact("/Users/<user>/x and /Users/Shared/x", who), "/Users/<user>/x and /Users/Shared/x");
+  assert.equal(redact("/private/tmp/e-abc/home/cwd", who), "/private/tmp/e-abc/home/cwd");
+});
+
 test("redaction replaces e-mail addresses, which registry responses in a trace carry", () => {
   const who: Operator = { home: "", user: "", repo: "" };
   assert.equal(redact('"_npmUser":{"name":"alex","email":"alex.smith+npm@example.co.uk"}', who), '"_npmUser":{"name":"alex","email":"<email>"}');
