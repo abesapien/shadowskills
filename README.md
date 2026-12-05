@@ -106,7 +106,8 @@ What the decision means:
 | `defer` | Something could not be verified, or a person should decide. | Follow the "next action": fix the gap and ask again, or get the sign-off it names. |
 | `reject` | A blocking problem was verified: malware, a blocked advisory, a fake or yanked package, an unapproved source. | Do not add it. Vet the alternative it suggests, if any. |
 
-More ways to use it, updating and permissions are under [Use](#use).
+More ways to use it, a [cheat sheet](#cheat-sheet), updating and permissions
+are under [Use](#use).
 
 ## Does it help? (measured, small pilot)
 
@@ -246,6 +247,59 @@ error.
 and Cargo are unsupported: the skill says so and defers. For a git URL, a
 path or a tarball it does not use the scripts and treats the source itself as
 a policy question.
+
+### Cheat sheet
+
+**Prompts**
+
+| You want to | Example |
+|---|---|
+| Vet one npm version | `/dependency-vet is esbuild@0.25.10 OK as a build dependency?` |
+| Vet a crate | `/dependency-vet smallvec 1.6.0 for a parser crate` |
+| Vet a range or tag | `/dependency-vet lodash@^4` (it resolves one exact version first) |
+| Check a name someone suggested | `/dependency-vet a teammate suggested "expresss", is it legit?` |
+| Check an upgrade | `/dependency-vet should we move axios from 1.6.0 to 1.7.2?` |
+| Review a dependency change | `/dependency-vet review the dependency changes in this PR` |
+| Use another minimum age | `/dependency-vet ms@2.1.3, our policy is 14 days minimum age` |
+| Vet a fork, git URL or tarball | `/dependency-vet github:someone/fork#abc123` (no script; advisories are still queried by name, and the source needs your approval) |
+
+**The six mandatory checks**
+
+| Check | Blocks when |
+|---|---|
+| `identity` | The version does not exist, is a placeholder, or is a lookalike of the package you meant |
+| `source_policy` | The source is not the public npm registry or crates.io and has no recorded approval |
+| `malicious_advisory` | OSV has a malware record for the version |
+| `vulnerability_advisory` | An applicable critical or high advisory is unfixed |
+| `release_age` | Published less than 7 days ago (or your policy's value), or yanked. The date is cross-checked with deps.dev |
+| `install_execution` | An install hook, build script or native code is malicious, or could not be read in full |
+
+`dependency_exposure` and `context_fit` are always reported and block only
+when your policy says so. A check that could not be made is `unknown`, and
+any unknown mandatory check makes the decision `defer`. The decisions are
+explained under [Quick start](#quick-start).
+
+**The scripts, without an agent**
+
+Each call prints one JSON object
+([every field](skills/dependency-vet/references/facts.md)):
+
+```bash
+S=~/.claude/skills/dependency-vet/scripts
+bash $S/vet-npm.sh ms 2.1.3
+bash $S/vet-cargo.sh smallvec 1.6.0
+bash $S/vet-npm.sh --min-age-days 14 ms 2.1.3
+bash $S/vet-npm.sh ms 2.1.3 | jq '.checks[] | {id, verdict}'   # the six verdicts
+bash $S/vet-npm.sh --read package/package.json ms 2.1.3        # print one file from the archive
+```
+
+| Exit | Meaning |
+|---|---|
+| 0 | The facts were printed. Sections may still be `unknown`. |
+| 64 | The name, version or `--read` member was refused. |
+| 66 | `--read` only: the archive is unavailable or does not match the registry digest. |
+| 69 | `curl`, `jq` or a scratch directory is missing. |
+| 70 | Internal error. |
 
 ### Permissions it needs
 
